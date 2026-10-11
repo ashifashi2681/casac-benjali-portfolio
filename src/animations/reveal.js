@@ -19,6 +19,10 @@ export function reveal(target, options = {}) {
 		...rest
 	} = options;
 
+	const reducedMotion = window.matchMedia(
+		"(prefers-reduced-motion: reduce)"
+	).matches;
+
 	return gsap.fromTo(
 		target,
 		{
@@ -30,7 +34,7 @@ export function reveal(target, options = {}) {
 			opacity: 1,
 			x: 0,
 			y: 0,
-			duration,
+			duration: reducedMotion ? 0.01 : duration,
 			delay,
 			ease,
 			scrollTrigger: {

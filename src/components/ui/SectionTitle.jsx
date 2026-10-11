@@ -166,7 +166,7 @@ function SectionTitle({
 					{
 						y: 0,
 						opacity: 1,
-						duration: reducedMotion.matches ? 0.01 : 0.9,
+						duration: reducedMotion.matches ? 0.01 : 1.5,
 						ease: "expo.out",
 						scrollTrigger: {
 							trigger: root,

@@ -3,6 +3,7 @@ import "./globals.css";
 import CustomCursor from "@/components/ui/CustomCursor/CustomCursor";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import PageTransition from "@/components/layout/PageTransition";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -27,7 +28,10 @@ export default function RootLayout({ children }) {
 			<body className="min-h-full flex flex-col">
 				<CustomCursor />
 				<Header />
-				{children}
+				{/* <PageTransition> */}
+					{children}
+
+				{/* </PageTransition> */}
 				<Footer />
 			</body>
 		</html>
@@ -35,7 +39,9 @@ export default function RootLayout({ children }) {
 }
 
 /* 
-refer my current theme, animations, global.css. complete this selected section. use tailwind not css module for this section. if any images required for this secion, keep it blank. i'll add it later.
+refer my current theme, animations, global.css. complete this selected section. use tailwind not css module for this section. if any images required for this secion, keep it blank & comment out. i'll add it later.
 */
 
-/*Page: Aboutus. section: 1. -- full seo friedly content only for "My Expertise". make the contents short, becouse i have lots of other sections and thats make page too long. don't generate sample images. if while generating content, structure the content based on 'what premium animated section look like.' */
+/*
+Page: Programmes. section: 1. -- full seo friendly content only for "Sales Coach". make the contents shortened, because i have lots of other sections and that's make page too long. keep this section ui   style differ from previous section idea. don't generate sample images. if this section type usually use images in other website or use the image ideas in this section. otherwise no need. while generating content, structure the content based on 'what premium animated section look like.' 
+*/

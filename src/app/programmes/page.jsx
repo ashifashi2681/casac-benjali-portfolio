@@ -17,12 +17,6 @@ import React from "react";
 function Programmes() {
 	return (
 		<div className="bg-green-800">
-			<Performance />
-      <Consulting />
-      <BusinessCoach />
-      <SalesCoach />
-      <LeadershipCoach />
-      <EntrepreneurCoach />
       <MillionDollarSalesman />
       <LeadX />
       <MondayClub />

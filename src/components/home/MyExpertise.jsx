@@ -1,11 +1,10 @@
 "use client";
-
-import { useRef } from "react";
 import SectionTitle from "../ui/SectionTitle";
-import { gsap, ScrollTrigger } from "@/animations/gsap";
-import { useGsap } from "@/hooks/useGsap";
 import { EXPERTISE } from "@/data/home";
 import Desc from "../ui/Desc";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { usePinnedSteps } from "@/hooks/usePinnedSteps";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const EXPERTIS = [
 	{
@@ -107,157 +106,42 @@ const EXPERTIS = [
 const TOTAL = EXPERTIS.length;
 
 function MyExpertise() {
-	const rootRef = useRef(null);
-	const activeIndex = useRef(0);
 
-	useGsap(
-		() => {
-			const root = rootRef.current;
-			if (!root) return;
+	const revealRef = useScrollAnimation({
+		type: "reveal",
+		duration: 1.5,
+		once: false,
+	});
+	
+	const rootRef = usePinnedSteps({
+		numbers: EXPERTIS.map((item) => item.num),
+	});
 
-			const reducedMotion = window.matchMedia(
-				"(prefers-reduced-motion: reduce)"
-			).matches;
-
-			/*
-			 * Section entry — header + intro reveal.
-			 */
-			gsap.from(`[data-reveal]`, {
-				y: 48,
-				opacity: 0,
-				duration: reducedMotion ? 0.01 : 1,
-				ease: "expo.out",
-				stagger: 0.12,
-				scrollTrigger: {
-					trigger: root,
-					start: "top 78%",
-					toggleActions: "play none none reverse",
-				},
-			});
-
-			/*
-			 * Scroll-driven step transitions across the sticky stage.
-			 */
-			const layers = gsap.utils.toArray(`[data-layer]`, root);
-			const tints = gsap.utils.toArray(`[data-tint]`, root);
-			const progressFill = root.querySelector(`[data-progress-fill]`);
-			const progressCurrent = root.querySelector(
-				`[data-progress-current]`
-			);
-			const outro = root.querySelector(`[data-outro]`);
-			let stepTweens = [];
-
-			const showStep = (index) => {
-				stepTweens.forEach((tween) => tween.kill());
-				stepTweens = [];
-
-				layers.forEach((layer, i) => {
-					const active = i === index;
-
-					stepTweens.push(
-						gsap.to(layer, {
-							opacity: active ? 1 : 0,
-							y: active ? 0 : 34,
-							scale: active ? 1 : 0.985,
-							duration: reducedMotion ? 0.01 : 0.65,
-							ease: active ? "power3.out" : "power3.in",
-							overwrite: true,
-							onStart: () => {
-								layer.style.pointerEvents = active
-									? "auto"
-									: "none";
-							},
-						})
-					);
-				});
-
-				tints.forEach((tint, i) => {
-					stepTweens.push(
-						gsap.to(tint, {
-							opacity: i === index ? 1 : 0,
-							duration: reducedMotion ? 0.01 : 0.9,
-							ease: "power2.out",
-							overwrite: true,
-						})
-					);
-				});
-
-				if (progressCurrent) {
-					progressCurrent.textContent = EXPERTIS[index].num;
-				}
-			};
-
-			const stageTrigger = ScrollTrigger.create({
-				trigger: root.querySelector(`[data-stage-scroll]`),
-				start: "top top",
-				end: "bottom bottom",
-				onUpdate: (self) => {
-					const raw = Math.min(
-						TOTAL - 1,
-						Math.floor(self.progress * TOTAL)
-					);
-					if (raw !== activeIndex.current) {
-						activeIndex.current = raw;
-						showStep(raw);
-					}
-				},
-			});
-
-			/*
-			 * Progress bar fill, tied to stage progress.
-			 */
-			gsap.to(progressFill, {
-				scaleX: 1,
-				ease: "none",
-				scrollTrigger: {
-					trigger: root.querySelector(`[data-stage-scroll]`),
-					start: "top top",
-					end: "bottom bottom",
-					scrub: true,
-				},
-			});
-
-			/*
-			 * Closing statement.
-			 */
-			const outroTrigger = gsap.from(outro, {
-				y: 56,
-				opacity: 0,
-				duration: reducedMotion ? 0.01 : 1,
-				ease: "expo.out",
-				scrollTrigger: {
-					trigger: outro,
-					start: "top 82%",
-					toggleActions: "play none none reverse",
-				},
-			});
-
-			return () => {
-				stepTweens.forEach((tween) => tween.kill());
-				stageTrigger.kill();
-				outroTrigger?.scrollTrigger?.kill();
-				outroTrigger?.kill();
-				ScrollTrigger.getAll().forEach((trigger) => {
-					if (root.contains(trigger.trigger)) trigger.kill();
-				});
-			};
-		},
-		{
-			scope: rootRef,
-		}
-	);
+	/*
+	 * Closing statement.
+	 */
+	const outroRef = useScrollAnimation({
+		type: "reveal",
+		duration: 1,
+		y: 56,
+		ease: "expo.out",
+		start: "top 82%",
+		once: false,
+	});
 
 	return (
-		<section ref={rootRef} className="relative w-full bg-[#050505]">
-		
+		<section ref={rootRef} className="relative w-full bg-background">
 			<div className="w-full px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(36px,5vw,64px)]">
-					<SectionTitle subtitle={EXPERTISE.eybrow} title={EXPERTISE.title} />
+					<SectionTitle
+						subtitle={EXPERTISE.eybrow}
+						title={EXPERTISE.title}
+					/>
 
 					<div className="grid gap-6">
-						<SectionTitle as="h5" title={EXPERTISE.subTitle}/>
+						<SectionTitle as="h6" title={EXPERTISE.subTitle} />
 						<div
-							data-reveal=""
+							ref={revealRef}
 							className="grid gap-5 text-[clamp(0.95rem,0.85rem+0.35vw,1.15rem)] leading-[1.7] text-slate-400">
 							<Desc data={EXPERTISE.desc} />
 						</div>
@@ -265,11 +149,7 @@ function MyExpertise() {
 				</div>
 			</div>
 
-			{/*
-			 * ------------------------------------------------------------------
-			 * STAGE — sticky storytelling area, one viewport step per expertise
-			 * ------------------------------------------------------------------
-			 */}
+		
 			<div data-stage-scroll="" className="relative h-[700vh]">
 				<div className="sticky top-0 h-screen overflow-hidden">
 					{/* per-step background tint layers */}
@@ -361,6 +241,7 @@ function MyExpertise() {
 			 */}
 			<div className="w-full px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]">
 				<div
+					ref={outroRef}
 					data-outro=""
 					className="mx-auto grid w-full max-w-[72rem] gap-[clamp(28px,4vw,48px)]">
 					<div className="grid gap-5">
@@ -371,56 +252,55 @@ function MyExpertise() {
 							<span className="text-slate-400">
 								Better Thinking
 							</span>
+							
 							<span
 								aria-hidden="true"
 								className="mx-3 text-slate-600">
 								→
 							</span>
+
 							<span className="text-slate-400">
 								Better Decisions
 							</span>
+
 							<span
 								aria-hidden="true"
 								className="mx-3 text-slate-600">
 								→
 							</span>
+
 							<span className="text-slate-400">
 								Better Performance
 							</span>
+
 							<span
 								aria-hidden="true"
 								className="mx-3 text-slate-600">
 								→
 							</span>
+
 							<span>Better Business Growth</span>
 						</h4>
 					</div>
 
 					<div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-						<a
-							href="/programmes"
-							className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-slate-50 transition-colors duration-300 hover:text-white">
-							<span className="border-b border-white/25 pb-1 transition-colors duration-300 group-hover:border-white/70">
-								Explore Services
-							</span>
+						<GlassButton>
+							Explore Services{" "}
 							<span
 								aria-hidden="true"
 								className="inline-block transition-transform duration-300 group-hover:translate-x-1">
 								→
 							</span>
-						</a>
-						<a
-							href="/contact"
-							className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-slate-50 transition-colors duration-300 hover:text-white">
-							<span className="border-b border-white/25 pb-1 transition-colors duration-300 group-hover:border-white/70">
-								Work With Me
-							</span>
+						</GlassButton>
+						<GlassButton>
+							Work With Me
 							<span
 								aria-hidden="true"
 								className="inline-block transition-transform duration-300 group-hover:translate-x-1">
 								→
 							</span>
-						</a>
+						</GlassButton>
+						
 					</div>
 				</div>
 			</div>
