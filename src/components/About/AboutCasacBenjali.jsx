@@ -8,6 +8,7 @@ import { ABOUT } from "@/data/home";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import Image from "next/image";
+import Container from "../ui/Container";
 
 const GLANCE_ITEMS = [
 	{ strong: "15+ years", rest: "of strategic consulting experience" },
@@ -108,9 +109,9 @@ function AboutCasacBenjali() {
 	);
 
 	return (
-		<section
+		<Container
 			ref={rootRef}
-			className="relative w-full overflow-hidden bg-background px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]">
+			className="relative overflow-hidden bg-background">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -168,7 +169,6 @@ function AboutCasacBenjali() {
 				<div
 					data-banner=""
 					className="grid gap-4 rounded-3xl border border-white/10 bg-white/[0.035] p-[clamp(28px,4vw,56px)] backdrop-blur-md">
-					
 					<h3 className="m-0 max-w-24ch text-[clamp(1.4rem,1rem+1.6vw,2.4rem)] font-bold leading-[1.12] tracking-[-0.02em] text-slate-50">
 						Building Better Leaders. Scaling Businesses. Creating
 						Peak Performance.
@@ -184,7 +184,7 @@ function AboutCasacBenjali() {
 					</p>
 				</div>
 			</div>
-		</section>
+		</Container>
 	);
 }
 

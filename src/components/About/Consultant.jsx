@@ -6,6 +6,7 @@ import Desc from "../ui/Desc";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { CONSULTANT } from "@/data/about";
+import Container from "../ui/Container";
 
 const { eyebrow, heading, description, content, expertise, approach } = CONSULTANT;
 
@@ -210,134 +211,125 @@ function Consultant() {
 	);
 
 	return (
-		<section
+		<Container
 			ref={rootRef}
 			id="consultant"
-			className="relative w-full overflow-hidden bg-background px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]"
-		>
-			{/* ambient glow */}
-			<span
-				aria-hidden="true"
-				className="pointer-events-none absolute bottom-[-22%] left-[-12%] z-0 h-[min(780px,82vw)] w-[min(780px,82vw)] rounded-full bg-[radial-gradient(circle_at_center,rgba(0,163,255,0.06)_0%,rgba(217,154,50,0.04)_45%,transparent_72%)]"
-			/>
+			className="relative w-full overflow-hidden bg-background ">
+				{/* ambient glow */}
+				<span
+					aria-hidden="true"
+					className="pointer-events-none absolute bottom-[-22%] left-[-12%] z-0 h-[min(780px,82vw)] w-[min(780px,82vw)] rounded-full bg-[radial-gradient(circle_at_center,rgba(0,163,255,0.06)_0%,rgba(217,154,50,0.04)_45%,transparent_72%)]"
+				/>
 
-			<div className="relative z-1 mx-auto grid w-full max-w-[72rem] items-start gap-[clamp(48px,7vw,96px)] lg:grid-cols-2">
-				{/* LEFT — heading + short description */}
-				<div className="grid gap-[clamp(28px,4vw,44px)]">
-					<SectionTitle subtitle={eyebrow} title={heading} />
+				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] items-start gap-[clamp(48px,7vw,96px)] lg:grid-cols-2">
+					{/* LEFT — heading + short description */}
+					<div className="grid gap-[clamp(28px,4vw,44px)]">
+						<SectionTitle subtitle={eyebrow} title={heading} />
 
-					<div data-reveal="">
-						<Desc data={description} />
+						<div data-reveal="">
+							<Desc data={description} />
+						</div>
+
+						<div
+							data-reveal=""
+							className="grid gap-4 border-l-2 border-border pl-[clamp(18px,2.5vw,28px)]">
+							{content.map((paragraph, index) => (
+								<Desc key={index} data={paragraph} />
+							))}
+						</div>
 					</div>
 
-					<div
-						data-reveal=""
-						className="grid gap-4 border-l-2 border-border pl-[clamp(18px,2.5vw,28px)]"
-					>
-						{content.map((paragraph, index) => (
-							<Desc key={index} data={paragraph} />
-						))}
+					{/* RIGHT — key expertise */}
+					<div className="grid gap-[clamp(24px,3.5vw,40px)]">
+						<p
+							data-reveal=""
+							className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
+							Key Expertise
+						</p>
+
+						<ul
+							data-expertise-grid=""
+							className="grid gap-[clamp(14px,2vw,20px)] sm:grid-cols-2">
+							{expertise.map((item, index) => (
+								<li
+									key={item}
+									data-expertise=""
+									className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-border-subtle bg-surface/70 p-[clamp(16px,2vw,22px)] transition-colors duration-300 hover:border-brand-blue/50 hover:bg-surface-hover">
+									<span
+										aria-hidden="true"
+										className="text-xs font-bold tracking-[0.12em] text-brand-blue tabular-nums">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<h3 className="m-0 text-base font-semibold leading-snug tracking-[-0.01em] text-slate-50">
+										{item}
+									</h3>
+									<span
+										aria-hidden="true"
+										className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-brand-blue to-brand-gold transition-transform duration-500 group-hover:scale-x-100"
+									/>
+								</li>
+							))}
+						</ul>
 					</div>
 				</div>
 
-				{/* RIGHT — key expertise */}
-				<div className="grid gap-[clamp(24px,3.5vw,40px)]">
+				{/* approach connector — Strategy → Execution → Growth */}
+				<div
+					data-approach=""
+					className="relative z-1 mx-auto mt-[clamp(72px,10vw,144px)] w-full max-w-[72rem]">
 					<p
-						data-reveal=""
-						className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500"
-					>
-						Key Expertise
+						data-approach-label=""
+						className="m-0 mb-[clamp(32px,4.5vw,56px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
+						Consulting Approach
 					</p>
 
-					<ul
-						data-expertise-grid=""
-						className="grid gap-[clamp(14px,2vw,20px)] sm:grid-cols-2"
-					>
-						{expertise.map((item, index) => (
-							<li
-								key={item}
-								data-expertise=""
-								className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-border-subtle bg-surface/70 p-[clamp(16px,2vw,22px)] transition-colors duration-300 hover:border-brand-blue/50 hover:bg-surface-hover"
-							>
-								<span
-									aria-hidden="true"
-									className="text-xs font-bold tracking-[0.12em] text-brand-blue tabular-nums"
-								>
-									{String(index + 1).padStart(2, "0")}
-								</span>
-								<h3 className="m-0 text-base font-semibold leading-snug tracking-[-0.01em] text-slate-50">
-									{item}
-								</h3>
-								<span
-									aria-hidden="true"
-									className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-brand-blue to-brand-gold transition-transform duration-500 group-hover:scale-x-100"
-								/>
-							</li>
-						))}
-					</ul>
+					<div className="relative">
+						{/* mobile connector — vertical track + fill */}
+						<span
+							aria-hidden="true"
+							className="absolute bottom-1 left-[6px] top-1 w-px -translate-x-1/2 bg-white/10 lg:hidden"
+						/>
+						<span
+							aria-hidden="true"
+							data-fill-y=""
+							className="absolute bottom-1 left-[6px] top-1 w-px origin-top -translate-x-1/2 scale-y-0 bg-gradient-to-b from-brand-blue via-brand-blue/70 to-brand-gold lg:hidden"
+						/>
+						{/* desktop connector — horizontal track + fill */}
+						<span
+							aria-hidden="true"
+							className="absolute left-0 right-0 top-[6px] hidden h-px -translate-y-1/2 bg-white/10 lg:block"
+						/>
+						<span
+							aria-hidden="true"
+							data-fill-x=""
+							className="absolute left-0 right-0 top-[6px] hidden h-px origin-left -translate-y-1/2 scale-x-0 bg-gradient-to-r from-brand-blue via-brand-blue/70 to-brand-gold lg:block"
+						/>
+
+						<ol className="relative grid gap-[clamp(48px,6vw,72px)] lg:grid-cols-3 lg:gap-6">
+							{approach.map(({ title, caption }) => (
+								<li
+									key={title}
+									data-approach-step=""
+									className="relative pl-9 lg:flex lg:flex-col lg:items-center lg:pl-0 lg:pt-9 lg:text-center">
+									<span
+										aria-hidden="true"
+										data-approach-dot=""
+										className="absolute left-[6px] top-[7px] h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-brand-blue bg-brand-blue shadow-[0_0_0_5px_rgba(0,163,255,0.12)] lg:left-1/2 lg:top-[6px] lg:-translate-y-1/2"
+									/>
+
+									<h3 className="m-0 text-lg font-bold leading-tight tracking-[-0.02em] text-slate-50">
+										{title}
+									</h3>
+
+									<p className="m-0 mt-2.5 max-w-[30ch] text-sm leading-[1.6] text-slate-400">
+										{caption}
+									</p>
+								</li>
+							))}
+						</ol>
+					</div>
 				</div>
-			</div>
-
-			{/* approach connector — Strategy → Execution → Growth */}
-			<div
-				data-approach=""
-				className="relative z-1 mx-auto mt-[clamp(72px,10vw,144px)] w-full max-w-[72rem]"
-			>
-				<p
-					data-approach-label=""
-					className="m-0 mb-[clamp(32px,4.5vw,56px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500"
-				>
-					Consulting Approach
-				</p>
-
-				<div className="relative">
-					{/* mobile connector — vertical track + fill */}
-					<span
-						aria-hidden="true"
-						className="absolute bottom-1 left-[6px] top-1 w-px -translate-x-1/2 bg-white/10 lg:hidden"
-					/>
-					<span
-						aria-hidden="true"
-						data-fill-y=""
-						className="absolute bottom-1 left-[6px] top-1 w-px origin-top -translate-x-1/2 scale-y-0 bg-gradient-to-b from-brand-blue via-brand-blue/70 to-brand-gold lg:hidden"
-					/>
-					{/* desktop connector — horizontal track + fill */}
-					<span
-						aria-hidden="true"
-						className="absolute left-0 right-0 top-[6px] hidden h-px -translate-y-1/2 bg-white/10 lg:block"
-					/>
-					<span
-						aria-hidden="true"
-						data-fill-x=""
-						className="absolute left-0 right-0 top-[6px] hidden h-px origin-left -translate-y-1/2 scale-x-0 bg-gradient-to-r from-brand-blue via-brand-blue/70 to-brand-gold lg:block"
-					/>
-
-					<ol className="relative grid gap-[clamp(48px,6vw,72px)] lg:grid-cols-3 lg:gap-6">
-						{approach.map(({ title, caption }) => (
-							<li
-								key={title}
-								data-approach-step=""
-								className="relative pl-9 lg:flex lg:flex-col lg:items-center lg:pl-0 lg:pt-9 lg:text-center"
-							>
-								<span
-									aria-hidden="true"
-									data-approach-dot=""
-									className="absolute left-[6px] top-[7px] h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-brand-blue bg-brand-blue shadow-[0_0_0_5px_rgba(0,163,255,0.12)] lg:left-1/2 lg:top-[6px] lg:-translate-y-1/2"
-								/>
-
-								<h3 className="m-0 text-lg font-bold leading-tight tracking-[-0.02em] text-slate-50">
-									{title}
-								</h3>
-
-								<p className="m-0 mt-2.5 max-w-[30ch] text-sm leading-[1.6] text-slate-400">
-									{caption}
-								</p>
-							</li>
-						))}
-					</ol>
-				</div>
-			</div>
-		</section>
+		</Container>
 	);
 }
 

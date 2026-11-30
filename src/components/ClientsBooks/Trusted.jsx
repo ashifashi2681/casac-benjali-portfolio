@@ -7,6 +7,7 @@ import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { counterUpAll } from "@/animations/counter";
 import { TRUSTED } from "@/data/clientsBooks";
+import Container from "../ui/Container";
 
 const { eyebrow, heading, paragraphs, clients, note, impact } = TRUSTED;
 
@@ -26,9 +27,9 @@ function Trusted() {
 			const root = rootRef.current;
 			if (!root) return;
 
-			const reducedMotion = window
-				.matchMedia("(prefers-reduced-motion: reduce)")
-				.matches;
+			const reducedMotion = window.matchMedia(
+				"(prefers-reduced-motion: reduce)"
+			).matches;
 
 			/*
 			 * Intro copy — settles in after the heading reveal
@@ -126,10 +127,9 @@ function Trusted() {
 	);
 
 	return (
-		<section
+		<Container
 			id="trusted"
-			className="relative w-full overflow-hidden bg-background px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]"
-		>
+			className="relative  overflow-hidden bg-background">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -153,8 +153,7 @@ function Trusted() {
 							<li
 								key={client.name}
 								data-logo=""
-								className="group relative flex min-h-[clamp(108px,13vw,152px)] items-center justify-center border-r border-b border-border-subtle bg-surface-soft/40 px-4 transition-colors duration-500 hover:bg-surface/70 [will-change:transform,opacity,filter]"
-							>
+								className="group relative flex min-h-[clamp(108px,13vw,152px)] items-center justify-center border-r border-b border-border-subtle bg-surface-soft/40 px-4 transition-colors duration-500 hover:bg-surface/70 [will-change:transform,opacity,filter]">
 								{/*
 								 * Authorised brand logo goes here. Drop the asset into
 								 * /public/images/clients/, then replace the placeholder
@@ -185,14 +184,12 @@ function Trusted() {
 				{/* IMPACT HIGHLIGHTS */}
 				<ul
 					data-stats=""
-					className="grid list-none grid-cols-1 gap-[clamp(28px,4vw,48px)] sm:grid-cols-3"
-				>
+					className="grid list-none grid-cols-1 gap-[clamp(28px,4vw,48px)] sm:grid-cols-3">
 					{impact.map((stat) => (
 						<li
 							key={stat.label}
 							data-stat=""
-							className="relative border-l-2 border-brand-blue/60 pl-[clamp(18px,2vw,26px)]"
-						>
+							className="relative border-l-2 border-brand-blue/60 pl-[clamp(18px,2vw,26px)]">
 							<p className="flex flex-wrap items-baseline gap-1.5 text-xxl font-extrabold leading-none tracking-[-0.04em] tabular-nums text-foreground">
 								{stat.value != null ? (
 									<span data-count={stat.value} />
@@ -213,7 +210,7 @@ function Trusted() {
 					))}
 				</ul>
 			</div>
-		</section>
+		</Container>
 	);
 }
 

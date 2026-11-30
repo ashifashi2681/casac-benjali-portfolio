@@ -6,6 +6,7 @@ import Desc from "../ui/Desc";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { PHILOSOPHY } from "@/data/about";
+import Container from "../ui/Container";
 
 const { eyebrow, heading, description, content, principles } = PHILOSOPHY;
 
@@ -72,10 +73,7 @@ function Philosophy() {
 			const principlesLabel = root.querySelector(
 				"[data-principles-label]"
 			);
-			const principleItems = gsap.utils.toArray(
-				"[data-principle]",
-				root
-			);
+			const principleItems = gsap.utils.toArray("[data-principle]", root);
 			let principlesTl;
 			if (principlesRoot && principleItems.length && !reducedMotion) {
 				/* Hidden before first paint — useGSAP runs in a layout effect. */
@@ -165,7 +163,11 @@ function Philosophy() {
 						.fromTo(
 							word,
 							{ color: HIGHLIGHT_DIM },
-							{ color: HIGHLIGHT_LIT, duration: 0.6, ease: "power2.out" },
+							{
+								color: HIGHLIGHT_LIT,
+								duration: 0.6,
+								ease: "power2.out",
+							},
 							0.18
 						)
 				);
@@ -191,11 +193,10 @@ function Philosophy() {
 	);
 
 	return (
-		<section
+		<Container
 			ref={rootRef}
 			id="philosophy"
-			className="relative w-full overflow-hidden bg-background px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]"
-		>
+			className="relative overflow-hidden bg-background">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -208,19 +209,21 @@ function Philosophy() {
 					<span
 						aria-hidden="true"
 						data-quote-mark=""
-						className="pointer-events-none absolute -top-[clamp(30px,5vw,64px)] left-1/2 -translate-x-1/2 select-none font-serif text-[clamp(120px,18vw,260px)] leading-none text-brand-gold/10"
-					>
+						className="pointer-events-none absolute -top-[clamp(30px,5vw,64px)] left-1/2 -translate-x-1/2 select-none font-serif text-[clamp(120px,18vw,260px)] leading-none text-brand-gold/10">
 						“
 					</span>
 
-					<SectionTitle align="center" subtitle={eyebrow} title={heading} />
+					<SectionTitle
+						align="center"
+						subtitle={eyebrow}
+						title={heading}
+					/>
 				</div>
 
 				{/* short description + short content — centred manifesto intro */}
 				<div
 					data-reveal=""
-					className="mx-auto mt-[clamp(36px,5vw,64px)] grid max-w-[46rem] justify-items-center gap-[clamp(16px,2.4vw,24px)] text-center"
-				>
+					className="mx-auto mt-[clamp(36px,5vw,64px)] grid max-w-[46rem] justify-items-center gap-[clamp(16px,2.4vw,24px)] text-center">
 					<Desc data={description} />
 
 					{content.map((paragraph, index) => (
@@ -232,12 +235,10 @@ function Philosophy() {
 			{/* core principles — sequential manifesto lines */}
 			<div
 				data-principles=""
-				className="relative z-1 mx-auto mt-[clamp(88px,11vw,160px)] w-full max-w-[64rem]"
-			>
+				className="relative z-1 mx-auto mt-[clamp(88px,11vw,160px)] w-full max-w-[64rem]">
 				<p
 					data-principles-label=""
-					className="m-0 mb-[clamp(28px,4vw,48px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500"
-				>
+					className="m-0 mb-[clamp(28px,4vw,48px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
 					Core Principles
 				</p>
 
@@ -249,12 +250,10 @@ function Philosophy() {
 							<li
 								key={title}
 								data-principle=""
-								className="relative grid gap-[clamp(12px,2vw,20px)] border-b border-border-subtle py-[clamp(28px,4vw,44px)] pl-[clamp(48px,7vw,84px)] first:border-t lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-baseline"
-							>
+								className="relative grid gap-[clamp(12px,2vw,20px)] border-b border-border-subtle py-[clamp(28px,4vw,44px)] pl-[clamp(48px,7vw,84px)] first:border-t lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-baseline">
 								<span
 									aria-hidden="true"
-									className="absolute left-0 top-[clamp(32px,4.4vw,50px)] text-sm font-bold tracking-[0.12em] text-brand-gold tabular-nums"
-								>
+									className="absolute left-0 top-[clamp(32px,4.4vw,50px)] text-sm font-bold tracking-[0.12em] text-brand-gold tabular-nums">
 									{String(index + 1).padStart(2, "0")}
 								</span>
 
@@ -266,7 +265,9 @@ function Philosophy() {
 											data-highlight-sweep=""
 											className="absolute inset-x-[-0.14em] inset-y-[0.06em] origin-left scale-x-0 rounded-sm bg-gradient-to-r from-brand-gold/25 via-brand-gold/12 to-brand-gold/0"
 										/>
-										<span data-highlight-word="" className="relative">
+										<span
+											data-highlight-word=""
+											className="relative">
 											{highlight}
 										</span>
 									</span>
@@ -281,7 +282,7 @@ function Philosophy() {
 					})}
 				</ul>
 			</div>
-		</section>
+		</Container>
 	);
 }
 

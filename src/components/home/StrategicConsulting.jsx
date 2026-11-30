@@ -4,6 +4,7 @@ import { useRef } from "react";
 import SectionTitle from "../ui/SectionTitle";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
+import Container from "../ui/Container";
 
 const STAGES = [
 	{
@@ -174,9 +175,9 @@ function StrategicConsulting() {
 	);
 
 	return (
-		<section
+		<Container
 			ref={rootRef}
-			className="relative w-full overflow-hidden bg-[#050505]">
+			className="relative overflow-hidden bg-[#050505]">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -184,7 +185,7 @@ function StrategicConsulting() {
 			/>
 
 			{/* HEADER / INTRO */}
-			<div className="relative z-1 w-full px-[clamp(24px,7vw,120px)] pt-[clamp(96px,12vw,180px)]">
+			<div className="relative z-1 w-full pt-[clamp(96px,12vw,180px)]">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(32px,4vw,56px)]">
 					<SectionTitle title="Strategic Consulting" />
 
@@ -236,7 +237,7 @@ function StrategicConsulting() {
 			{/* STAGE JOURNEY â€” sticky rail with progress line */}
 			<div
 				data-journey-scroll=""
-				className="relative z-1 mt-[clamp(72px,9vw,140px)] px-[clamp(24px,7vw,120px)]">
+				className="relative z-1 mt-[clamp(72px,9vw,140px)]">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(36px,5vw,64px)]">
 					<p
 						data-reveal=""
@@ -286,7 +287,7 @@ function StrategicConsulting() {
 			{/* CLOSING JOURNEY + CTA */}
 			<div
 				data-journey=""
-				className="relative z-1 mt-[clamp(96px,12vw,180px)] px-[clamp(24px,7vw,120px)] pb-[clamp(96px,12vw,180px)]">
+				className="relative z-1 mt-[clamp(96px,12vw,180px)] pb-[clamp(96px,12vw,180px)]">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(36px,5vw,64px)]">
 					<div data-reveal="" className="grid gap-5">
 						<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
@@ -332,7 +333,10 @@ function StrategicConsulting() {
 								label: "Explore Strategic Consulting",
 								href: "/contact",
 							},
-							{ label: "Book a Consultation", href: "/contact" },
+							{
+								label: "Book a Consultation",
+								href: "/contact",
+							},
 						].map((link) => (
 							<a
 								key={link.label}
@@ -351,7 +355,7 @@ function StrategicConsulting() {
 					</div>
 				</div>
 			</div>
-		</section>
+		</Container>
 	);
 }
 

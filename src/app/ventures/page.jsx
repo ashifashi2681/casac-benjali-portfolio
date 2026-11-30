@@ -7,14 +7,16 @@ import Venture from '@/components/Ventures/Venture';
 import React from 'react'
 
 function Ventures() {
-  return <div className="bg-yellow-800">
-    <Entrepreneur />
-    <BusinessOpportunities />
-    <EntrepreneurialJourney />
-    {/* <Venture /> */}
-    {/* <IndustryVentures /> */}
-    <Execution />
-  </div>;
+  return (
+		<div className="bg-yellow-800">
+			<Entrepreneur /* container */ />
+			<BusinessOpportunities /* container */ />
+			<EntrepreneurialJourney /* container */ />
+			<Venture /* container */ />
+			<IndustryVentures /* container */ />
+			<Execution /* container */ />
+		</div>
+  );
 }
 
 export default Ventures

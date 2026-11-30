@@ -6,6 +6,7 @@ import Desc from "../ui/Desc";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { EXPERIENCE } from "@/data/about";
+import Container from "../ui/Container";
 
 const { eyebrow, heading, description, stats } = EXPERIENCE;
 
@@ -210,92 +211,101 @@ function Experience() {
 	);
 
 	return (
-		<section
+		<Container
 			ref={rootRef}
-			className="relative w-full overflow-hidden bg-background px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]"
-		>
-			{/* ambient glow */}
-			<span
-				aria-hidden="true"
-				className="pointer-events-none absolute bottom-[-24%] left-[-14%] z-0 h-[min(780px,82vw)] w-[min(780px,82vw)] rounded-full bg-[radial-gradient(circle_at_center,rgba(217,154,50,0.055)_0%,rgba(0,163,255,0.04)_45%,transparent_72%)]"
-			/>
+			className="relative overflow-hidden bg-background">
+				{/* ambient glow */}
+				<span
+					aria-hidden="true"
+					className="pointer-events-none absolute bottom-[-24%] left-[-14%] z-0 h-[min(780px,82vw)] w-[min(780px,82vw)] rounded-full bg-[radial-gradient(circle_at_center,rgba(217,154,50,0.055)_0%,rgba(0,163,255,0.04)_45%,transparent_72%)]"
+				/>
 
-			<div className="relative z-1 mx-auto grid w-full max-w-[72rem] justify-items-center gap-[clamp(40px,5vw,64px)]">
-				<SectionTitle align="center" subtitle={eyebrow} title={heading} />
+				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] justify-items-center gap-[clamp(40px,5vw,64px)]">
+					<SectionTitle
+						align="center"
+						subtitle={eyebrow}
+						title={heading}
+					/>
 
-				<div data-reveal="" className="mx-auto max-w-[64ch] text-center">
-					<Desc data={description} />
-				</div>
+					<div
+						data-reveal=""
+						className="mx-auto max-w-[64ch] text-center">
+						<Desc data={description} />
+					</div>
 
-				{/* impact statistics */}
-				<div data-stats="" className="mt-[clamp(16px,3vw,40px)] w-full">
-					<p
-						data-stats-label=""
-						className="m-0 mb-[clamp(32px,4.5vw,56px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500"
-					>
-						Impact Statistics
-					</p>
+					{/* impact statistics */}
+					<div
+						data-stats=""
+						className="mt-[clamp(16px,3vw,40px)] w-full">
+						<p
+							data-stats-label=""
+							className="m-0 mb-[clamp(32px,4.5vw,56px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
+							Impact Statistics
+						</p>
 
-					<div className="relative">
-						{/* mobile connector — vertical track + fill */}
-						<span
-							aria-hidden="true"
-							className="absolute bottom-1 left-[6px] top-1 w-px -translate-x-1/2 bg-white/10 lg:hidden"
-						/>
-						<span
-							aria-hidden="true"
-							data-fill-y=""
-							className="absolute bottom-1 left-[6px] top-1 w-px origin-top -translate-x-1/2 scale-y-0 bg-gradient-to-b from-brand-blue via-brand-blue/70 to-brand-gold lg:hidden"
-						/>
-						{/* desktop connector — horizontal track + fill */}
-						<span
-							aria-hidden="true"
-							className="absolute left-0 right-0 top-[6px] hidden h-px -translate-y-1/2 bg-white/10 lg:block"
-						/>
-						<span
-							aria-hidden="true"
-							data-fill-x=""
-							className="absolute left-0 right-0 top-[6px] hidden h-px origin-left -translate-y-1/2 scale-x-0 bg-gradient-to-r from-brand-blue via-brand-blue/70 to-brand-gold lg:block"
-						/>
+						<div className="relative">
+							{/* mobile connector — vertical track + fill */}
+							<span
+								aria-hidden="true"
+								className="absolute bottom-1 left-[6px] top-1 w-px -translate-x-1/2 bg-white/10 lg:hidden"
+							/>
+							<span
+								aria-hidden="true"
+								data-fill-y=""
+								className="absolute bottom-1 left-[6px] top-1 w-px origin-top -translate-x-1/2 scale-y-0 bg-gradient-to-b from-brand-blue via-brand-blue/70 to-brand-gold lg:hidden"
+							/>
+							{/* desktop connector — horizontal track + fill */}
+							<span
+								aria-hidden="true"
+								className="absolute left-0 right-0 top-[6px] hidden h-px -translate-y-1/2 bg-white/10 lg:block"
+							/>
+							<span
+								aria-hidden="true"
+								data-fill-x=""
+								className="absolute left-0 right-0 top-[6px] hidden h-px origin-left -translate-y-1/2 scale-x-0 bg-gradient-to-r from-brand-blue via-brand-blue/70 to-brand-gold lg:block"
+							/>
 
-						<ol className="relative grid gap-[clamp(48px,6vw,72px)] lg:grid-cols-3 lg:gap-6">
-							{stats.map((stat) => (
-								<li
-									key={stat.label}
-									data-stat=""
-									className="relative pl-9 lg:flex lg:flex-col lg:pl-0 lg:pt-9"
-								>
-									<span
-										aria-hidden="true"
-										data-stat-dot=""
-										className="absolute left-[6px] top-[7px] h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-brand-blue bg-brand-blue shadow-[0_0_0_5px_rgba(0,163,255,0.12)] lg:left-0 lg:top-[6px] lg:translate-x-0 lg:-translate-y-1/2"
-									/>
+							<ol className="relative grid gap-[clamp(48px,6vw,72px)] lg:grid-cols-3 lg:gap-6">
+								{stats.map((stat) => (
+									<li
+										key={stat.label}
+										data-stat=""
+										className="relative pl-9 lg:flex lg:flex-col lg:pl-0 lg:pt-9">
+										<span
+											aria-hidden="true"
+											data-stat-dot=""
+											className="absolute left-[6px] top-[7px] h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-brand-blue bg-brand-blue shadow-[0_0_0_5px_rgba(0,163,255,0.12)] lg:left-0 lg:top-[6px] lg:translate-x-0 lg:-translate-y-1/2"
+										/>
 
-									<p className="m-0 flex items-baseline gap-1.5 whitespace-nowrap text-xxxl font-extrabold leading-none tracking-[-0.03em] text-slate-50">
-										<span data-counter="" data-value={stat.value}>
-											{stat.value.toLocaleString("en-US")}
-										</span>
-										<span className="text-[0.5em] font-bold text-brand-gold">
-											{stat.suffix}
-										</span>
-									</p>
-
-									<p className="m-0 mt-4 text-xs font-bold uppercase tracking-[0.18em] text-brand-gold">
-										{stat.label}
-									</p>
-
-									{stat.detail ? (
-										<p className="m-0 mt-3 max-w-[34ch] text-sm leading-[1.65] text-slate-400">
-											{stat.detail}
+										<p className="m-0 flex items-baseline gap-1.5 whitespace-nowrap text-xxxl font-extrabold leading-none tracking-[-0.03em] text-slate-50">
+											<span
+												data-counter=""
+												data-value={stat.value}>
+												{stat.value.toLocaleString(
+													"en-US"
+												)}
+											</span>
+											<span className="text-[0.5em] font-bold text-brand-gold">
+												{stat.suffix}
+											</span>
 										</p>
-									) : null}
-								</li>
-							))}
-						</ol>
+
+										<p className="m-0 mt-4 text-xs font-bold uppercase tracking-[0.18em] text-brand-gold">
+											{stat.label}
+										</p>
+
+										{stat.detail ? (
+											<p className="m-0 mt-3 max-w-[34ch] text-sm leading-[1.65] text-slate-400">
+												{stat.detail}
+											</p>
+										) : null}
+									</li>
+								))}
+							</ol>
+						</div>
 					</div>
 				</div>
-			</div>
-		</section>
+		</Container>
 	);
 }
 

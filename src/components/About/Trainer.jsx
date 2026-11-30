@@ -7,6 +7,7 @@ import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { TRAINER } from "@/data/about";
 import Card from "../ui/Card";
+import Container from "../ui/Container";
 
 const { eyebrow, heading, description, content, modules, sequence } = TRAINER;
 
@@ -167,12 +168,14 @@ function Trainer() {
 					/* Settle straight to the final state — no animation. */
 					if (cycleFill) {
 						gsap.set(cycleFill, {
-							scaleX: (activeModuleRef.current + 1) / modules.length,
+							scaleX:
+								(activeModuleRef.current + 1) / modules.length,
 						});
 					}
 				} else {
 					/* Hidden before first paint — useGSAP runs in a layout effect. */
-					if (modulesLabel) gsap.set(modulesLabel, { y: 16, opacity: 0 });
+					if (modulesLabel)
+						gsap.set(modulesLabel, { y: 16, opacity: 0 });
 					gsap.set(moduleItems, { y: 26, opacity: 0 });
 					if (panel) gsap.set(panel, { y: 26, opacity: 0 });
 
@@ -263,9 +266,15 @@ function Trainer() {
 			const sequenceRoot = root.querySelector("[data-sequence]");
 			let sequenceTl;
 			if (sequenceRoot) {
-				const label = sequenceRoot.querySelector("[data-sequence-label]");
-				const fillY = sequenceRoot.querySelector("[data-sequence-fill-y]");
-				const fillX = sequenceRoot.querySelector("[data-sequence-fill-x]");
+				const label = sequenceRoot.querySelector(
+					"[data-sequence-label]"
+				);
+				const fillY = sequenceRoot.querySelector(
+					"[data-sequence-fill-y]"
+				);
+				const fillX = sequenceRoot.querySelector(
+					"[data-sequence-fill-x]"
+				);
 				const dots = gsap.utils.toArray(
 					"[data-sequence-dot]",
 					sequenceRoot
@@ -392,10 +401,10 @@ function Trainer() {
 	);
 
 	return (
-		<section
+		<Container
 			ref={rootRef}
 			id="global-training"
-			className="relative w-full overflow-hidden bg-background px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]">
+			className="relative overflow-hidden bg-background">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -551,50 +560,44 @@ function Trainer() {
 					{/* expanded module panel — desktop */}
 					<aside data-panel="" className="relative hidden lg:block">
 						<Card cardClass="sticky top-0 overflow-hidden rounded-2xl !p-0">
+							<div
+								ref={panelContentRef}
+								className="relative grid gap-[clamp(14px,1.6vw,20px)] p-[clamp(28px,3.5vw,44px)]">
+								<span
+									aria-hidden="true"
+									className="pointer-events-none absolute -right-3 -top-7 select-none text-[clamp(96px,9vw,150px)] font-extrabold leading-none tracking-[-0.02em] text-white/5 tabular-nums">
+									{String(activeModule + 1).padStart(2, "0")}
+								</span>
+
+								<p className="m-0 text-xxs font-bold uppercase tracking-[0.22em] text-brand-gold">
+									Module{" "}
+									{String(activeModule + 1).padStart(2, "0")}{" "}
+									/ {TOTAL_MODULES}
+								</p>
+
+								<h3 className="m-0 max-w-[24ch] text-lg font-bold leading-tight tracking-[-0.02em] text-slate-50">
+									{modules[activeModule].title}
+								</h3>
+
+								<p className="m-0 text-sm leading-[1.65] text-slate-400">
+									{modules[activeModule].description}
+								</p>
+							</div>
+							<div className="relative px-[clamp(28px,3.5vw,44px)] pb-[clamp(28px,3.5vw,44px)]">
+								<p
+									aria-hidden="true"
+									className="m-0 mb-3 text-xxs font-bold uppercase tracking-[0.2em] text-slate-500">
+									Module Progress
+								</p>
 								<div
-									ref={panelContentRef}
-									className="relative grid gap-[clamp(14px,1.6vw,20px)] p-[clamp(28px,3.5vw,44px)]">
+									aria-hidden="true"
+									className="h-1 w-full overflow-hidden rounded-full bg-white/10">
 									<span
-										aria-hidden="true"
-										className="pointer-events-none absolute -right-3 -top-7 select-none text-[clamp(96px,9vw,150px)] font-extrabold leading-none tracking-[-0.02em] text-white/5 tabular-nums">
-										{String(activeModule + 1).padStart(
-											2,
-											"0"
-										)}
-									</span>
-
-									<p className="m-0 text-xxs font-bold uppercase tracking-[0.22em] text-brand-gold">
-										Module{" "}
-										{String(activeModule + 1).padStart(
-											2,
-											"0"
-										)}{" "}
-										/ {TOTAL_MODULES}
-									</p>
-
-									<h3 className="m-0 max-w-[24ch] text-lg font-bold leading-tight tracking-[-0.02em] text-slate-50">
-										{modules[activeModule].title}
-									</h3>
-
-									<p className="m-0 text-sm leading-[1.65] text-slate-400">
-										{modules[activeModule].description}
-									</p>
+										ref={panelMeterRef}
+										className="block h-full w-full origin-left scale-x-[16.67%] rounded-full bg-gradient-to-r from-brand-gold to-brand-blue"
+									/>
 								</div>
-								<div className="relative px-[clamp(28px,3.5vw,44px)] pb-[clamp(28px,3.5vw,44px)]">
-									<p
-										aria-hidden="true"
-										className="m-0 mb-3 text-xxs font-bold uppercase tracking-[0.2em] text-slate-500">
-										Module Progress
-									</p>
-									<div
-										aria-hidden="true"
-										className="h-1 w-full overflow-hidden rounded-full bg-white/10">
-										<span
-											ref={panelMeterRef}
-											className="block h-full w-full origin-left scale-x-[16.67%] rounded-full bg-gradient-to-r from-brand-gold to-brand-blue"
-										/>
-									</div>
-								</div>
+							</div>
 						</Card>
 						{/* <div className="sticky top-24 overflow-hidden rounded-2xl border border-border-subtle bg-surface/70">
 							<div
@@ -699,7 +702,7 @@ function Trainer() {
 					</ol>
 				</div>
 			</div>
-		</section>
+		</Container>
 	);
 }
 

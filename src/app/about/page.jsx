@@ -1,5 +1,4 @@
 import AboutCasacBenjali from '@/components/About/AboutCasacBenjali';
-import AboutUs from '@/components/About/AboutUs'
 import BusinessCoach from '@/components/About/BusinessCoach';
 import Consultant from '@/components/About/Consultant';
 import Experience from '@/components/About/Experience';
@@ -14,17 +13,16 @@ import React from 'react'
 function About() {
   return (
 		<div className="bg-red-800">
-      <AboutCasacBenjali />
-			{/* <AboutUs /> */}
-      <Journey />
-      <SalesStrategy />
-      <Experience />
-      <Consultant />
-      <BusinessCoach />
-      <SalesCoach />
-      <LeadershipCoach />
-      <Trainer />
-      <Philosophy />
+			<AboutCasacBenjali /* container */ />
+			<Journey /* container */ />
+			<SalesStrategy /* container */ />
+			<Experience /* container */ />
+			<Consultant /* container */ />
+			<BusinessCoach /* container */ />
+			<SalesCoach /* container */ />
+			<LeadershipCoach /* container */ />
+			<Trainer /* container */ />
+			<Philosophy /* container */ />
 		</div>
   );
 }

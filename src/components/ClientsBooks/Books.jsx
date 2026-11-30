@@ -5,6 +5,7 @@ import Link from "next/link";
 import SectionTitle from "../ui/SectionTitle";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
+import Container from "../ui/Container";
 
 const BOOKS = [
 	{ number: "01", title: "Peak Performance", headline: "Unlock Your Potential. Perform at Your Best.", description: "Explore personal and professional performance with ideas focused on reaching your peak potential.", coverClass: "from-[#153d5a] via-[#0c2334] to-[#07131e]", accentClass: "bg-brand-blue", accentTextClass: "text-brand-blue" },
@@ -65,51 +66,161 @@ function Books() {
 	}, { scope: rootRef });
 
 	return (
-		<section id="books" ref={rootRef} aria-labelledby="books-heading" className="relative isolate overflow-hidden bg-background px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]">
-			<span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[29%] h-[min(48vw,650px)] w-[min(48vw,650px)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,163,255,0.2)_0%,rgba(11,45,69,0.23)_36%,transparent_70%)] blur-xl" />
-			<span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]" />
+		<Container
+			id="books"
+			ref={rootRef}
+			aria-labelledby="books-heading"
+			className="relative isolate overflow-hidden bg-background">
+				<span
+					aria-hidden="true"
+					className="pointer-events-none absolute left-1/2 top-[29%] h-[min(48vw,650px)] w-[min(48vw,650px)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,163,255,0.2)_0%,rgba(11,45,69,0.23)_36%,transparent_70%)] blur-xl"
+				/>
+				<span
+					aria-hidden="true"
+					className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]"
+				/>
 
-			<div className="relative mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,80px)]">
-				<div className="grid gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(22rem,0.65fr)] lg:items-end lg:gap-16">
-					<div id="books-heading"><SectionTitle subtitle="Selected Reads" title="Ideas Worth Reading. Insights Worth Applying." /></div>
-					<p data-books-reveal="" className="max-w-[39ch] text-base leading-[1.7] text-foreground-secondary sm:text-md">Explore featured books by Casac Benjali, bringing together practical perspectives on personal performance, entrepreneurship, and turning potential into progress.</p>
-				</div>
+				<div className="relative mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,80px)]">
+					<div className="grid gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(22rem,0.65fr)] lg:items-end lg:gap-16">
+						<div id="books-heading">
+							<SectionTitle
+								subtitle="Selected Reads"
+								title="Ideas Worth Reading. Insights Worth Applying."
+							/>
+						</div>
+						<p
+							data-books-reveal=""
+							className="max-w-[39ch] text-base leading-[1.7] text-foreground-secondary sm:text-md">
+							Explore featured books by Casac Benjali, bringing
+							together practical perspectives on personal
+							performance, entrepreneurship, and turning potential
+							into progress.
+						</p>
+					</div>
 
-				<div className="grid gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(23rem,1fr)] lg:items-center lg:gap-[clamp(48px,8vw,120px)]">
-					<div data-books-reveal="" className="order-2 lg:order-1">
-						<p className={`text-xs font-bold uppercase tracking-[0.2em] ${activeBook.accentTextClass}`}>{activeBook.number} — Featured book</p>
-						<h3 aria-live="polite" className="mt-4 text-xxxl font-extrabold leading-[0.94] tracking-[-0.055em] text-foreground">{activeBook.title}</h3>
-						<p className="mt-5 max-w-[27ch] text-lg font-semibold leading-[1.3] tracking-[-0.025em] text-foreground-secondary">{activeBook.headline}</p>
-						<p className="mt-5 max-w-[40ch] text-base leading-[1.7] text-foreground-secondary">{activeBook.description}</p>
-						<Link href={`/contact?book=${encodeURIComponent(activeBook.title)}`} className="group mt-8 inline-flex items-center gap-3 border-b border-foreground/30 pb-2 text-sm font-bold uppercase tracking-[0.14em] text-foreground transition-colors duration-300 hover:border-brand-blue hover:text-brand-blue motion-reduce:transition-none">Explore Book <Arrow /></Link>
-						<div className="mt-10 flex items-center gap-3" aria-label="Choose a featured book">
-							{BOOKS.map((book, index) => <button key={book.title} type="button" aria-pressed={activeIndex === index} aria-label={`Show ${book.title}`} onClick={() => selectBook(index)} className={`inline-flex h-11 w-11 items-center justify-center rounded-full border text-xs font-bold tracking-wider transition-all duration-300 motion-reduce:transition-none ${activeIndex === index ? "border-brand-blue bg-brand-blue text-background shadow-[0_0_22px_rgba(0,163,255,0.3)]" : "border-border-strong bg-surface/55 text-foreground-secondary hover:border-foreground-secondary hover:text-foreground"}`}>{book.number}</button>)}
+					<div className="grid gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(23rem,1fr)] lg:items-center lg:gap-[clamp(48px,8vw,120px)]">
+						<div
+							data-books-reveal=""
+							className="order-2 lg:order-1">
+							<p
+								className={`text-xs font-bold uppercase tracking-[0.2em] ${activeBook.accentTextClass}`}>
+								{activeBook.number} — Featured book
+							</p>
+							<h3
+								aria-live="polite"
+								className="mt-4 text-xxxl font-extrabold leading-[0.94] tracking-[-0.055em] text-foreground">
+								{activeBook.title}
+							</h3>
+							<p className="mt-5 max-w-[27ch] text-lg font-semibold leading-[1.3] tracking-[-0.025em] text-foreground-secondary">
+								{activeBook.headline}
+							</p>
+							<p className="mt-5 max-w-[40ch] text-base leading-[1.7] text-foreground-secondary">
+								{activeBook.description}
+							</p>
+							<Link
+								href={`/contact?book=${encodeURIComponent(
+									activeBook.title
+								)}`}
+								className="group mt-8 inline-flex items-center gap-3 border-b border-foreground/30 pb-2 text-sm font-bold uppercase tracking-[0.14em] text-foreground transition-colors duration-300 hover:border-brand-blue hover:text-brand-blue motion-reduce:transition-none">
+								Explore Book <Arrow />
+							</Link>
+							<div
+								className="mt-10 flex items-center gap-3"
+								aria-label="Choose a featured book">
+								{BOOKS.map((book, index) => (
+									<button
+										key={book.title}
+										type="button"
+										aria-pressed={activeIndex === index}
+										aria-label={`Show ${book.title}`}
+										onClick={() => selectBook(index)}
+										className={`inline-flex h-11 w-11 items-center justify-center rounded-full border text-xs font-bold tracking-wider transition-all duration-300 motion-reduce:transition-none ${
+											activeIndex === index
+												? "border-brand-blue bg-brand-blue text-background shadow-[0_0_22px_rgba(0,163,255,0.3)]"
+												: "border-border-strong bg-surface/55 text-foreground-secondary hover:border-foreground-secondary hover:text-foreground"
+										}`}>
+										{book.number}
+									</button>
+								))}
+							</div>
+						</div>
+
+						<div
+							data-books-reveal=""
+							className="order-1 lg:order-2">
+							{/* Desktop: layered orbit with deliberate, restrained depth. */}
+							<div
+								data-orbit-scene=""
+								className="relative mx-auto hidden h-[clamp(420px,50vw,590px)] w-full max-w-[42rem] [perspective:1600px] md:block">
+								<span
+									aria-hidden="true"
+									className="absolute left-1/2 top-1/2 h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-blue/15"
+								/>
+								{BOOKS.map((book, index) => {
+									const isActive = activeIndex === index;
+									return (
+										<Link
+											key={book.title}
+											href={`/contact?book=${encodeURIComponent(
+												book.title
+											)}`}
+											aria-label={`Explore ${book.title}`}
+											className={`absolute top-1/2 block w-[clamp(190px,23vw,285px)] transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+												isActive
+													? "left-[43%] z-20 -translate-x-1/2 -translate-y-1/2 scale-100 opacity-100 [transform:rotateY(-7deg)_rotateZ(-2deg)]"
+													: "left-[67%] z-10 -translate-x-1/2 -translate-y-[43%] scale-[0.72] opacity-55 blur-[1px] [transform:rotateY(-18deg)_rotateZ(7deg)] hover:opacity-80"
+											}`}>
+											<BookCover
+												book={book}
+												active={isActive}
+											/>
+										</Link>
+									);
+								})}
+							</div>
+
+							{/* Mobile: native horizontal swipe with snap points. */}
+							<div
+								ref={mobileTrackRef}
+								onScroll={handleMobileScroll}
+								className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-5 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden">
+								{BOOKS.map((book, index) => (
+									<Link
+										key={book.title}
+										href={`/contact?book=${encodeURIComponent(
+											book.title
+										)}`}
+										aria-label={`Explore ${book.title}`}
+										className={`w-[min(75vw,20rem)] shrink-0 snap-center transition-opacity duration-300 ${
+											activeIndex === index
+												? "opacity-100"
+												: "opacity-50"
+										}`}>
+										<BookCover
+											book={book}
+											active={activeIndex === index}
+											compact
+										/>
+									</Link>
+								))}
+							</div>
 						</div>
 					</div>
 
-					<div data-books-reveal="" className="order-1 lg:order-2">
-						{/* Desktop: layered orbit with deliberate, restrained depth. */}
-						<div data-orbit-scene="" className="relative mx-auto hidden h-[clamp(420px,50vw,590px)] w-full max-w-[42rem] [perspective:1600px] md:block">
-							<span aria-hidden="true" className="absolute left-1/2 top-1/2 h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-blue/15" />
-							{BOOKS.map((book, index) => {
-								const isActive = activeIndex === index;
-								return <Link key={book.title} href={`/contact?book=${encodeURIComponent(book.title)}`} aria-label={`Explore ${book.title}`} className={`absolute top-1/2 block w-[clamp(190px,23vw,285px)] transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${isActive ? "left-[43%] z-20 -translate-x-1/2 -translate-y-1/2 scale-100 opacity-100 [transform:rotateY(-7deg)_rotateZ(-2deg)]" : "left-[67%] z-10 -translate-x-1/2 -translate-y-[43%] scale-[0.72] opacity-55 blur-[1px] [transform:rotateY(-18deg)_rotateZ(7deg)] hover:opacity-80"}`}><BookCover book={book} active={isActive} /></Link>;
-							})}
-						</div>
-
-						{/* Mobile: native horizontal swipe with snap points. */}
-						<div ref={mobileTrackRef} onScroll={handleMobileScroll} className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-5 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden">
-							{BOOKS.map((book, index) => <Link key={book.title} href={`/contact?book=${encodeURIComponent(book.title)}`} aria-label={`Explore ${book.title}`} className={`w-[min(75vw,20rem)] shrink-0 snap-center transition-opacity duration-300 ${activeIndex === index ? "opacity-100" : "opacity-50"}`}><BookCover book={book} active={activeIndex === index} compact /></Link>)}
-						</div>
+					<div
+						data-books-reveal=""
+						className="grid gap-6 border-t border-border-subtle pt-[clamp(32px,5vw,52px)] md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+						<p className="text-xl font-extrabold leading-[1.05] tracking-[-0.04em] text-foreground">
+							Read with Purpose. Think with Clarity. Take Action.
+						</p>
+						<Link
+							href="/contact?subject=books"
+							className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-xl border border-brand-blue bg-brand-blue px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-background transition-all duration-300 hover:-translate-y-1 hover:bg-brand-blue-hover hover:shadow-[0_16px_30px_rgba(0,163,255,0.22)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+							View All Books / Enquire Now <Arrow />
+						</Link>
 					</div>
 				</div>
-
-				<div data-books-reveal="" className="grid gap-6 border-t border-border-subtle pt-[clamp(32px,5vw,52px)] md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-					<p className="text-xl font-extrabold leading-[1.05] tracking-[-0.04em] text-foreground">Read with Purpose. Think with Clarity. Take Action.</p>
-					<Link href="/contact?subject=books" className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-xl border border-brand-blue bg-brand-blue px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-background transition-all duration-300 hover:-translate-y-1 hover:bg-brand-blue-hover hover:shadow-[0_16px_30px_rgba(0,163,255,0.22)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">View All Books / Enquire Now <Arrow /></Link>
-				</div>
-			</div>
-		</section>
+		</Container>
 	);
 }
 

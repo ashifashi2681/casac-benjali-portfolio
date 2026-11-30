@@ -6,8 +6,10 @@ import Desc from "../ui/Desc";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { BUSINESS_COACH } from "@/data/about";
+import Container from "../ui/Container";
 
-const { eyebrow, heading, description, content, focusAreas, keywords } = BUSINESS_COACH;
+const { eyebrow, heading, description, content, focusAreas, keywords } =
+	BUSINESS_COACH;
 
 /* The connector line draws with a power2.inOut ease over this duration. */
 const LINE_DURATION = 1.8;
@@ -83,7 +85,9 @@ function BusinessCoach() {
 			const keywordsRoot = root.querySelector("[data-keywords]");
 			let keywordsTl;
 			if (keywordsRoot) {
-				const label = keywordsRoot.querySelector("[data-keywords-label]");
+				const label = keywordsRoot.querySelector(
+					"[data-keywords-label]"
+				);
 				const fillY = keywordsRoot.querySelector("[data-fill-y]");
 				const fillX = keywordsRoot.querySelector("[data-fill-x]");
 				const dots = gsap.utils.toArray(
@@ -209,11 +213,10 @@ function BusinessCoach() {
 	);
 
 	return (
-		<section
+		<Container
 			ref={rootRef}
 			id="business-coach"
-			className="relative w-full overflow-hidden bg-background px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]"
-		>
+			className="relative overflow-hidden bg-background">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -231,8 +234,7 @@ function BusinessCoach() {
 
 					<div
 						data-reveal=""
-						className="grid gap-4 border-l-2 border-border pl-[clamp(18px,2.5vw,28px)]"
-					>
+						className="grid gap-4 border-l-2 border-border pl-[clamp(18px,2.5vw,28px)]">
 						{content.map((paragraph, index) => (
 							<Desc key={index} data={paragraph} />
 						))}
@@ -243,25 +245,21 @@ function BusinessCoach() {
 				<div className="grid gap-[clamp(24px,3.5vw,40px)]">
 					<p
 						data-reveal=""
-						className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500"
-					>
+						className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
 						Coaching Focus Areas
 					</p>
 
 					<ul
 						data-focus-list=""
-						className="grid gap-[clamp(14px,2vw,20px)] sm:grid-cols-2"
-					>
+						className="grid gap-[clamp(14px,2vw,20px)] sm:grid-cols-2">
 						{focusAreas.map((area, index) => (
 							<li
 								key={area}
 								data-focus=""
-								className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-border-subtle bg-surface/70 p-[clamp(16px,2vw,22px)] transition-colors duration-300 hover:border-brand-gold/50 hover:bg-surface-hover"
-							>
+								className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-border-subtle bg-surface/70 p-[clamp(16px,2vw,22px)] transition-colors duration-300 hover:border-brand-gold/50 hover:bg-surface-hover">
 								<span
 									aria-hidden="true"
-									className="text-xs font-bold tracking-[0.12em] text-brand-gold tabular-nums"
-								>
+									className="text-xs font-bold tracking-[0.12em] text-brand-gold tabular-nums">
 									{String(index + 1).padStart(2, "0")}
 								</span>
 								<h3 className="m-0 text-base font-semibold leading-snug tracking-[-0.01em] text-slate-50">
@@ -280,12 +278,10 @@ function BusinessCoach() {
 			{/* keyword connector — Clarity → Performance → Growth */}
 			<div
 				data-keywords=""
-				className="relative z-1 mx-auto mt-[clamp(72px,10vw,144px)] w-full max-w-[72rem]"
-			>
+				className="relative z-1 mx-auto mt-[clamp(72px,10vw,144px)] w-full max-w-[72rem]">
 				<p
 					data-keywords-label=""
-					className="m-0 mb-[clamp(32px,4.5vw,56px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500"
-				>
+					className="m-0 mb-[clamp(32px,4.5vw,56px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
 					The Coaching Framework
 				</p>
 
@@ -316,8 +312,7 @@ function BusinessCoach() {
 							<li
 								key={title}
 								data-keyword-word=""
-								className="relative pl-9 lg:flex lg:flex-col lg:items-center lg:pl-0 lg:pt-9 lg:text-center"
-							>
+								className="relative pl-9 lg:flex lg:flex-col lg:items-center lg:pl-0 lg:pt-9 lg:text-center">
 								<span
 									aria-hidden="true"
 									data-keyword-dot=""
@@ -336,7 +331,7 @@ function BusinessCoach() {
 					</ol>
 				</div>
 			</div>
-		</section>
+		</Container>
 	);
 }
 

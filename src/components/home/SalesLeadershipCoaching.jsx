@@ -4,6 +4,7 @@ import { useRef } from "react";
 import SectionTitle from "../ui/SectionTitle";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
+import Container from "../ui/Container";
 
 const SERVICES = [
 	{
@@ -111,7 +112,8 @@ function SalesLeadershipCoaching() {
 			if (stage && tracksRow && salesTrack && leadershipTrack) {
 				/* Horizontal distance from each label to the shared centre. */
 				const toCentre = (el, dir) => () =>
-					dir * Math.max(0, (tracksRow.offsetWidth - el.offsetWidth) / 2);
+					dir *
+					Math.max(0, (tracksRow.offsetWidth - el.offsetWidth) / 2);
 
 				/* Desktop — scrubbed convergence timeline. */
 				mm.add(
@@ -136,7 +138,10 @@ function SalesLeadershipCoaching() {
 						)
 							.fromTo(
 								leadershipTrack,
-								{ x: toCentre(leadershipTrack, -1), opacity: 0.2 },
+								{
+									x: toCentre(leadershipTrack, -1),
+									opacity: 0.2,
+								},
 								{ x: 0, opacity: 1, duration: 0.5 },
 								0
 							)
@@ -149,13 +154,23 @@ function SalesLeadershipCoaching() {
 							.fromTo(
 								statements,
 								{ y: 36, opacity: 0 },
-								{ y: 0, opacity: 1, stagger: 0.1, duration: 0.3 },
+								{
+									y: 0,
+									opacity: 1,
+									stagger: 0.1,
+									duration: 0.3,
+								},
 								0.45
 							)
 							.fromTo(
 								notes,
 								{ y: 28, opacity: 0 },
-								{ y: 0, opacity: 1, stagger: 0.1, duration: 0.25 },
+								{
+									y: 0,
+									opacity: 1,
+									stagger: 0.1,
+									duration: 0.25,
+								},
 								0.65
 							)
 							.fromTo(
@@ -185,7 +200,8 @@ function SalesLeadershipCoaching() {
 										scrollTrigger: {
 											trigger: el,
 											start: "top 86%",
-											toggleActions: "play none none reverse",
+											toggleActions:
+												"play none none reverse",
 										},
 									})
 								);
@@ -245,9 +261,9 @@ function SalesLeadershipCoaching() {
 	);
 
 	return (
-		<section
+		<Container
 			ref={rootRef}
-			className="relative w-full overflow-hidden bg-[#050505]">
+			className="relative overflow-hidden bg-[#050505]">
 			{/* ambient glows — gold for sales, blue for leadership */}
 			<span
 				aria-hidden="true"
@@ -259,7 +275,7 @@ function SalesLeadershipCoaching() {
 			/>
 
 			{/* HEADER / INTRO */}
-			<div className="relative z-1 w-full px-[clamp(24px,7vw,120px)] pt-[clamp(96px,12vw,180px)]">
+			<div className="relative z-1 w-full pt-[clamp(96px,12vw,180px)]">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(32px,4vw,56px)]">
 					<SectionTitle title="Sales & Leadership Coaching" />
 
@@ -281,17 +297,16 @@ function SalesLeadershipCoaching() {
 								sales professionals, sales teams, business
 								leaders, and managers
 							</strong>{" "}
-							strengthen their capabilities, improve
-							performance, and create lasting organisational
-							impact through practical sales and leadership
-							coaching.
+							strengthen their capabilities, improve performance,
+							and create lasting organisational impact through
+							practical sales and leadership coaching.
 						</p>
 					</div>
 				</div>
 			</div>
 
 			{/* SERVICE CARDS */}
-			<div className="relative z-1 mt-[clamp(64px,8vw,120px)] w-full px-[clamp(24px,7vw,120px)]">
+			<div className="relative z-1 mt-[clamp(64px,8vw,120px)] w-full">
 				<div
 					data-group=""
 					className="mx-auto grid w-full max-w-[72rem] gap-[clamp(20px,2.5vw,32px)] md:grid-cols-2">
@@ -344,7 +359,7 @@ function SalesLeadershipCoaching() {
 			{/* DUAL-TRACK CONVERGENCE */}
 			<div
 				data-converge=""
-				className="relative z-1 w-full px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]">
+				className="relative z-1 w-full">
 				<div className="mx-auto grid w-full max-w-[72rem] justify-items-center gap-[clamp(40px,6vw,80px)]">
 					{/* two separate labels */}
 					<div
@@ -407,8 +422,8 @@ function SalesLeadershipCoaching() {
 								data-note=""
 								className="grid gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 text-left transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.06]">
 								<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-									Leadership{" "}
-									<span aria-hidden="true">→</span> Impact
+									Leadership <span aria-hidden="true">→</span>{" "}
+									Impact
 								</p>
 								<p className="m-0 text-sm leading-[1.6] text-slate-400">
 									Leadership mindset, team building,
@@ -441,7 +456,7 @@ function SalesLeadershipCoaching() {
 					</div>
 				</div>
 			</div>
-		</section>
+		</Container>
 	);
 }
 

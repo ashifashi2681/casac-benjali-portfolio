@@ -6,6 +6,7 @@ import Desc from "../ui/Desc";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { MONDAY_CLUB } from "@/data/programmes";
+import Container from "../ui/Container";
 
 const { eyebrow, heading, description, content, benefits, tagline, cta } =
 	MONDAY_CLUB;
@@ -161,134 +162,123 @@ function MondayClub() {
 	];
 
 	return (
-		<section
+		<Container
 			id="monday-club"
-			className="relative w-full overflow-hidden bg-background px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]"
-		>
-			{/* ambient glow */}
-			<span
-				aria-hidden="true"
-				className="pointer-events-none absolute right-[-12%] top-[-8%] z-0 h-[min(820px,85vw)] w-[min(820px,85vw)] rounded-full bg-[radial-gradient(circle_at_center,rgba(0,163,255,0.07)_0%,rgba(217,154,50,0.035)_45%,transparent_70%)]"
-			/>
+			className="relative overflow-hidden bg-background ">
+				{/* ambient glow */}
+				<span
+					aria-hidden="true"
+					className="pointer-events-none absolute right-[-12%] top-[-8%] z-0 h-[min(820px,85vw)] w-[min(820px,85vw)] rounded-full bg-[radial-gradient(circle_at_center,rgba(0,163,255,0.07)_0%,rgba(217,154,50,0.035)_45%,transparent_70%)]"
+				/>
 
-			<div className="relative z-1 mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,80px)]">
-				<SectionTitle subtitle={eyebrow} title={heading} />
+				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,80px)]">
+					<SectionTitle subtitle={eyebrow} title={heading} />
 
-				{/* INTRO */}
-				<div data-reveal="" className="grid max-w-240 gap-5">
-					<p
-						className="text-base leading-[1.65] text-foreground-secondary"
-						dangerouslySetInnerHTML={{ __html: description }}
-					/>
-					{content.map((paragraph, index) => (
-						<Desc key={index} data={paragraph} />
-					))}
-				</div>
-
-				{/* CIRCULAR LAYOUT */}
-				<div
-					data-circular=""
-					className="relative mx-auto aspect-square max-w-[560px] max-h-[560px]"
-				>
-					{/*
-					 * Image placeholder — drop a genuine event photograph here.
-					 * Keep typography-led layout without images until ready.
-					 *
-					 * <div className="absolute inset-0 rounded-full overflow-hidden border border-border-subtle">
-					 *   <Image
-					 *     src="/images/monday-club-meeting.webp"
-					 *     alt="Monday Business Club members in a group discussion"
-					 *     fill
-					 *     sizes="(max-width: 768px) 100vw, 560px"
-					 *     className="object-cover"
-					 *     priority
-					 *   />
-					 * </div>
-					 */}
-
-					{/* circular connecting line — draws on scroll */}
-					<svg
-						data-circle-line=""
-						className="absolute inset-0 w-full h-full overflow-visible"
-						aria-hidden="true"
-					>
-						<circle
-							data-circle-path=""
-							cx="50%"
-							cy="50%"
-							r="45%"
-							stroke="border-border-subtle"
-							strokeWidth="1.5"
-							fill="none"
-							strokeDasharray="283"
-							strokeDashoffset="283"
-							className="transition-all duration-[2.4s] ease-power2.out"
+					{/* INTRO */}
+					<div data-reveal="" className="grid max-w-240 gap-5">
+						<p
+							className="text-base leading-[1.65] text-foreground-secondary"
+							dangerouslySetInnerHTML={{ __html: description }}
 						/>
-					</svg>
-
-					{/* centre — Monday Business Club */}
-					<div
-						data-centre=""
-						className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center justify-center w-32 h-32 rounded-full border border-brand-blue/30 bg-surface-soft/60 backdrop-blur-sm px-4 py-3 shadow-[0_0_40px_rgba(0,163,255,0.15)]"
-					>
-						<div className="text-center">
-							<div className="text-xxs font-bold uppercase tracking-widest text-brand-blue">
-								Monday Business Club
-							</div>
-							<div className="mt-0.5 text-sm font-bold leading-none text-foreground">
-								Learn · Connect · Grow
-							</div>
-						</div>
+						{content.map((paragraph, index) => (
+							<Desc key={index} data={paragraph} />
+						))}
 					</div>
 
-					{/* five benefits arranged radially */}
-					<ul className="absolute inset-0 list-none p-0 m-0">
-						{benefits.map((benefit, index) => (
-							<li
-								key={benefit.title}
-								data-benefit=""
-								className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform-[${radialPositions[index]}] flex flex-col items-center gap-2.5 w-48 px-4 py-3 rounded-xl border border-border-subtle bg-surface/50 backdrop-blur-sm transition-all duration-300 hover:border-brand-blue/50 hover:bg-surface/70 [will-change:transform,opacity]`}
-							>
-								<div
-									className="flex items-center justify-center w-10 h-10 rounded-full border border-brand-blue/20 bg-brand-blue/5 text-xs font-bold text-brand-blue"
-								>
-									{index + 1}
-								</div>
-								<h4
-									className="text-sm font-bold leading-tight tracking-[-0.01em] text-foreground text-center"
-								>
-									{benefit.title}
-								</h4>
-								<p
-									className="text-xxs leading-relaxed text-foreground-tertiary/80 text-center"
-								>
-									{benefit.description}
-								</p>
-							</li>
-						))}
-					</ul>
-				</div>
+					{/* CIRCULAR LAYOUT */}
+					<div
+						data-circular=""
+						className="relative mx-auto aspect-square max-w-[560px] max-h-[560px]">
+						{/*
+						 * Image placeholder — drop a genuine event photograph here.
+						 * Keep typography-led layout without images until ready.
+						 *
+						 * <div className="absolute inset-0 rounded-full overflow-hidden border border-border-subtle">
+						 *   <Image
+						 *     src="/images/monday-club-meeting.webp"
+						 *     alt="Monday Business Club members in a group discussion"
+						 *     fill
+						 *     sizes="(max-width: 768px) 100vw, 560px"
+						 *     className="object-cover"
+						 *     priority
+						 *   />
+						 * </div>
+						 */}
 
-				{/* CLOSING — tagline + CTA */}
-				<div data-closing="" className="grid max-w-240 gap-6 items-center text-center mx-auto">
-					<p className="text-xl font-extrabold leading-none tracking-[-0.02em] text-foreground">
-						{tagline}
-					</p>
-					<a
-						href={cta.href}
-						className="group inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
-					>
-						{cta.label}
-						<span
-							aria-hidden="true"
-							className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none"
-						>
-							→
-						</span>
-					</a>
+						{/* circular connecting line — draws on scroll */}
+						<svg
+							data-circle-line=""
+							className="absolute inset-0 w-full h-full overflow-visible"
+							aria-hidden="true">
+							<circle
+								data-circle-path=""
+								cx="50%"
+								cy="50%"
+								r="45%"
+								stroke="border-border-subtle"
+								strokeWidth="1.5"
+								fill="none"
+								strokeDasharray="283"
+								strokeDashoffset="283"
+								className="transition-all duration-[2.4s] ease-power2.out"
+							/>
+						</svg>
+
+						{/* centre — Monday Business Club */}
+						<div
+							data-centre=""
+							className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center justify-center w-32 h-32 rounded-full border border-brand-blue/30 bg-surface-soft/60 backdrop-blur-sm px-4 py-3 shadow-[0_0_40px_rgba(0,163,255,0.15)]">
+							<div className="text-center">
+								<div className="text-xxs font-bold uppercase tracking-widest text-brand-blue">
+									Monday Business Club
+								</div>
+								<div className="mt-0.5 text-sm font-bold leading-none text-foreground">
+									Learn · Connect · Grow
+								</div>
+							</div>
+						</div>
+
+						{/* five benefits arranged radially */}
+						<ul className="absolute inset-0 list-none p-0 m-0">
+							{benefits.map((benefit, index) => (
+								<li
+									key={benefit.title}
+									data-benefit=""
+									className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform-[${radialPositions[index]}] flex flex-col items-center gap-2.5 w-48 px-4 py-3 rounded-xl border border-border-subtle bg-surface/50 backdrop-blur-sm transition-all duration-300 hover:border-brand-blue/50 hover:bg-surface/70 [will-change:transform,opacity]`}>
+									<div className="flex items-center justify-center w-10 h-10 rounded-full border border-brand-blue/20 bg-brand-blue/5 text-xs font-bold text-brand-blue">
+										{index + 1}
+									</div>
+									<h4 className="text-sm font-bold leading-tight tracking-[-0.01em] text-foreground text-center">
+										{benefit.title}
+									</h4>
+									<p className="text-xxs leading-relaxed text-foreground-tertiary/80 text-center">
+										{benefit.description}
+									</p>
+								</li>
+							))}
+						</ul>
+					</div>
+
+					{/* CLOSING — tagline + CTA */}
+					<div
+						data-closing=""
+						className="grid max-w-240 gap-6 items-center text-center mx-auto">
+						<p className="text-xl font-extrabold leading-none tracking-[-0.02em] text-foreground">
+							{tagline}
+						</p>
+						<a
+							href={cta.href}
+							className="group inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+							{cta.label}
+							<span
+								aria-hidden="true"
+								className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
+								→
+							</span>
+						</a>
+					</div>
 				</div>
-			</div>
-		</section>
+		</Container>
 	);
 }
 

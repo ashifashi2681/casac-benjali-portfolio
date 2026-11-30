@@ -4,6 +4,7 @@ import { useRef } from "react";
 import SectionTitle from "../ui/SectionTitle";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
+import Container from "../ui/Container";
 
 const EYEBROW = "Professional & Organisational Development";
 const TITLE = "Corporate Training";
@@ -126,83 +127,77 @@ function CorporateTraining() {
   );
 
   return (
-    <section ref={rootRef} className="relative z-1 w-full overflow-hidden bg-background">
-      {/* Eyebrow + title — SectionTitle handles the premium glyph-dust reveal. */}
-      <SectionTitle subtitle={EYEBROW} title={TITLE} className="max-w-3xl" />
+		<Container
+			ref={rootRef}
+			className="relative z-1 overflow-hidden bg-background">
+				{/* Eyebrow + title — SectionTitle handles the premium glyph-dust reveal. */}
+				<SectionTitle
+					subtitle={EYEBROW}
+					title={TITLE}
+					className="max-w-3xl"
+				/>
 
-      {/* Headline + description at top */}
-      <div className="mx-auto mt-[clamp(64px,8vw,120px)] grid w-full max-w-[80rem] gap-[clamp(32px,6vw,64px)] px-[clamp(24px,6vw,40px)]">
-        <div
-          className="col-span-12 lg:col-span-10 grid gap-[clamp(16px,2.5vw,28px)]"
-        >
-          <p
-            data-reveal=""
-            className="m-0 text-[clamp(0.95rem,0.85rem+0.25vw,1.15rem)] leading-[1.75] text-foreground-secondary max-w-[52ch]"
-          >
-            {SHORT_DESCRIPTION}
-          </p>
-        </div>
-      </div>
+				{/* Headline + description at top */}
+				<div className="mx-auto mt-[clamp(64px,8vw,120px)] grid w-full max-w-[80rem] gap-[clamp(32px,6vw,64px)]">
+					<div className="col-span-12 lg:col-span-10 grid gap-[clamp(16px,2.5vw,28px)]">
+						<p
+							data-reveal=""
+							className="m-0 text-[clamp(0.95rem,0.85rem+0.25vw,1.15rem)] leading-[1.75] text-foreground-secondary max-w-[52ch]">
+							{SHORT_DESCRIPTION}
+						</p>
+					</div>
+				</div>
 
-      {/* Six interactive training modules in a structured grid */}
-      <div
-        className="mx-auto grid w-full max-w-[80rem] gap-[clamp(24px,4vw,48px)] px-[clamp(24px,6vw,40px)] sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {MODULES.map((module) => (
-          <div
-            key={module.number}
-            data-module-card=""
-            className="group relative flex flex-col rounded-2xl border border-border-subtle bg-surface p-6 transition-all duration-300 hover:border-brand-blue/60 hover:bg-surface-hover hover:shadow-[0_25px_50px_-10px_rgba(0,0,0,0.3)] hover:-translate-y-2"
-          >
-            <div className="flex items-start gap-4">
-              <span
-                className="flex items-center justify-center w-10 h-10 rounded-xl border border-brand-blue/20 bg-brand-blue/5 text-brand-blue font-mono font-bold text-sm tracking-tighter"
-              >
-                {module.number}
-              </span>
-              <span
-                aria-hidden="true"
-                className="text-[clamp(1.5rem,2vw,2.25rem)] select-none transition-transform duration-300 group-hover:scale-110"
-              >
-                {module.icon}
-              </span>
-            </div>
-            <h3
-              data-reveal=""
-              className="mt-2 m-0 text-lg font-semibold leading-tight tracking-[-0.01em] text-foreground group-hover:text-brand-blue transition-colors"
-            >
-              {module.title}
-            </h3>
-            <p className="mt-3 text-[clamp(0.85rem,0.8rem+0.15vw,0.95rem)] leading-relaxed text-foreground-secondary/80 opacity-0 max-h-0 overflow-hidden transition-[opacity,max-height] duration-300 group-hover:opacity-100 group-hover:max-h-[6rem]">
-              {module.description}
-            </p>
-          </div>
-        ))}
-      </div>
+				{/* Six interactive training modules in a structured grid */}
+				<div className="mx-auto grid w-full max-w-[80rem] gap-[clamp(24px,4vw,48px)] px-[clamp(24px,6vw,40px)] sm:grid-cols-2 lg:grid-cols-3">
+					{MODULES.map((module) => (
+						<div
+							key={module.number}
+							data-module-card=""
+							className="group relative flex flex-col rounded-2xl border border-border-subtle bg-surface p-6 transition-all duration-300 hover:border-brand-blue/60 hover:bg-surface-hover hover:shadow-[0_25px_50px_-10px_rgba(0,0,0,0.3)] hover:-translate-y-2">
+							<div className="flex items-start gap-4">
+								<span className="flex items-center justify-center w-10 h-10 rounded-xl border border-brand-blue/20 bg-brand-blue/5 text-brand-blue font-mono font-bold text-sm tracking-tighter">
+									{module.number}
+								</span>
+								<span
+									aria-hidden="true"
+									className="text-[clamp(1.5rem,2vw,2.25rem)] select-none transition-transform duration-300 group-hover:scale-110">
+									{module.icon}
+								</span>
+							</div>
+							<h3
+								data-reveal=""
+								className="mt-2 m-0 text-lg font-semibold leading-tight tracking-[-0.01em] text-foreground group-hover:text-brand-blue transition-colors">
+								{module.title}
+							</h3>
+							<p className="mt-3 text-[clamp(0.85rem,0.8rem+0.15vw,0.95rem)] leading-relaxed text-foreground-secondary/80 opacity-0 max-h-0 overflow-hidden transition-[opacity,max-height] duration-300 group-hover:opacity-100 group-hover:max-h-[6rem]">
+								{module.description}
+							</p>
+						</div>
+					))}
+				</div>
 
-      {/* Closing — tagline + CTA */}
-      <div className="mx-auto mt-[clamp(48px,6vw,80px)] grid max-w-240 gap-6 items-center text-center">
-        <p className="m-0 text-[clamp(1.1rem,1rem+0.4vw,1.5rem)] font-extrabold leading-none tracking-[-0.02em] italic text-foreground">
-          {TAGLINE}
-        </p>
-        <a
-          href={CTA_HREF}
-          className="mx-auto inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
-        >
-          {CTA_PRIMARY}
-          <span
-            aria-hidden="true"
-            className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none"
-          >
-            →
-          </span>
-        </a>
-      </div>
+				{/* Closing — tagline + CTA */}
+				<div className="mx-auto mt-[clamp(48px,6vw,80px)] grid max-w-240 gap-6 items-center text-center">
+					<p className="m-0 text-[clamp(1.1rem,1rem+0.4vw,1.5rem)] font-extrabold leading-none tracking-[-0.02em] italic text-foreground">
+						{TAGLINE}
+					</p>
+					<a
+						href={CTA_HREF}
+						className="mx-auto inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+						{CTA_PRIMARY}
+						<span
+							aria-hidden="true"
+							className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
+							→
+						</span>
+					</a>
+				</div>
 
-      {/* Image placeholder — no photography essential; the module grid communicates
+				{/* Image placeholder — no photography essential; the module grid communicates
            the programme clearly. If genuine corporate training photographs are
            available, use one as a small supporting image rather than the main visual. */}
-      {/*
+				{/*
         <div className="absolute right-[-8%] bottom-[-8%] lg:right-[-4%] lg:bottom-[-4%] w-[clamp(200px,25vw,480px)] h-[clamp(200px,25vw,480px)] -z-10 overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl">
           <img
             src="/images/corporate-training-modules.svg"
@@ -213,7 +208,7 @@ function CorporateTraining() {
           />
         </div>
       */}
-    </section>
+		</Container>
   );
 }
 

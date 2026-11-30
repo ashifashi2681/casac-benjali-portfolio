@@ -6,6 +6,7 @@ import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import TransformationLine from "../ui/TransformationLine";
 import Card from "../ui/Card";
+import Container from "../ui/Container";
 
 const TRANSFORMATION = [
 	"Potential",
@@ -299,7 +300,7 @@ function PerformanceBusinessCoaching() {
 	);
 
 	return (
-		<section ref={rootRef} className="relative w-full bg-[#050505]">
+		<Container ref={rootRef} className="relative  bg-[#050505]">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -307,7 +308,7 @@ function PerformanceBusinessCoaching() {
 			/>
 
 			{/* HERO */}
-			<div className="relative z-1 w-full px-[clamp(24px,7vw,120px)] pt-[clamp(96px,12vw,180px)]">
+			<div className="relative z-1 w-full">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(32px,4vw,56px)]">
 					<SectionTitle title="Performance Business Coaching" />
 
@@ -363,7 +364,7 @@ function PerformanceBusinessCoaching() {
 			{/* TRANSFORMATION SEQUENCE */}
 			<div
 				data-transformation=""
-				className="relative z-1 mt-[clamp(72px,9vw,140px)] px-[clamp(24px,7vw,120px)]">
+				className="relative z-1 mt-[clamp(72px,9vw,140px)]">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-8">
 					<p
 						data-reveal=""
@@ -392,7 +393,7 @@ function PerformanceBusinessCoaching() {
 			</div>
 
 			{/* PILLARS */}
-			<div className="relative z-1 mt-[clamp(88px,11vw,160px)] px-[clamp(24px,7vw,120px)]">
+			<div className="relative z-1 mt-[clamp(88px,11vw,160px)]">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(36px,4vw,56px)]">
 					<div data-reveal="" className="grid gap-4">
 						<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
@@ -429,7 +430,7 @@ function PerformanceBusinessCoaching() {
 			</div>
 
 			{/* APPROACH */}
-			<div className="relative z-1 mt-[clamp(88px,11vw,160px)] px-[clamp(24px,7vw,120px)]">
+			<div className="relative z-1 mt-[clamp(88px,11vw,160px)]">
 				<div
 					data-group=""
 					className="mx-auto grid w-full max-w-[72rem] gap-[clamp(28px,4vw,48px)]">
@@ -462,7 +463,7 @@ function PerformanceBusinessCoaching() {
 			</div>
 
 			{/* PROGRAMMES */}
-			<div className="relative z-1 mt-[clamp(88px,11vw,160px)] px-[clamp(24px,7vw,120px)]">
+			<div className="relative z-1 mt-[clamp(88px,11vw,160px)]">
 				<div
 					data-group=""
 					className="mx-auto grid w-full max-w-[72rem] gap-[clamp(28px,4vw,48px)]">
@@ -503,7 +504,7 @@ function PerformanceBusinessCoaching() {
 			</div>
 
 			{/* AUDIENCE */}
-			<div className="relative z-1 mt-[clamp(88px,11vw,160px)] px-[clamp(24px,7vw,120px)]">
+			<div className="relative z-1 mt-[clamp(88px,11vw,160px)]">
 				<div
 					data-group=""
 					className="mx-auto grid w-full max-w-[72rem] gap-[clamp(24px,3vw,40px)]">
@@ -530,7 +531,7 @@ function PerformanceBusinessCoaching() {
 			</div>
 
 			{/* WHY */}
-			<div className="relative z-1 mt-[clamp(88px,11vw,160px)] px-[clamp(24px,7vw,120px)]">
+			<div className="relative z-1 mt-[clamp(88px,11vw,160px)]">
 				<div
 					data-group=""
 					className="mx-auto grid w-full max-w-[72rem] gap-[clamp(28px,4vw,48px)]">
@@ -559,7 +560,7 @@ function PerformanceBusinessCoaching() {
 			</div>
 
 			{/* CLOSING + CTA */}
-			<div className="relative z-1 w-full px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]">
+			<div className="relative z-1 w-full">
 				<div
 					data-outro=""
 					className="mx-auto grid w-full max-w-[72rem] gap-[clamp(28px,4vw,48px)]">
@@ -598,7 +599,10 @@ function PerformanceBusinessCoaching() {
 								label: "Explore Coaching Programmes",
 								href: "/programmes",
 							},
-							{ label: "Book a Consultation", href: "/contact" },
+							{
+								label: "Book a Consultation",
+								href: "/contact",
+							},
 						].map((link) => (
 							<a
 								key={link.label}
@@ -617,7 +621,7 @@ function PerformanceBusinessCoaching() {
 					</div>
 				</div>
 			</div>
-		</section>
+		</Container>
 	);
 }
 

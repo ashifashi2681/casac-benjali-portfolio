@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
 			className={`${geistSans.variable} ${geistMono.variable} h-full antialiased custom-cursor`}>
 			<body className="min-h-full flex flex-col">
 				<CustomCursor />
-				{/* <Header /> */}
+				<Header />
 				{/* <PageTransition> */}
 					{children}
 
@@ -48,8 +48,12 @@ Page: Programmes. section: 1. -- full seo friendly content only for "Sales Coach
 */
 
 
-// container
+// container --
 // section title
 // card
 // button
 // description
+// images
+// link
+// icons
+// data

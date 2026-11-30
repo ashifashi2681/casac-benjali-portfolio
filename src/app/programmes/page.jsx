@@ -17,14 +17,14 @@ import React from "react";
 function Programmes() {
 	return (
 		<div className="bg-green-800">
-      <MillionDollarSalesman />
-      <LeadX />
-      <MondayClub />
-      <MalayaliClub />
-      <BharatClub />
-      <ScaleUpSecret />
-      <CorporateTraining />
-      <FindProgramme />
+			<MillionDollarSalesman /* container */ />
+			<LeadX /* container */ />
+			<MondayClub /* container */ />
+			<MalayaliClub /* container */ />
+			<BharatClub /* container */ />
+			<ScaleUpSecret /* container */ />
+			<CorporateTraining /* container */ />
+			<FindProgramme /* container */ />
 		</div>
 	);
 }

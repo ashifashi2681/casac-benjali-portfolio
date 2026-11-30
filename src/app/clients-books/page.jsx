@@ -9,12 +9,12 @@ import React from "react";
 function ClientsBooks() {
 	return (
 		<div className="bg-purple-800">
-			<Trusted />
-      <Clients />
-      <Industries />
-      <Projects />
-      <Author />
-      <Books />
+			<Trusted /* container */ />
+			<Clients /* container */ />
+			<Industries /* container */ />
+			<Projects /* container */ />
+			<Author /* container */ />
+			<Books /* container */ />
 		</div>
 	);
 }

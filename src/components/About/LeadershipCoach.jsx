@@ -6,8 +6,10 @@ import Desc from "../ui/Desc";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { LEADERSHIP_COACH } from "@/data/about";
+import Container from "../ui/Container";
 
-const { eyebrow, heading, description, content, focus, path } = LEADERSHIP_COACH;
+const { eyebrow, heading, description, content, focus, path } =
+	LEADERSHIP_COACH;
 
 const LAST_INDEX = path.length - 1;
 
@@ -87,7 +89,9 @@ function LeadershipCoach() {
 						LAST_INDEX,
 						Math.floor(progress * path.length)
 					);
-					setActiveStage((current) => (current === next ? current : next));
+					setActiveStage((current) =>
+						current === next ? current : next
+					);
 				};
 
 				if (reducedMotion) {
@@ -133,11 +137,10 @@ function LeadershipCoach() {
 	);
 
 	return (
-		<section
+		<Container
 			ref={rootRef}
 			id="leadership-coach"
-			className="relative w-full overflow-hidden bg-background px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]"
-		>
+			className="relative overflow-hidden bg-background">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -156,8 +159,7 @@ function LeadershipCoach() {
 
 					<div
 						data-reveal=""
-						className="grid gap-4 border-l-2 border-border pl-[clamp(18px,2.5vw,28px)]"
-					>
+						className="grid gap-4 border-l-2 border-border pl-[clamp(18px,2.5vw,28px)]">
 						{content.map((paragraph, index) => (
 							<Desc key={index} data={paragraph} />
 						))}
@@ -169,25 +171,21 @@ function LeadershipCoach() {
 			<div className="relative z-1 mx-auto mt-[clamp(72px,10vw,144px)] grid w-full max-w-[72rem] gap-[clamp(24px,3.5vw,40px)]">
 				<p
 					data-reveal=""
-					className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500"
-				>
+					className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
 					Leadership Coaching Focus
 				</p>
 
 				<ul
 					data-focus-grid=""
-					className="grid gap-[clamp(14px,2vw,20px)] sm:grid-cols-2 lg:grid-cols-3"
-				>
+					className="grid gap-[clamp(14px,2vw,20px)] sm:grid-cols-2 lg:grid-cols-3">
 					{focus.map((area, index) => (
 						<li
 							key={area}
 							data-focus-item=""
-							className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-border-subtle bg-surface/70 p-[clamp(16px,2vw,22px)] transition-colors duration-300 hover:border-brand-blue/50 hover:bg-surface-hover"
-						>
+							className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-border-subtle bg-surface/70 p-[clamp(16px,2vw,22px)] transition-colors duration-300 hover:border-brand-blue/50 hover:bg-surface-hover">
 							<span
 								aria-hidden="true"
-								className="text-xs font-bold tracking-[0.12em] text-brand-blue tabular-nums"
-							>
+								className="text-xs font-bold tracking-[0.12em] text-brand-blue tabular-nums">
 								{String(index + 1).padStart(2, "0")}
 							</span>
 							<h3 className="m-0 text-base font-semibold leading-snug tracking-[-0.01em] text-slate-50">
@@ -205,12 +203,10 @@ function LeadershipCoach() {
 			{/* leadership growth path — Self → Team → Organisation */}
 			<div
 				data-path=""
-				className="relative z-1 mx-auto mt-[clamp(88px,11vw,160px)] w-full max-w-[56rem]"
-			>
+				className="relative z-1 mx-auto mt-[clamp(88px,11vw,160px)] w-full max-w-[56rem]">
 				<p
 					data-path-label=""
-					className="m-0 mb-[clamp(36px,5vw,64px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500"
-				>
+					className="m-0 mb-[clamp(36px,5vw,64px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
 					Leadership Growth Path
 				</p>
 
@@ -232,15 +228,14 @@ function LeadershipCoach() {
 								index < activeStage
 									? "passed"
 									: index === activeStage
-										? "active"
-										: "upcoming";
+									? "active"
+									: "upcoming";
 
 							return (
 								<li
 									key={stage}
 									data-stage=""
-									className="relative grid items-center gap-[clamp(18px,2.5vw,28px)] pl-[clamp(36px,5vw,56px)] max-lg:min-h-[72px] lg:grid-cols-2 lg:gap-[clamp(72px,9vw,128px)]"
-								>
+									className="relative grid items-center gap-[clamp(18px,2.5vw,28px)] pl-[clamp(36px,5vw,56px)] max-lg:min-h-[72px] lg:grid-cols-2 lg:gap-[clamp(72px,9vw,128px)]">
 									{/* central node — promotes as the line passes */}
 									<span
 										aria-hidden="true"
@@ -248,8 +243,8 @@ function LeadershipCoach() {
 											emphasis === "active"
 												? "border-brand-blue bg-brand-blue shadow-[0_0_0_6px_rgba(0,163,255,0.16)]"
 												: emphasis === "passed"
-													? "border-brand-blue/60 bg-brand-blue/25"
-													: "border-white/25 bg-surface"
+												? "border-brand-blue/60 bg-brand-blue/25"
+												: "border-white/25 bg-surface"
 										}`}
 									/>
 
@@ -264,27 +259,24 @@ function LeadershipCoach() {
 											emphasis === "active"
 												? "border-brand-blue/50 shadow-[0_0_36px_rgba(0,163,255,0.10)]"
 												: emphasis === "passed"
-													? "border-border"
-													: "border-border-subtle"
-										}`}
-									>
+												? "border-border"
+												: "border-border-subtle"
+										}`}>
 										<div
 											className={`flex items-baseline gap-3 ${
 												index % 2 === 0
 													? "lg:flex-row"
 													: "lg:flex-row-reverse"
-											}`}
-										>
+											}`}>
 											<span
 												aria-hidden="true"
 												className={`text-xs font-bold tracking-[0.12em] transition-colors duration-500 ${
 													emphasis === "active"
 														? "text-brand-blue"
 														: emphasis === "passed"
-															? "text-slate-400"
-															: "text-slate-600"
-												}`}
-											>
+														? "text-slate-400"
+														: "text-slate-600"
+												}`}>
 												{stage}
 											</span>
 											<h3
@@ -292,10 +284,9 @@ function LeadershipCoach() {
 													emphasis === "active"
 														? "text-slate-50"
 														: emphasis === "passed"
-															? "text-slate-200"
-															: "text-slate-400"
-												}`}
-											>
+														? "text-slate-200"
+														: "text-slate-400"
+												}`}>
 												{title}
 											</h3>
 										</div>
@@ -305,8 +296,11 @@ function LeadershipCoach() {
 												emphasis === "active"
 													? "text-slate-300"
 													: "text-slate-500"
-											} ${index % 2 === 0 ? "" : "lg:ml-auto"}`}
-										>
+											} ${
+												index % 2 === 0
+													? ""
+													: "lg:ml-auto"
+											}`}>
 											{caption}
 										</p>
 									</div>
@@ -316,7 +310,7 @@ function LeadershipCoach() {
 					</ol>
 				</div>
 			</div>
-		</section>
+		</Container>
 	);
 }
 

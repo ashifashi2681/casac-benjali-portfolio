@@ -10,13 +10,13 @@ import React from "react";
 function Contact() {
 	return (
 		<div className="bg-pink-800">
-			<Conversation />
-			<Help />
-			<Consulting />
-			<Coaching />
-			<Sales />
-			<Training />
-			<Enquiry />
+			<Conversation /* container */ />
+			<Help /* container */ />
+			<Consulting /* container */ />
+			<Coaching /* container */ />
+			<Sales /* container */ />
+			<Training /* container */ />
+			<Enquiry /* container */ />
 		</div>
 	);
 }
