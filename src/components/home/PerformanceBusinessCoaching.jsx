@@ -4,6 +4,8 @@ import { useRef } from "react";
 import SectionTitle from "../ui/SectionTitle";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
+import TransformationLine from "../ui/TransformationLine";
+import Card from "../ui/Card";
 
 const TRANSFORMATION = [
 	"Potential",
@@ -370,24 +372,7 @@ function PerformanceBusinessCoaching() {
 					</p>
 
 					<div className="flex flex-wrap items-baseline gap-x-[clamp(16px,3vw,40px)] gap-y-3">
-						{TRANSFORMATION.map((word, i) => (
-							<span
-								key={word}
-								className="inline-flex items-baseline gap-[clamp(16px,3vw,40px)]">
-								<span
-									data-word=""
-									className="text-[clamp(1.6rem,1rem+2.6vw,4rem)] font-extrabold leading-none tracking-[-0.04em] text-slate-500">
-									{word}
-								</span>
-								{i < TRANSFORMATION.length - 1 ? (
-									<span
-										aria-hidden="true"
-										className="text-[clamp(1rem,0.7rem+1.4vw,2rem)] font-bold text-slate-700">
-										→
-									</span>
-								) : null}
-							</span>
-						))}
+						<TransformationLine array={TRANSFORMATION} />
 					</div>
 
 					<p
@@ -492,24 +477,26 @@ function PerformanceBusinessCoaching() {
 
 					<ul className="grid gap-[clamp(14px,1.6vw,20px)] sm:grid-cols-2">
 						{PROGRAMMES.map((programme, i) => (
-							<li
-								data-item=""
-								key={programme.name}
-								className="group relative grid content-between gap-[clamp(40px,6vw,96px)] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-[clamp(26px,3.4vw,44px)] backdrop-blur-md transition-colors duration-500 hover:border-white/25 hover:bg-white/[0.06]">
-								<span
-									aria-hidden="true"
-									className="absolute -right-4 -top-6 select-none text-[clamp(5rem,4rem+6vw,9rem)] font-extrabold leading-none tracking-[-0.06em] text-white/[0.05] transition-colors duration-500 group-hover:text-white/[0.1]">
-									{String(i + 1).padStart(2, "0")}
-								</span>
+							<Card cardClass="p-0!">
+								<li
+									data-item=""
+									key={programme.name}
+									className="group relative grid content-between gap-[clamp(40px,6vw,96px)] overflow-hidden    p-[clamp(26px,3.4vw,44px)] ">
+									<span
+										aria-hidden="true"
+										className="absolute -right-4 -top-6 select-none text-[clamp(5rem,4rem+6vw,9rem)] font-extrabold leading-none tracking-[-0.06em] text-white/[0.05] transition-colors duration-500 group-hover:text-white/[0.1]">
+										{String(i + 1).padStart(2, "0")}
+									</span>
 
-								<h5 className="m-0 text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-extrabold leading-none tracking-[-0.03em] text-slate-50">
-									{programme.name}
-								</h5>
+									<h5 className="m-0 text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-extrabold leading-none tracking-[-0.03em] text-slate-50">
+										{programme.name}
+									</h5>
 
-								<p className="m-0 max-w-48ch text-sm leading-[1.65] text-slate-400 transition-colors duration-500 group-hover:text-slate-300">
-									{programme.description}
-								</p>
-							</li>
+									<p className="m-0 max-w-48ch text-sm leading-[1.65] text-slate-400 transition-colors duration-500 group-hover:text-slate-300">
+										{programme.description}
+									</p>
+								</li>
+							</Card>
 						))}
 					</ul>
 				</div>

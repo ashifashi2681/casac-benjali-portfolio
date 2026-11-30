@@ -42,3 +42,41 @@ export const MILLION_DOLLAR_SALESMAN = {
 		},
 	],
 };
+
+export const MONDAY_CLUB = {
+	eyebrow: "Business Learning & Development Community",
+	heading: "Monday Business Club — Learn. Connect. Grow.",
+	description:
+		"Monday Business Club is a business learning and development platform designed for entrepreneurs and business professionals seeking practical insights, new strategies, and continuous professional growth.",
+	content: [
+		`Through business-focused learning and knowledge sharing, the club encourages entrepreneurs and professionals to gain <strong class="font-semibold text-foreground">fresh perspectives</strong>, strengthen their <strong class="font-semibold text-foreground">business capabilities</strong>, and move forward with confidence.`,
+	],
+	benefits: [
+		{
+			title: "Practical Business Insights",
+			description: "Actionable takeaways you can apply immediately to your business and career.",
+		},
+		{
+			title: "Entrepreneurial Learning",
+			description: "Learn from real-world founder experiences and proven growth frameworks.",
+		},
+		{
+			title: "Business Strategy Development",
+			description: "Build and refine strategies that drive measurable performance and sustainable growth.",
+		},
+		{
+			title: "Professional Networking",
+			description: "Connect with like-minded entrepreneurs and business professionals across industries.",
+		},
+		{
+			title: "Continuous Growth",
+			description: "Ongoing sessions and resources to keep you learning, adapting, and moving forward.",
+		},
+	],
+	tagline: "Learn Together. Grow Together.",
+	cta: {
+		label: "Explore Monday Business Club / Join Now",
+		href: "#monday-club",
+	},
+};
+

@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
 			className={`${geistSans.variable} ${geistMono.variable} h-full antialiased custom-cursor`}>
 			<body className="min-h-full flex flex-col">
 				<CustomCursor />
-				<Header />
+				{/* <Header /> */}
 				{/* <PageTransition> */}
 					{children}
 
@@ -40,8 +40,16 @@ export default function RootLayout({ children }) {
 
 /* 
 refer my current theme, animations, global.css. complete this selected section. use tailwind not css module for this section. if any images required for this secion, keep it blank & comment out. i'll add it later.
+contents--
 */
 
 /*
 Page: Programmes. section: 1. -- full seo friendly content only for "Sales Coach". make the contents shortened, because i have lots of other sections and that's make page too long. keep this section ui   style differ from previous section idea. don't generate sample images. if this section type usually use images in other website or use the image ideas in this section. otherwise no need. while generating content, structure the content based on 'what premium animated section look like.' 
 */
+
+
+// container
+// section title
+// card
+// button
+// description

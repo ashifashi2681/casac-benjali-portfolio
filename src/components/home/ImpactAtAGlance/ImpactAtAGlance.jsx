@@ -3,13 +3,13 @@ import { HOME } from "@/data/home";
 import Desc from "../../ui/Desc";
 import Card from "../../ui/Card";
 import ImpactAtGlanceAnm from "./anm";
+import Container from "@/components/ui/Container";
 
 function ImpactAtAGlance() {
-
 	return (
-		<section
+		<Container
 			aria-labelledby="impact-heading"
-			className="relative isolate w-full overflow-hidden bg-background py-[clamp(96px,12vw,180px)] px-[clamp(24px,7vw,120px)]">
+			className="bg-background relative isolate overflow-hidden">
 			<ImpactAtGlanceAnm />
 			<span
 				aria-hidden="true"
@@ -21,13 +21,9 @@ function ImpactAtAGlance() {
 
 				<div className="grid max-w-240 gap-5">
 					<SectionTitle as="h6">{HOME.subTitle}</SectionTitle>
-					<Desc
-						id="impact-description"
-						data={HOME.desc}
-					/>
+					<Desc id="impact-description" data={HOME.desc} />
 				</div>
-				<div
-					id="impact-counter">
+				<div id="impact-counter">
 					<ul
 						id="impact-stats"
 						className="grid list-none grid-cols-1 gap-[clamp(18px,2vw,28px)] sm:grid-cols-2 lg:grid-cols-3">
@@ -36,8 +32,8 @@ function ImpactAtAGlance() {
 								<Card cardClass={"relative grid gap-3"}>
 									<p className="flex flex-wrap items-baseline gap-1.5 text-xxl font-extrabold leading-none tracking-[-0.04em] tabular-nums text-foreground">
 										{stat.value != null ? (
-											<span data-count={stat.value}>
-											</span>
+											<span
+												data-count={stat.value}></span>
 										) : (
 											<span>{stat.display}</span>
 										)}
@@ -61,7 +57,7 @@ function ImpactAtAGlance() {
 					</ul>
 				</div>
 			</div>
-		</section>
+		</Container>
 	);
 }
 

@@ -11,8 +11,8 @@ function Ventures() {
     <Entrepreneur />
     <BusinessOpportunities />
     <EntrepreneurialJourney />
-    <Venture />
-    <IndustryVentures />
+    {/* <Venture /> */}
+    {/* <IndustryVentures /> */}
     <Execution />
   </div>;
 }

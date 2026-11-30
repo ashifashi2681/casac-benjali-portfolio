@@ -13,10 +13,10 @@ function Contact() {
 			<Conversation />
 			<Help />
 			<Consulting />
-      <Coaching />
-      <Sales />
-      <Training />
-      <Enquiry />
+			<Coaching />
+			<Sales />
+			<Training />
+			<Enquiry />
 		</div>
 	);
 }

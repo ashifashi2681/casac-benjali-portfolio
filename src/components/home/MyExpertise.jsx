@@ -5,6 +5,7 @@ import Desc from "../ui/Desc";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { usePinnedSteps } from "@/hooks/usePinnedSteps";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import Container from "../ui/Container";
 
 const EXPERTIS = [
 	{
@@ -106,13 +107,12 @@ const EXPERTIS = [
 const TOTAL = EXPERTIS.length;
 
 function MyExpertise() {
-
 	const revealRef = useScrollAnimation({
 		type: "reveal",
 		duration: 1.5,
 		once: false,
 	});
-	
+
 	const rootRef = usePinnedSteps({
 		numbers: EXPERTIS.map((item) => item.num),
 	});
@@ -130,26 +130,23 @@ function MyExpertise() {
 	});
 
 	return (
-		<section ref={rootRef} className="relative w-full bg-background">
-			<div className="w-full px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]">
-				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(36px,5vw,64px)]">
-					<SectionTitle
-						subtitle={EXPERTISE.eybrow}
-						title={EXPERTISE.title}
-					/>
+		<Container ref={rootRef} className="relative bg-background">
+			<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(36px,5vw,64px)]">
+				<SectionTitle
+					subtitle={EXPERTISE.eybrow}
+					title={EXPERTISE.title}
+				/>
 
-					<div className="grid gap-6">
-						<SectionTitle as="h6" title={EXPERTISE.subTitle} />
-						<div
-							ref={revealRef}
-							className="grid gap-5 text-[clamp(0.95rem,0.85rem+0.35vw,1.15rem)] leading-[1.7] text-slate-400">
-							<Desc data={EXPERTISE.desc} />
-						</div>
+				<div className="grid gap-6">
+					<SectionTitle as="h6" title={EXPERTISE.subTitle} />
+					<div
+						ref={revealRef}
+						className="grid gap-5 text-[clamp(0.95rem,0.85rem+0.35vw,1.15rem)] leading-[1.7] text-slate-400">
+						<Desc data={EXPERTISE.desc} />
 					</div>
 				</div>
 			</div>
 
-		
 			<div data-stage-scroll="" className="relative h-[700vh]">
 				<div className="sticky top-0 h-screen overflow-hidden">
 					{/* per-step background tint layers */}
@@ -239,7 +236,7 @@ function MyExpertise() {
 			 * CLOSING STATEMENT + LINKS
 			 * ------------------------------------------------------------------
 			 */}
-			<div className="w-full px-[clamp(24px,7vw,120px)] py-[clamp(96px,12vw,180px)]">
+			<div>
 				<div
 					ref={outroRef}
 					data-outro=""
@@ -252,7 +249,7 @@ function MyExpertise() {
 							<span className="text-slate-400">
 								Better Thinking
 							</span>
-							
+
 							<span
 								aria-hidden="true"
 								className="mx-3 text-slate-600">
@@ -300,11 +297,10 @@ function MyExpertise() {
 								→
 							</span>
 						</GlassButton>
-						
 					</div>
 				</div>
 			</div>
-		</section>
+		</Container>
 	);
 }
 
