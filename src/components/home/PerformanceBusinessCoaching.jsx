@@ -7,6 +7,8 @@ import { useGsap } from "@/hooks/useGsap";
 import TransformationLine from "../ui/TransformationLine";
 import Card from "../ui/Card";
 import Container from "../ui/Container";
+import { PERFOMANCEBUSINESSCOACHING } from "@/data/home";
+import Desc from "../ui/Desc";
 
 const TRANSFORMATION = [
 	"Potential",
@@ -310,52 +312,21 @@ function PerformanceBusinessCoaching() {
 			{/* HERO */}
 			<div className="relative z-1 w-full">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(32px,4vw,56px)]">
-					<SectionTitle title="Performance Business Coaching" />
+					<SectionTitle
+						eyebrow={PERFOMANCEBUSINESSCOACHING?.eybrow}
+						title={PERFOMANCEBUSINESSCOACHING?.title}
+					/>
 
 					<div className="grid gap-7">
-						<h3
-							data-reveal=""
-							className="m-0 max-w-22ch text-[clamp(1.7rem,1.2rem+2.2vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-slate-50">
-							Transforming Entrepreneurs From{" "}
-							<span className="text-slate-500">Potential</span> to{" "}
-							<span className="bg-gradient-to-r from-slate-100 to-slate-400 bg-clip-text text-transparent">
-								Performance
-							</span>
-						</h3>
-
-						<p
-							data-reveal=""
-							className="m-0 max-w-56ch text-sm font-bold uppercase tracking-[0.1em] leading-relaxed text-slate-300">
-							Build the clarity, confidence, strategy, and
-							execution needed to take your business to the next
-							level.
-						</p>
+						<SectionTitle
+							title={PERFOMANCEBUSINESSCOACHING?.subTitle}
+							as={"h5"}
+						/>
 
 						<div
 							data-reveal=""
 							className="grid max-w-62ch gap-5 text-[clamp(0.95rem,0.85rem+0.35vw,1.15rem)] leading-[1.7] text-slate-400">
-							<p className="m-0">
-								Casac Benjali&apos;s{" "}
-								<strong className="font-semibold text-slate-50">
-									Performance Business Coaching
-								</strong>{" "}
-								is designed for entrepreneurs, business owners,
-								and professionals who want to move beyond
-								challenges, improve their performance, and
-								achieve sustainable business growth.
-							</p>
-							<p className="m-0">
-								With extensive experience in{" "}
-								<strong className="font-semibold text-slate-50">
-									business consulting, entrepreneurship,
-									leadership, sales, and performance coaching
-								</strong>
-								, Casac Benjali combines practical business
-								experience with structured coaching to help
-								individuals think strategically, make better
-								decisions, and turn their goals into meaningful
-								action.
-							</p>
+							<Desc data={PERFOMANCEBUSINESSCOACHING?.desc} />
 						</div>
 					</div>
 				</div>
@@ -399,9 +370,11 @@ function PerformanceBusinessCoaching() {
 						<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
 							What Performance Business Coaching Focuses On
 						</p>
-						<h4 className="m-0 text-[clamp(1.4rem,1rem+1.6vw,2.6rem)] font-bold leading-[1.1] tracking-[-0.02em] text-slate-50">
-							Nine Pillars. One Objective — Performance.
-						</h4>
+
+						<SectionTitle
+							as="h3"
+							title={"Nine Pillars. One Objective — Performance."}
+						/>
 					</div>
 
 					<ul className="grid">
@@ -438,10 +411,12 @@ function PerformanceBusinessCoaching() {
 						<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
 							A Structured Approach to Business Performance
 						</p>
-						<h4 className="m-0 max-w-40ch text-[clamp(1.4rem,1rem+1.6vw,2.6rem)] font-bold leading-[1.1] tracking-[-0.02em] text-slate-50">
-							Connecting personal development with business
-							performance.
-						</h4>
+						<SectionTitle
+							as="h3"
+							title={
+								"Connecting personal development with business performance."
+							}
+						/>
 					</div>
 
 					<ul className="grid gap-[clamp(14px,1.6vw,20px)] sm:grid-cols-2 lg:grid-cols-5">
@@ -471,9 +446,11 @@ function PerformanceBusinessCoaching() {
 						<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
 							Coaching Programmes
 						</p>
-						<h4 className="m-0 text-[clamp(1.4rem,1rem+1.6vw,2.6rem)] font-bold leading-[1.1] tracking-[-0.02em] text-slate-50">
-							Structured Paths to Higher Performance
-						</h4>
+					
+						<SectionTitle
+							as="h3"
+							title={"Structured Paths to Higher Performance"}
+						/>
 					</div>
 
 					<ul className="grid gap-[clamp(14px,1.6vw,20px)] sm:grid-cols-2">

@@ -1,4 +1,4 @@
-export const HOME = {
+export const IMPACTATGLANCE = {
 	eybrow: "Eyborow",
 	title: "Impact at a Glance",
 	subTitle: "Experience That Drives Business Growth",
@@ -51,6 +51,100 @@ export const HOME = {
 				"Experience across business, education, sales, leadership, travel, consulting, and other professional sectors.",
 		},
 	],
+};
+
+
+export const EXPERTISE = {
+	eybrow: "eyborwws",
+	title: "My Expertise",
+	subTitle: "Expertise Built on Experience. Focused on Performance.",
+	desc: `From strategic consulting and business coaching
+				to sales, leadership, entrepreneurship, and
+				professional training, Casac Benjali brings
+				together practical business experience and
+				strategic thinking to help people and
+				organisations perform at their best. <br>
+				With experience across
+				<strong class="font-semibold text-foreground">
+					India and the GCC
+				</strong>
+				, his work focuses on turning business
+				challenges into practical strategies, developing
+				high-performing leaders and teams, strengthening
+				sales performance, and creating sustainable
+				business growth.`,
+};
+
+export const PERFOMANCEBUSINESSCOACHING = {
+	eybrow: "eyborwws",
+	title: "Performance Business Coaching",
+	subTitle: "Transforming Entrepreneurs From Potential to Performance",
+	desc: `Casac Benjali&apos;s
+			<strong class="font-semibold text-foreground">
+				Performance Business Coaching
+			</strong>
+			is designed for entrepreneurs, business owners,
+			and professionals who want to move beyond
+			challenges, improve their performance, and
+			achieve sustainable business growth. <br/> 
+			With extensive experience in
+			<strong class="font-semibold text-foreground">
+				business consulting, entrepreneurship,
+				leadership, sales, and performance coaching
+			</strong>
+			, Casac Benjali combines practical business
+			experience with structured coaching to help
+			individuals think strategically, make better
+			decisions, and turn their goals into meaningful
+			action.`,
+};
+
+export const STARTEGICCONSULTING = {
+	desc: `Casac Benjali provides
+			<strong class="font-semibold text-foreground">
+				strategic business consulting
+			</strong>
+			to help organisations identify opportunities,
+			overcome challenges, improve performance, and
+			build practical strategies for sustainable
+			growth. <br/>
+			With strategic consulting experience dating back
+			to
+			<strong class="font-semibold text-foreground">
+				2011 in Dubai
+			</strong>
+			, his approach combines strategic thinking with
+			practical business and entrepreneurial
+			experience across
+			<strong class="font-semibold text-foreground">
+				India and the GCC
+			</strong>
+			.`,
+};
+
+export const SALESLEADERSHIPCOACHING = {
+	desc: `Casac Benjali helps
+			<strong class="font-semibold text-foreground">
+				sales professionals, sales teams, business
+				leaders, and managers
+			</strong>
+			strengthen their capabilities, improve performance,
+			and create lasting organisational impact through
+			practical sales and leadership coaching.`,
+};
+
+export const FEATUREDPROGRAMMESBOOKS = {
+	desc: `Explore business development programmes and books by
+			Casac Benjali, designed to encourage <strong class="font-semibold text-foreground">stronger
+			performance, leadership, entrepreneurial thinking, and
+			personal growth.</strong>`,
+};
+
+export const UNLOCKYOURNEXTLEVEL = {
+	desc: `Every new level of growth begins with a decision to move
+			forward. Whether you&apos;re building a business, developing
+			as a leader, or improving performance, take the next step
+			with Casac Benjali.`,
 };
 
 export const ABOUT = {
@@ -131,25 +225,4 @@ export const ABOUT = {
 		strategy with execution, leadership with performance, and business goals
 		with measurable growth
 		</strong>.`,
-};
-
-export const EXPERTISE = {
-	eybrow: "eyborwws",
-	title: "My Expertise",
-	subTitle: "Expertise Built on Experience. Focused on Performance.",
-	desc: `From strategic consulting and business coaching
-				to sales, leadership, entrepreneurship, and
-				professional training, Casac Benjali brings
-				together practical business experience and
-				strategic thinking to help people and
-				organisations perform at their best. <br>
-				With experience across
-				<strong class="font-semibold text-foreground">
-					India and the GCC
-				</strong>
-				, his work focuses on turning business
-				challenges into practical strategies, developing
-				high-performing leaders and teams, strengthening
-				sales performance, and creating sustainable
-				business growth.`,
 };

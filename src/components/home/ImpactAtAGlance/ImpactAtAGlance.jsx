@@ -1,5 +1,5 @@
 import SectionTitle from "../../ui/SectionTitle";
-import { HOME } from "@/data/home";
+import { IMPACTATGLANCE } from "@/data/home";
 import Desc from "../../ui/Desc";
 import Card from "../../ui/Card";
 import ImpactAtGlanceAnm from "./anm";
@@ -17,17 +17,20 @@ function ImpactAtAGlance() {
 			/>
 
 			<div className="relative z-10 mx-auto grid w-full max-w-6xl gap-[clamp(40px,6vw,72px)]">
-				<SectionTitle subtitle={HOME.eybrow} title={HOME.title} />
+				<SectionTitle
+					eyebrow={IMPACTATGLANCE.eybrow}
+					title={IMPACTATGLANCE.title}
+				/>
 
 				<div className="grid max-w-240 gap-5">
-					<SectionTitle as="h6">{HOME.subTitle}</SectionTitle>
-					<Desc id="impact-description" data={HOME.desc} />
+					<SectionTitle as="h5">{IMPACTATGLANCE.subTitle}</SectionTitle>
+					<Desc id="impact-description" data={IMPACTATGLANCE.desc} />
 				</div>
 				<div id="impact-counter">
 					<ul
 						id="impact-stats"
 						className="grid list-none grid-cols-1 gap-[clamp(18px,2vw,28px)] sm:grid-cols-2 lg:grid-cols-3">
-						{HOME?.STATS.map((stat) => (
+						{IMPACTATGLANCE?.STATS.map((stat) => (
 							<li key={stat.label}>
 								<Card cardClass={"relative grid gap-3"}>
 									<p className="flex flex-wrap items-baseline gap-1.5 text-xxl font-extrabold leading-none tracking-[-0.04em] tabular-nums text-foreground">

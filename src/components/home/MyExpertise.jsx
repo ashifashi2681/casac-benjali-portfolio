@@ -133,7 +133,7 @@ function MyExpertise() {
 		<Container ref={rootRef} className="relative bg-background">
 			<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(36px,5vw,64px)]">
 				<SectionTitle
-					subtitle={EXPERTISE.eybrow}
+					eyebrow={EXPERTISE.eybrow}
 					title={EXPERTISE.title}
 				/>
 

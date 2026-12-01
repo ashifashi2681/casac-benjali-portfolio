@@ -5,6 +5,8 @@ import SectionTitle from "../ui/SectionTitle";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import Desc from "../ui/Desc";
+import { STARTEGICCONSULTING } from "@/data/home";
 
 const STAGES = [
 	{
@@ -187,48 +189,19 @@ function StrategicConsulting() {
 			{/* HEADER / INTRO */}
 			<div className="relative z-1 w-full pt-[clamp(96px,12vw,180px)]">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(32px,4vw,56px)]">
-					<SectionTitle title="Strategic Consulting" />
+					<SectionTitle
+						eyebrow={"Eyeborww"}
+						title="Strategic Consulting"
+					/>
 
 					<div className="grid gap-6">
-						<p
-							data-reveal=""
-							className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-							01 / Consulting
-						</p>
+						<SectionTitle
+							as="h5"
+							title={"Strategy That Moves Businesses Forward"}
+						/>
 
-						<h3
-							data-reveal=""
-							className="m-0 max-w-22ch text-[clamp(1.7rem,1.2rem+2.2vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-slate-50">
-							Strategy That Moves Businesses Forward
-						</h3>
-
-						<div
-							data-reveal=""
-							className="grid max-w-62ch gap-5 text-[clamp(0.95rem,0.85rem+0.35vw,1.15rem)] leading-[1.7] text-slate-400">
-							<p className="m-0">
-								Casac Benjali provides{" "}
-								<strong className="font-semibold text-slate-50">
-									strategic business consulting
-								</strong>{" "}
-								to help organisations identify opportunities,
-								overcome challenges, improve performance, and
-								build practical strategies for sustainable
-								growth.
-							</p>
-							<p className="m-0">
-								With strategic consulting experience dating back
-								to{" "}
-								<strong className="font-semibold text-slate-50">
-									2011 in Dubai
-								</strong>
-								, his approach combines strategic thinking with
-								practical business and entrepreneurial
-								experience across{" "}
-								<strong className="font-semibold text-slate-50">
-									India and the GCC
-								</strong>
-								.
-							</p>
+						<div data-reveal="" className="grid max-w-62ch gap-5">
+							<Desc data={STARTEGICCONSULTING?.desc} />
 						</div>
 					</div>
 				</div>
@@ -293,15 +266,8 @@ function StrategicConsulting() {
 						<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
 							From Strategy to Execution
 						</p>
-						<h4 className="m-0 max-w-40ch text-[clamp(1.4rem,1rem+1.8vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.02em] text-slate-50">
-							Strategic consulting is focused on turning business
-							challenges and opportunities into{" "}
-							<span className="text-slate-400">
-								clear strategies, practical action, and
-								measurable progress
-							</span>
-							.
-						</h4>
+						<SectionTitle title={"Strategic consulting is focused on turning business challenges and opportunities into clear strategies, practical action, and measurable progress"} as="h3" />
+					
 					</div>
 
 					<div className="flex flex-wrap items-baseline gap-x-[clamp(14px,2.4vw,32px)] gap-y-3">

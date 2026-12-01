@@ -12,14 +12,13 @@ export default function Home() {
 	return (
 		<div className="bg-amber-800">
 			{/* <Hero /> */}
-			<ImpactAtAGlance /* container */ />
-			<MyExpertise /* container */ />
-			<PerformanceBusinessCoaching /* container */ />
-			<StrategicConsulting /* container */ />
-			<SalesLeadershipCoaching /* container */ />
-
-			<FeaturedProgrammesBooks /* container */ />
-			<UnlockYourNextLevel /* container */ />
+			<ImpactAtAGlance /* tile, desc */ />
+			<MyExpertise /* tile, desc */ />
+			<PerformanceBusinessCoaching /* tile, desc */ />
+			<StrategicConsulting /* tile, desc */ />
+			<SalesLeadershipCoaching /* tile, desc */ />
+			<FeaturedProgrammesBooks /* container */ />;
+			<UnlockYourNextLevel /* tile, desc */ />
 		</div>
 	);
 }

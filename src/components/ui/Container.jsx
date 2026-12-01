@@ -25,7 +25,7 @@ function Container({
   const spacingClass = spacingClasses[spacing] ?? spacingClasses.md;
 
   return (
-    <Component className={["w-full", spacingClass, className].filter(Boolean).join(" ")} {...props}>
+    <Component className={["w-full border-b-2 border-b-red-600", spacingClass, className].filter(Boolean).join(" ")} {...props}>
       <div
         className={[
           "mx-auto w-full px-4 sm:px-6 lg:px-8",

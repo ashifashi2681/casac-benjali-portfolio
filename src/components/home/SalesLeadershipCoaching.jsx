@@ -5,6 +5,8 @@ import SectionTitle from "../ui/SectionTitle";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import Desc from "../ui/Desc";
+import { SALESLEADERSHIPCOACHING } from "@/data/home";
 
 const SERVICES = [
 	{
@@ -277,30 +279,20 @@ function SalesLeadershipCoaching() {
 			{/* HEADER / INTRO */}
 			<div className="relative z-1 w-full pt-[clamp(96px,12vw,180px)]">
 				<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(32px,4vw,56px)]">
-					<SectionTitle title="Sales & Leadership Coaching" />
+					<SectionTitle
+						eyebrow={"Eybrow text"}
+						title="Sales & Leadership Coaching"
+					/>
 
 					<div className="grid gap-6">
-						<h3
-							data-reveal=""
-							className="m-0 max-w-22ch text-[clamp(1.7rem,1.2rem+2.2vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-slate-50">
-							Developing People.{" "}
-							<span className="text-slate-500">
-								Strengthening Performance.
-							</span>
-						</h3>
+						<SectionTitle
+							title={
+								"Developing People. Strengthening Performance."
+							}
+							as="h5"
+						/>
 
-						<p
-							data-reveal=""
-							className="m-0 max-w-64ch leading-[1.7] text-slate-400">
-							Casac Benjali helps{" "}
-							<strong className="font-semibold text-slate-200">
-								sales professionals, sales teams, business
-								leaders, and managers
-							</strong>{" "}
-							strengthen their capabilities, improve performance,
-							and create lasting organisational impact through
-							practical sales and leadership coaching.
-						</p>
+						<Desc data={SALESLEADERSHIPCOACHING?.desc} />
 					</div>
 				</div>
 			</div>
@@ -357,9 +349,7 @@ function SalesLeadershipCoaching() {
 			</div>
 
 			{/* DUAL-TRACK CONVERGENCE */}
-			<div
-				data-converge=""
-				className="relative z-1 w-full">
+			<div data-converge="" className="relative z-1 w-full">
 				<div className="mx-auto grid w-full max-w-[72rem] justify-items-center gap-[clamp(40px,6vw,80px)]">
 					{/* two separate labels */}
 					<div

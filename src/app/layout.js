@@ -49,10 +49,10 @@ Page: Programmes. section: 1. -- full seo friendly content only for "Sales Coach
 
 
 // container --
-// section title
+// title
 // card
 // button
-// description
+// desc
 // images
 // link
 // icons

@@ -5,6 +5,9 @@ import { useRef, useState } from "react";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import SectionTitle from "../ui/SectionTitle";
+import Desc from "../ui/Desc";
+import { FEATUREDPROGRAMMESBOOKS } from "@/data/home";
 
 const PROGRAMMES = [
 	{
@@ -148,23 +151,18 @@ function FeaturedProgrammesBooks() {
 			className="relative isolate overflow-hidden bg-[#ecece7] text-[#202725]">
 			<div className="relative ">
 				<header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.65fr)] lg:items-end">
-					<div data-curated-reveal="">
-						<p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9b6f27]">
-							Learn. Grow. Perform.
-						</p>
-						<h2
-							id="curated-heading"
-							className="mt-5 max-w-[14ch] text-xxxxl font-extrabold leading-[0.93] tracking-[-0.06em] sm:text-xxxxxl">
-							Ideas, Programmes &amp; Books That Move You Forward.
-						</h2>
+					<div>
+						<SectionTitle
+							title={
+								"Ideas, Programmes &amp; Books That Move You Forward."
+							}
+							eyebrow={"Learn. Grow. Perform."}
+						/>
 					</div>
 					<p
 						data-curated-reveal=""
-						className="max-w-[50ch] text-base leading-[1.75] text-[#5b6561]">
-						Explore business development programmes and books by
-						Casac Benjali, designed to encourage stronger
-						performance, leadership, entrepreneurial thinking, and
-						personal growth.
+						className="">
+						<Desc data={FEATUREDPROGRAMMESBOOKS?.desc}/>
 					</p>
 				</header>
 
