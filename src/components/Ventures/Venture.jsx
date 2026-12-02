@@ -2,16 +2,15 @@
 
 import { useRef, useState } from "react";
 import SectionTitle from "../ui/SectionTitle";
-import { gsap, ScrollTrigger } from "@/animations/gsap";
+import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import { VENTURE } from "@/data/venture";
+import Desc from "../ui/Desc";
 
-const EYEBROW = "Business Portfolio";
-const TITLE = "Diverse Ventures. One Entrepreneurial Vision.";
-const SHORT_DESCRIPTION =
-  "Casac Benjali's entrepreneurial portfolio spans business consulting, education, professional development, and travel. Each venture represents a different area of business activity, shaped by practical experience and a focus on creating value.";
-const CLOSING_LINE = "One entrepreneurial vision, many ventures.";
-const CTA_HREF = "#contact";
+const { title, eyebrow, desc } = VENTURE;
+
+const CTA_HREF = "/contact#enquiry";
 const CTA_PRIMARY = "Explore Our Ventures";
 
 const VENTURES = [
@@ -82,7 +81,7 @@ const VENTURES = [
 
 function Venture() {
   const rootRef = useRef(null);
-  const [selectedIndex, setSelectedIndex] = useState(null);
+	const [selectedIndex, setSelectedIndex] = useState(0);
 
   useGsap(
     () => {
@@ -184,30 +183,26 @@ function Venture() {
 			/>
 
 			<SectionTitle
-				subtitle={EYEBROW}
-				title={TITLE}
+				eyebrow={eyebrow}
+				title={title}
 				align="center"
-				className="max-w-3xl mx-auto"
 			/>
 
-			<div className="mx-auto mt-[clamp(64px,8vw,120px)] grid w-full max-w-[80rem] gap-[clamp(48px,8vw,96px)] sm:grid-cols-12">
+			<div className="mx-auto mt-[clamp(48px,7vw,88px)] grid w-full max-w-[80rem] items-center gap-[clamp(32px,6vw,64px)] lg:grid-cols-12">
 				{/* LEFT — short description */}
-				<div className="col-span-12 lg:col-span-5 grid gap-[clamp(24px,4vw,40px)]">
-					<p
-						data-reveal=""
-						className="m-0 text-[clamp(0.95rem,0.85rem+0.25vw,1.15rem)] leading-[1.75] text-foreground-secondary max-w-[52ch]">
-						{SHORT_DESCRIPTION}
-					</p>
+				<div className="grid min-w-0 gap-[clamp(24px,4vw,40px)] lg:col-span-5">
+					<Desc data={desc} />
 				</div>
 
 				{/* RIGHT — venture constellation */}
-				<div className="col-span-12 lg:col-span-7 flex flex-col items-center">
+				<div className="flex min-w-0 flex-col items-center lg:col-span-7">
 					<div
-						className="relative w-full max-w-[720px] aspect-[4/3]"
-						aria-label="Venture constellation showing Casac Benjali's business portfolio">
+						className="relative aspect-auto w-full max-w-[720px] lg:aspect-square xl:aspect-[4/3]"
+						role="group"
+						aria-label="Venture portfolio constellation">
 						{/* Animated connecting line across business areas */}
 						<svg
-							className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
+							className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block"
 							viewBox="0 0 100 100"
 							preserveAspectRatio="none"
 							fill="none"
@@ -215,58 +210,61 @@ function Venture() {
 							<polyline
 								data-constellation-line=""
 								points="22,38 48,52 74,62 52,84 26,90"
-								className="stroke-border-subtle transition-all duration-300"
+								stroke="rgba(148,163,184,0.35)"
 								strokeWidth="1.5"
+								vectorEffect="non-scaling-stroke"
 							/>
 						</svg>
 
 						{/* Asymmetrical typographic composition of ventures */}
 						<div
-							className="relative z-10 grid w-full h-full gap-[clamp(12px,2vw,20px)] p-[clamp(8px,2vw,16px)]"
-							style={{
-								gridTemplateColumns:
-									"repeat(4, minmax(0, 1fr))",
-								gridTemplateRows: "repeat(4, minmax(0, 1fr))",
-							}}>
+							role="tablist"
+							aria-label="Ventures"
+							className="relative z-10 grid w-full grid-cols-2 gap-[clamp(12px,2vw,20px)] p-[clamp(8px,2vw,16px)] lg:h-full lg:grid-cols-4 lg:grid-rows-4">
 							{VENTURES.map((v, i) => {
 								const isLarge = i === 0 || i === 3 || i === 5;
 								const isSelected = selectedIndex === i;
 								return (
-									<div
+									<button
 										key={v.id}
+										type="button"
 										data-venture-bubble=""
+										id={`venture-tab-${v.id}`}
 										role="tab"
 										aria-selected={isSelected}
+										aria-controls="venture-detail-panel"
+										tabIndex={isSelected ? 0 : -1}
 										onClick={() => setSelectedIndex(i)}
-										className={`flex flex-col items-center justify-center rounded-xl border border-border-subtle bg-surface p-4 text-center transition-all duration-300 group cursor-pointer ${
+										onKeyDown={(event) => {
+											let nextIndex = i;
+											if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (i + 1) % VENTURES.length;
+											else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (i - 1 + VENTURES.length) % VENTURES.length;
+											else if (event.key === "Home") nextIndex = 0;
+											else if (event.key === "End") nextIndex = VENTURES.length - 1;
+											else return;
+											event.preventDefault();
+											setSelectedIndex(nextIndex);
+											rootRef.current?.querySelectorAll('[role="tab"]')[nextIndex]?.focus();
+										}}
+										className={`group flex min-h-28 min-w-0 flex-col items-center justify-center rounded-xl border border-border-subtle bg-surface p-3 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:p-4 ${
+											i === 0 ? "col-span-2 min-h-36 lg:col-span-3 lg:row-span-2" : ""
+										} ${i === 3 ? "lg:col-span-2 lg:col-start-3" : ""} ${i === 5 ? "lg:col-span-2" : ""} ${
 											isSelected
-												? "border-brand-blue bg-surface/90 shadow-[0_0_30px_rgba(0,163,255,0.2)] z-10"
+												? "relative z-10 border-brand-blue bg-surface/90 shadow-[0_0_30px_rgba(0,163,255,0.2)]"
 												: "hover:border-border-strong hover:bg-surface-hover"
-										}`}
-										style={{
-											gridColumn:
-												i === 0
-													? "1 / 4"
-													: i === 3
-													? "3 / 5"
-													: i === 5
-													? "2 / 4"
-													: undefined,
-											gridRow:
-												i === 0 ? "1 / 3" : undefined,
-										}}>
+										}`}>
 										<span className="block text-xs font-bold uppercase tracking-wider text-foreground-secondary mb-1">
 											{v.descriptor}
 										</span>
-										<h3
+										<span
 											className={`m-0 leading-tight tracking-[-0.02em] text-foreground group-hover:text-brand-blue transition-colors ${
 												isLarge
 													? "text-[clamp(1.1rem,2.2vw,1.75rem)] font-extrabold"
 													: "text-[clamp(0.9rem,1.6vw,1.25rem)] font-semibold"
 											}`}>
 											{v.name}
-										</h3>
-									</div>
+										</span>
+									</button>
 								);
 							})}
 						</div>
@@ -276,7 +274,10 @@ function Venture() {
 					{selectedVenture && (
 						<div
 							data-venture-panel=""
-							className="mt-[clamp(24px,4vw,40px)] w-full max-w-[720px] grid grid-cols-1 sm:grid-cols-2 gap-[clamp(24px,4vw,40px)] p-6 rounded-2xl border border-border-strong bg-surface shadow-xl animate-[fadeIn_0.4s_ease-out]">
+							id="venture-detail-panel"
+							role="tabpanel"
+							aria-labelledby={`venture-tab-${selectedVenture.id}`}
+							className="mt-[clamp(24px,4vw,40px)] grid w-full max-w-[720px] grid-cols-1 gap-[clamp(20px,4vw,32px)] rounded-2xl border border-border-strong bg-surface p-5 shadow-xl sm:p-6">
 							<div>
 								<span className="block text-xs font-bold uppercase tracking-wider text-brand-blue mb-2">
 									Selected Venture
@@ -286,7 +287,7 @@ function Venture() {
 								</h3>
 								<p className="m-0 text-[clamp(0.9rem,0.85rem+0.15vw,1.05rem)] leading-relaxed text-foreground-secondary">
 									{selectedVenture.description ||
-										"Business details coming soon — industry and overview to be confirmed."}
+										"More details coming soon."}
 								</p>
 							</div>
 							{selectedVenture.link && (
@@ -309,12 +310,10 @@ function Venture() {
 			</div>
 			{/* Closing — tagline + CTA */}
 			<div className="mx-auto mt-[clamp(48px,6vw,80px)] grid max-w-240 gap-6 items-center text-center">
-				<p className="m-0 text-[clamp(1.1rem,1rem+0.4vw,1.5rem)] font-extrabold leading-none tracking-[-0.02em] italic text-foreground">
-					{CLOSING_LINE}
-				</p>
+			
 				<a
 					href={CTA_HREF}
-					className="mx-auto inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+				className="group mx-auto inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
 					{CTA_PRIMARY}
 					<span
 						aria-hidden="true"
@@ -324,21 +323,7 @@ function Venture() {
 				</a>
 			</div>
 
-			{/* Image placeholder — genuine venture logos can be added here later.
-           Use official brand logos for each business; avoid inventing logos
-           or using unrelated stock photography. */}
-
-			{/*
-        <div className="absolute right-[-8%] bottom-[-8%] md:right-[-4%] md:bottom-[-4%] w-[clamp(200px,25vw,480px)] h-[clamp(200px,25vw,480px)] -z-10 overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl">
-          <img
-            src="/images/venture-constellation.svg"
-            alt="Venture constellation visual"
-            className="w-full h-full object-contain p-4"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      */}
+			
 		</Container>
   );
 }

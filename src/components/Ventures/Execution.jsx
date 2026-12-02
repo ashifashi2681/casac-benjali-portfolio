@@ -2,21 +2,17 @@
 
 import { useRef } from "react";
 import SectionTitle from "@/components/ui/SectionTitle";
-import { gsap, ScrollTrigger } from "@/animations/gsap";
+import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import { EXECUTION } from "@/data/venture";
+import Desc from "../ui/Desc";
 
-const EYEBROW = "Strategy Into Action";
-const TITLE = "Ideas Create Possibilities. Execution Creates Progress.";
-const TAGLINE = "Think Strategically. Act Decisively. Move Forward.";
+const { title, eyebrow, paragraphs } = EXECUTION;
 const CTA_HREF = "#contact";
 const CTA_PRIMARY = "Discuss Your Business Goals";
 
-const INTRO_LEAD =
-  "Strong business strategy execution is what separates a promising idea from a measurable outcome. Casac Benjali pairs entrepreneurial execution with a disciplined business growth strategy � moving from insight to implementation without losing momentum.";
 
-const INTRO_BODY =
-  "Every venture benefits from a clear operating rhythm: prioritise the right initiatives, resource them properly, and ship work that compounds. Execution is where strategy meets the market, and where progress is proven.";
 
 const STAGES = [
   {
@@ -135,32 +131,26 @@ function Execution() {
 				/>
 
 				<SectionTitle
-					subtitle={EYEBROW}
-					title={TITLE}
-					align="center"
-					className="max-w-3xl mx-auto"
+					eyebrow={eyebrow}
+					title={title}
 				/>
 
 				<div className="mx-auto mt-[clamp(64px,8vw,120px)] grid w-full max-w-[80rem] gap-[clamp(48px,8vw,96px)] sm:grid-cols-12">
 					<div className="col-span-12 lg:col-span-5">
-						<p
-							data-reveal
-							className="text-[clamp(17px,2vw,21px)] leading-[1.7] text-foreground-secondary mb-6">
-							{INTRO_LEAD}
-						</p>
-						<p
-							data-reveal
-							className="text-[clamp(17px,2vw,21px)] leading-[1.7] text-foreground-secondary">
-							{INTRO_BODY}
-						</p>
+						{
+							paragraphs?.map((par,i)=>(
+								<Desc className="mb-5" key={i} data={par}/>
+							))
+						}
+					
 
 						{/* Decorative image placeholder � intentionally omitted per component convention. */}
 						{/* <img
-            data-reveal
-            src="/images/execution.webp"
-            alt="Strategy into execution workflow"
-            className="mt-[clamp(32px,6vw,64px)] w-full rounded-xl object-cover"
-          /> */}
+							data-reveal
+							src="/images/execution.webp"
+							alt="Strategy into execution workflow"
+							className="mt-[clamp(32px,6vw,64px)] w-full rounded-xl object-cover"
+						/> */}
 					</div>
 
 					<div className="col-span-12 lg:col-span-7">
@@ -208,16 +198,16 @@ function Execution() {
 								The Execution Engine
 							</h3>
 
-							<div className="flex flex-col lg:flex-row items-start gap-[clamp(24px,5vw,48px)]">
+							<div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-5 lg:gap-8">
 								{STAGES.map((stage, index) => {
 									const isLast = index === STAGES.length - 1;
 									return (
 										<div
 											key={stage.label}
-											className="relative flex-1 flex flex-col items-center">
+											className="group relative flex min-w-0 flex-col items-center text-center">
 											{!isLast && (
 												<div
-													className="absolute left-1/2 -top-1/2 -translate-x-1/2 w-[1px] h-[clamp(10px,3vw,18px)] bg-[rgba(0,163,255,0.35)]"
+													className="absolute left-[calc(50%+22px)] top-[22px] hidden h-px w-[calc(100%-12px)] bg-[rgba(0,163,255,0.35)] sm:block"
 													aria-hidden="true"
 												/>
 											)}
@@ -236,11 +226,11 @@ function Execution() {
 
 											<span
 												data-stage-underline
-												className="block w-full h-[2px] bg-brand-blue origin-left scale-x-0"
+												className="block h-[2px] w-full origin-left scale-x-0 bg-brand-blue"
 												aria-hidden="true"
 											/>
 
-											<p className="mt-[clamp(10px,2vw,16px)] text-[clamp(13px,1.5vw,15px)] leading-relaxed text-center text-foreground-secondary opacity-0 group-hover:opacity-100 translate-y-[6px] group-hover:translate-y-0 transition-all duration-300 ease-out">
+											<p className="mt-[clamp(10px,2vw,16px)] text-[clamp(13px,1.5vw,15px)] leading-relaxed text-foreground-secondary">
 												{stage.hint}
 											</p>
 										</div>
@@ -251,13 +241,7 @@ function Execution() {
 					</div>
 				</div>
 
-				<div
-					data-reveal
-					className="mt-[clamp(40px,6vw,80px)] text-center">
-					<p className="text-[clamp(19px,2.4vw,28px)] font-bold text-foreground tracking-tighter">
-						{TAGLINE}
-					</p>
-				</div>
+			
 
 				<div
 					data-reveal
