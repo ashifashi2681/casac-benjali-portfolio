@@ -413,7 +413,7 @@ function Trainer() {
 
 			<div className="relative z-1 mx-auto grid w-full max-w-[72rem] items-start gap-[clamp(40px,6vw,80px)] lg:grid-cols-2">
 				{/* LEFT — heading */}
-				<SectionTitle subtitle={eyebrow} title={heading} />
+				<SectionTitle eyebrow={eyebrow} title={heading} />
 
 				{/* RIGHT — short description + short content */}
 				<div className="grid content-center gap-[clamp(20px,3vw,32px)] lg:pt-2">

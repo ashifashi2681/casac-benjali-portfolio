@@ -8,7 +8,7 @@ import { useGsap } from "@/hooks/useGsap";
 import { SALES_STRATEGY } from "@/data/about";
 import Container from "../ui/Container";
 
-const { title, description, paragraphs, stages } = SALES_STRATEGY;
+const { title, eyebrow, description, paragraphs, stages } = SALES_STRATEGY;
 
 function SalesStrategy() {
 	const rootRef = useRef(null);
@@ -118,7 +118,7 @@ function SalesStrategy() {
 				/>
 
 				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] gap-[clamp(40px,5vw,64px)]">
-					<SectionTitle title={title} align="center" />
+					<SectionTitle eyebrow={eyebrow} title={title} align="center" />
 
 					{/* short description + narrative */}
 					<div className="mx-auto grid w-full max-w-[64rem] gap-[clamp(24px,3vw,36px)]">

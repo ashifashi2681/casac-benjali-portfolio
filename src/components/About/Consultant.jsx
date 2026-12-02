@@ -224,7 +224,7 @@ function Consultant() {
 				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] items-start gap-[clamp(48px,7vw,96px)] lg:grid-cols-2">
 					{/* LEFT — heading + short description */}
 					<div className="grid gap-[clamp(28px,4vw,44px)]">
-						<SectionTitle subtitle={eyebrow} title={heading} />
+						<SectionTitle eyebrow={eyebrow} title={heading} />
 
 						<div data-reveal="">
 							<Desc data={description} />

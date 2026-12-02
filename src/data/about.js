@@ -76,6 +76,7 @@ export const JOURNEY = {
 
 export const SALES_STRATEGY = {
 	title: "From Sales to Strategy, Coaching & Entrepreneurship",
+	eyebrow: "eybrow text",
 	description:
 		"A journey shaped by sales, leadership, strategic consulting, and entrepreneurship—focused on helping people and businesses achieve meaningful, sustainable growth.",
 	paragraphs: [
@@ -107,6 +108,30 @@ export const SALES_STRATEGY = {
 			step: "05",
 			title: "Business Growth",
 			caption: "Creating lasting impact through strategy and performance",
+		},
+	],
+};
+
+export const EXPERIENCE = {
+	eyebrow: "Experience at a Glance",
+	heading: "Experience That Drives Business Growth",
+	description: `With extensive experience across strategic consulting, business coaching, leadership development, and entrepreneurship, Casac Benjali helps individuals and organisations achieve stronger performance and sustainable <strong class="text-foreground"> growth across India and the GCC.</strong>`,
+	stats: [
+		{
+			value: 15,
+			suffix: "+",
+			label: "Years",
+			detail: "Strategic Consulting Experience",
+		},
+		{
+			value: 2500,
+			suffix: "+",
+			label: "Consulting Projects",
+		},
+		{
+			value: 500000,
+			suffix: "+",
+			label: "People Coached and Trained",
 		},
 	],
 };
@@ -144,30 +169,7 @@ export const CONSULTANT = {
 	],
 };
 
-export const EXPERIENCE = {
-	eyebrow: "Experience at a Glance",
-	heading: "Experience That Drives Business Growth",
-	description:
-		"With extensive experience across strategic consulting, business coaching, leadership development, and entrepreneurship, Casac Benjali helps individuals and organisations achieve stronger performance and sustainable growth across India and the GCC.",
-	stats: [
-		{
-			value: 15,
-			suffix: "+",
-			label: "Years",
-			detail: "Strategic Consulting Experience",
-		},
-		{
-			value: 2500,
-			suffix: "+",
-			label: "Consulting Projects",
-		},
-		{
-			value: 500000,
-			suffix: "+",
-			label: "People Coached and Trained",
-		},
-	],
-};
+
 
 export const BUSINESS_COACH = {
 	eyebrow: "Performance Business Coaching",

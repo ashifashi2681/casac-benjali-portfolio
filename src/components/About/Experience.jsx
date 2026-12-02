@@ -223,7 +223,7 @@ function Experience() {
 				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] justify-items-center gap-[clamp(40px,5vw,64px)]">
 					<SectionTitle
 						align="center"
-						subtitle={eyebrow}
+						eyebrow={eyebrow}
 						title={heading}
 					/>
 

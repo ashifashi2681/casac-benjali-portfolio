@@ -215,7 +215,7 @@ function Philosophy() {
 
 					<SectionTitle
 						align="center"
-						subtitle={eyebrow}
+						eyebrow={eyebrow}
 						title={heading}
 					/>
 				</div>

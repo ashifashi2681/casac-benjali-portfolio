@@ -130,7 +130,7 @@ function Journey() {
 				/>
 
 				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,88px)]">
-					<SectionTitle subtitle={eyebrow} title={heading} />
+					<SectionTitle eyebrow={eyebrow} title={heading} />
 
 					{/* narrative */}
 					<div
@@ -143,12 +143,8 @@ function Journey() {
 
 					{/* journey timeline */}
 					<div data-journey="">
-						<h3
-							data-closing=""
-							className="m-0 max-w-24ch text-balance text-[clamp(1.4rem,1rem+1.6vw,2.4rem)] font-bold leading-[1.12] tracking-[-0.02em] text-slate-50">
-							{closing}
-						</h3>
-
+						<SectionTitle title={closing} as="h4"/>
+					
 						<div className="relative mt-[clamp(40px,5vw,72px)]">
 							{/* mobile track + fill */}
 							<span

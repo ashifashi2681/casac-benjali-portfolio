@@ -13,18 +13,19 @@ import React from 'react'
 function About() {
   return (
 		<div className="bg-red-800">
-			<AboutCasacBenjali /* container */ />
-			<Journey /* container */ />
-			<SalesStrategy /* container */ />
-			<Experience /* container */ />
-			<Consultant /* container */ />
-			<BusinessCoach /* container */ />
-			<SalesCoach /* container */ />
-			<LeadershipCoach /* container */ />
-			<Trainer /* container */ />
-			<Philosophy /* container */ />
+			<AboutCasacBenjali /* title, desc */ />
+			<Journey /* title, desc */ />
+			<SalesStrategy /* title, desc */ />
+			<Experience /* title, desc */ />
+			<Consultant /* title, desc */ />
+			<BusinessCoach /* title, desc */ />
+			<SalesCoach /* title, desc */ />
+			<LeadershipCoach /* title, desc */ />
+			<Trainer /* title, desc */ />
+			<Philosophy /* title, desc */ />
 		</div>
   );
 }
 
 export default About
+

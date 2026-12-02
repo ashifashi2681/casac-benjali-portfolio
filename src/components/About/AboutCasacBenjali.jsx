@@ -119,7 +119,7 @@ function AboutCasacBenjali() {
 			/>
 
 			<div className="relative z-1 mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,80px)]">
-				<SectionTitle subtitle={ABOUT.eybrow} title={ABOUT.title} />
+				<SectionTitle eyebrow={ABOUT.eybrow} title={ABOUT.title} />
 
 				<div className="grid items-start gap-[clamp(40px,5vw,64px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]">
 					{/* NARRATIVE */}
@@ -169,10 +169,8 @@ function AboutCasacBenjali() {
 				<div
 					data-banner=""
 					className="grid gap-4 rounded-3xl border border-white/10 bg-white/[0.035] p-[clamp(28px,4vw,56px)] backdrop-blur-md">
-					<h3 className="m-0 max-w-24ch text-[clamp(1.4rem,1rem+1.6vw,2.4rem)] font-bold leading-[1.12] tracking-[-0.02em] text-slate-50">
-						Building Better Leaders. Scaling Businesses. Creating
-						Peak Performance.
-					</h3>
+						<SectionTitle as="h4" title={"Building Better Leaders. Scaling Businesses. Creating Peak Performance."}/>
+					
 					<p className="m-0 max-w-64ch leading-[1.7] text-slate-400">
 						Casac Benjali&apos;s work is focused on one objective:
 						helping people and businesses move from{" "}
