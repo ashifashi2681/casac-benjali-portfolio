@@ -1,17 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import SectionTitle from "../ui/SectionTitle";
-import { gsap, ScrollTrigger } from "@/animations/gsap";
+import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import { FIND_PROGRAMME } from "@/data/programmes";
+import Desc from "../ui/Desc";
 
-const EYEBROW = "Find the Right Learning Path";
-const TITLE = "Find a Programme That Moves You Forward";
-const TAGLINE = "Your Goals. Your Growth. Your Next Step.";
-const SHORT_DESCRIPTION =
-  "Explore business coaching, leadership development, sales training, and professional growth programmes designed for entrepreneurs, business professionals, sales teams, and organisations. Find the right programme to support your goals and take your next step with confidence.";
-const CTA_HREF = "#contact";
+const { title, eyebrow, desc } = FIND_PROGRAMME;
 const CTA_PRIMARY = "Find Your Programme";
 const CTA_SECONDARY = "Enquire Now";
 
@@ -90,20 +87,6 @@ function FindProgramme() {
         });
       }
 
-      /*
-       * Position the sliding tab indicator under the active category.
-       * Measured after mount so the tabs have layout.
-       */
-      gsap.delayedCall(0, () => {
-        const tabs = root.querySelectorAll("[data-tab]");
-        if (tabs[activeIndex] && indicatorRef.current) {
-          gsap.set(indicatorRef.current, {
-            x: tabs[activeIndex].offsetLeft,
-            width: tabs[activeIndex].offsetWidth,
-          });
-        }
-      });
-
       return () => {
         narrativeTween?.kill();
         gsap.killTweensOf(narrativeItems);
@@ -112,11 +95,38 @@ function FindProgramme() {
     { scope: rootRef }
   );
 
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const indicator = indicatorRef.current;
+    if (!root || !indicator) return;
+
+    const updateIndicator = () => {
+      const tab = root.querySelectorAll("[data-tab]")[activeIndex];
+      if (!tab) return;
+
+      gsap.to(indicator, {
+        x: tab.offsetLeft,
+        width: tab.offsetWidth,
+        duration: 0.35,
+        ease: "power3.out",
+        overwrite: true,
+      });
+    };
+
+    updateIndicator();
+    window.addEventListener("resize", updateIndicator);
+    return () => {
+      window.removeEventListener("resize", updateIndicator);
+      gsap.killTweensOf(indicator);
+    };
+  }, [activeIndex]);
+
   const handleTabClick = (nextIndex) => {
     if (nextIndex === activeIndex) return;
 
     const root = rootRef.current;
-    const tabs = root?.querySelectorAll("[data-tab]");
+    gsap.killTweensOf(contentRef.current);
+    gsap.killTweensOf(indicatorRef.current);
 
     gsap.to(contentRef.current, {
       opacity: 0,
@@ -125,14 +135,6 @@ function FindProgramme() {
         setActiveIndex(nextIndex);
         gsap.to(contentRef.current, { opacity: 1, duration: 0.4 });
 
-        if (tabs?.[nextIndex] && indicatorRef.current) {
-          gsap.to(indicatorRef.current, {
-            x: tabs[nextIndex].offsetLeft,
-            width: tabs[nextIndex].offsetWidth,
-            duration: 0.5,
-            ease: "power3.out",
-          });
-        }
       },
     });
   };
@@ -142,112 +144,123 @@ function FindProgramme() {
 		<Container
 			ref={rootRef}
 			className="relative z-1 overflow-hidden bg-background">
-				{/* Subtle brand-accent glow behind the content — immersive dark backdrop. */}
-				<div
-					className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-brand-blue/5 blur-[128px] -z-10"
-					aria-hidden="true"
-				/>
+			{/* Subtle brand-accent glow behind the content — immersive dark backdrop. */}
+			<div
+				className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-brand-blue/5 blur-[128px] -z-10"
+				aria-hidden="true"
+			/>
 
-				<div className="mx-auto mt-[clamp(64px,8vw,120px)] grid w-full max-w-[80rem] gap-[clamp(32px,6vw,64px)] px-[clamp(24px,6vw,40px)]">
-					{/* Central headline + short description */}
-					<div className="col-span-12 text-center">
-						<SectionTitle
-							subtitle={EYEBROW}
-							title={TITLE}
-							align="center"
-							className="mx-auto"
-						/>
-						<p
-							data-reveal=""
-							className="mt-6 m-0 text-[clamp(0.95rem,0.85rem+0.25vw,1.15rem)] leading-[1.75] text-foreground-secondary max-w-[52ch] mx-auto">
-							{SHORT_DESCRIPTION}
-						</p>
-					</div>
-
-					{/* Horizontal selectable category tabs */}
-					<div className="col-span-12">
-						<div className="relative flex gap-3">
-							{PROGRAMMES.map((p, i) => (
-								<button
-									key={p.category}
-									data-tab=""
-									type="button"
-									aria-pressed={activeIndex === i}
-									onClick={() => handleTabClick(i)}
-									className={`flex-1 min-w-[150px] rounded-xl border border-border-subtle bg-surface/50 px-6 py-4 text-center text-sm font-semibold uppercase tracking-wider transition-all duration-300 ${
-										activeIndex === i
-											? "border-brand-blue bg-surface text-brand-blue shadow-[0_0_20px_rgba(0,163,255,0.15)]"
-											: "text-foreground-secondary hover:border-border-strong hover:text-foreground hover:bg-surface-hover"
-									}`}>
-									{p.category}
-								</button>
-							))}
-							{/* Sliding indicator under the active category */}
-							<div
-								ref={indicatorRef}
-								className="absolute bottom-[-5px] h-[4px] rounded-full bg-brand-blue shadow-[0_0_14px_rgba(0,163,255,0.7)] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
-								style={{ left: 0, width: 0 }}
-							/>
-						</div>
-					</div>
-
-					{/* Active programme highlight — cross-fades on category switch */}
-					<div className="col-span-12 mt-[clamp(40px,6vw,64px)]">
-						<div
-							ref={contentRef}
-							className="grid items-center gap-4 text-center transition-opacity duration-300">
-							<span className="inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-surface/50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-blue">
-								{active.audience}
-							</span>
-							<h2 className="m-0 text-[clamp(1.75rem,3vw,2.75rem)] font-extrabold leading-none tracking-[-0.02em] text-foreground">
-								{active.programme}
-							</h2>
-							<p className="m-0 text-[clamp(0.95rem,0.85rem+0.25vw,1.15rem)] leading-[1.75] text-foreground-secondary max-w-[52ch] mx-auto">
-								{active.description}
-							</p>
-						</div>
-					</div>
-
-					{/* Closing — tagline + CTA pair */}
-					<div className="col-span-12 mt-[clamp(48px,6vw,80px)] grid gap-6 items-center text-center">
-						<p className="m-0 text-[clamp(1.1rem,1rem+0.4vw,1.5rem)] font-extrabold leading-none tracking-[-0.02em] italic text-foreground">
-							{TAGLINE}
-						</p>
-						<div className="flex flex-col sm:flex-row gap-3 justify-center">
-							<a
-								href={CTA_HREF}
-								className="group inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-								{CTA_PRIMARY}
-								<span
-									aria-hidden="true"
-									className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-									→
-								</span>
-							</a>
-							<a
-								href={`#contact?programme=${encodeURIComponent(
-									active.programme
-								)}`}
-								className="inline-flex items-center justify-center gap-2.5 rounded-lg border border-border-strong bg-surface px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground transition-all duration-300 hover:bg-surface-hover hover:border-border-strong motion-reduce:transition-none">
-								{CTA_SECONDARY}
-							</a>
-						</div>
+			<div className="mx-auto mt-[clamp(40px,6vw,72px)] grid w-full max-w-[80rem] gap-[clamp(32px,5vw,56px)]">
+				{/* Central headline + short description */}
+				<div className="text-center">
+					<SectionTitle
+						eyebrow={eyebrow}
+						title={title}
+						align="center"
+					/>
+					<div className="mx-auto mt-5 max-w-[64ch]">
+						<Desc data={desc} />
 					</div>
 				</div>
 
-				{/* Image placeholder — no images needed; the selector and typography are
-           the central visual. Uncomment and set src if a supporting image is needed later. */}
-				{/*
-        <div className="absolute right-[-8%] bottom-[-8%] lg:right-[-4%] lg:bottom-[-4%] w-[clamp(200px,25vw,480px)] h-[clamp(200px,25vw,480px)] -z-10 overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl">
-          <img
-            src="/images/find-programme-selector.svg"
-            alt="Programme selector visual"
-            className="w-full h-full object-contain p-4"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      */}
+				{/* Horizontal selectable category tabs */}
+				<div>
+					<div
+						role="tablist"
+						aria-label="Programme categories"
+						className="relative flex w-full gap-3 overflow-x-auto pb-3">
+						{PROGRAMMES.map((p, i) => (
+							<button
+								key={p.category}
+								data-tab=""
+								type="button"
+								role="tab"
+								id={`programme-tab-${i}`}
+								aria-controls="programme-panel"
+								aria-selected={activeIndex === i}
+								tabIndex={activeIndex === i ? 0 : -1}
+								onClick={() => handleTabClick(i)}
+								onKeyDown={(event) => {
+									let nextIndex = i;
+									if (event.key === "ArrowRight")
+										nextIndex = (i + 1) % PROGRAMMES.length;
+									else if (event.key === "ArrowLeft")
+										nextIndex =
+											(i - 1 + PROGRAMMES.length) %
+											PROGRAMMES.length;
+									else if (event.key === "Home")
+										nextIndex = 0;
+									else if (event.key === "End")
+										nextIndex = PROGRAMMES.length - 1;
+									else return;
+									event.preventDefault();
+									handleTabClick(nextIndex);
+									rootRef.current
+										?.querySelectorAll("[data-tab]")
+										[nextIndex]?.focus();
+								}}
+								className={`min-w-[min(45vw,220px)] flex-1 rounded-xl border border-border-subtle bg-surface/50 px-5 py-4 text-center text-xs font-semibold uppercase tracking-wider transition-colors duration-300 sm:text-sm lg:min-w-0 ${
+									activeIndex === i
+										? "border-brand-blue bg-surface text-brand-blue shadow-[0_0_20px_rgba(0,163,255,0.15)]"
+										: "text-foreground-secondary hover:border-border-strong hover:text-foreground hover:bg-surface-hover"
+								}`}>
+								{p.category}
+							</button>
+						))}
+						{/* Sliding indicator under the active category */}
+						<div
+							ref={indicatorRef}
+							className="pointer-events-none absolute bottom-1 h-1 rounded-full bg-brand-blue shadow-[0_0_14px_rgba(0,163,255,0.7)]"
+							style={{ left: 0, width: 0 }}
+						/>
+					</div>
+				</div>
+
+				{/* Active programme highlight — cross-fades on category switch */}
+				<div className="mt-2">
+					<div
+						ref={contentRef}
+						id="programme-panel"
+						role="tabpanel"
+						aria-labelledby={`programme-tab-${activeIndex}`}
+						className="grid justify-items-center gap-4 text-center transition-opacity duration-300">
+						<span className="inline-flex max-w-full items-center gap-2 rounded-lg border border-border-subtle bg-surface/50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-blue">
+							{active.audience}
+						</span>
+						<SectionTitle
+							as="h4"
+							title={active.programme}
+							align="center"
+							className="max-w-[40rem]"
+						/>
+				
+						<p className="m-0 max-w-[60ch] text-[clamp(0.95rem,0.85rem+0.25vw,1.15rem)] leading-[1.75] text-foreground-secondary">
+							{active.description}
+						</p>
+					</div>
+				</div>
+
+				{/* Closing — tagline + CTA pair */}
+				<div className="mt-4 grid items-center gap-6 text-center">
+					<div className="flex flex-col sm:flex-row gap-3 justify-center">
+						<a
+							href="/contact"
+							className="group inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+							{CTA_PRIMARY}
+							<span
+								aria-hidden="true"
+								className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
+								→
+							</span>
+						</a>
+						<a
+							href="/contact#enquiry"
+							className="inline-flex items-center justify-center gap-2.5 rounded-lg border border-border-strong bg-surface px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground transition-all duration-300 hover:bg-surface-hover hover:border-border-strong motion-reduce:transition-none">
+							{CTA_SECONDARY}
+						</a>
+					</div>
+				</div>
+			</div>
 		</Container>
   );
 }

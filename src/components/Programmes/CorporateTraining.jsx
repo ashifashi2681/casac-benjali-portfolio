@@ -5,12 +5,11 @@ import SectionTitle from "../ui/SectionTitle";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import { CORPORATE_TRAINING } from "@/data/programmes";
+import Desc from "../ui/Desc";
 
-const EYEBROW = "Professional & Organisational Development";
-const TITLE = "Corporate Training";
-const TAGLINE = "Develop People. Strengthen Teams. Improve Performance.";
-const SHORT_DESCRIPTION =
-  "Casac Benjali delivers customised corporate training programmes designed around organisational goals, team capabilities, and business requirements. The training focuses on developing people, strengthening professional skills, and improving workplace performance.";
+const {title, eyebrow, desc} = CORPORATE_TRAINING
+
 const CTA_HREF = "#corporate-training";
 const CTA_PRIMARY = "Request Corporate Training";
 
@@ -132,24 +131,20 @@ function CorporateTraining() {
 			className="relative z-1 overflow-hidden bg-background">
 				{/* Eyebrow + title — SectionTitle handles the premium glyph-dust reveal. */}
 				<SectionTitle
-					subtitle={EYEBROW}
-					title={TITLE}
+					eyebrow={eyebrow}
+					title={title}
 					className="max-w-3xl"
 				/>
 
 				{/* Headline + description at top */}
-				<div className="mx-auto mt-[clamp(64px,8vw,120px)] grid w-full max-w-[80rem] gap-[clamp(32px,6vw,64px)]">
+				<div className="mx-auto my-[clamp(64px,8vw,120px)] grid w-full max-w-[80rem] gap-[clamp(32px,6vw,64px)]">
 					<div className="col-span-12 lg:col-span-10 grid gap-[clamp(16px,2.5vw,28px)]">
-						<p
-							data-reveal=""
-							className="m-0 text-[clamp(0.95rem,0.85rem+0.25vw,1.15rem)] leading-[1.75] text-foreground-secondary max-w-[52ch]">
-							{SHORT_DESCRIPTION}
-						</p>
+					<Desc data={desc}/>
 					</div>
 				</div>
 
 				{/* Six interactive training modules in a structured grid */}
-				<div className="mx-auto grid w-full max-w-[80rem] gap-[clamp(24px,4vw,48px)] px-[clamp(24px,6vw,40px)] sm:grid-cols-2 lg:grid-cols-3">
+				<div className="mx-auto grid gap-[clamp(24px,4vw,48px)] sm:grid-cols-2 lg:grid-cols-3">
 					{MODULES.map((module) => (
 						<div
 							key={module.number}
@@ -179,9 +174,7 @@ function CorporateTraining() {
 
 				{/* Closing — tagline + CTA */}
 				<div className="mx-auto mt-[clamp(48px,6vw,80px)] grid max-w-240 gap-6 items-center text-center">
-					<p className="m-0 text-[clamp(1.1rem,1rem+0.4vw,1.5rem)] font-extrabold leading-none tracking-[-0.02em] italic text-foreground">
-						{TAGLINE}
-					</p>
+			
 					<a
 						href={CTA_HREF}
 						className="mx-auto inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
@@ -194,20 +187,8 @@ function CorporateTraining() {
 					</a>
 				</div>
 
-				{/* Image placeholder — no photography essential; the module grid communicates
-           the programme clearly. If genuine corporate training photographs are
-           available, use one as a small supporting image rather than the main visual. */}
-				{/*
-        <div className="absolute right-[-8%] bottom-[-8%] lg:right-[-4%] lg:bottom-[-4%] w-[clamp(200px,25vw,480px)] h-[clamp(200px,25vw,480px)] -z-10 overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl">
-          <img
-            src="/images/corporate-training-modules.svg"
-            alt="Interactive training modules grid"
-            className="w-full h-full object-contain p-4"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      */}
+			
+
 		</Container>
   );
 }

@@ -43,6 +43,15 @@ export const MILLION_DOLLAR_SALESMAN = {
 	],
 };
 
+export const LEADX = {
+	eyebrow: "Leadership Development Programme",
+	title: "LeadX — Build Better Leaders. Build Better Businesses.",
+	paragraphs: [
+		"<strong class='text-foreground'>LeadX</strong> is a leadership development programme designed for entrepreneurs, managers, and business teams who want to strengthen leadership capabilities and improve organisational performance.",
+		"The programme focuses on <strong class='text-foreground'> developing effective leaders who can guide teams, make better decisions, and contribute to sustainable business growth.</strong>",
+	],
+};
+
 export const MONDAY_CLUB = {
 	eyebrow: "Business Learning & Development Community",
 	heading: "Monday Business Club — Learn. Connect. Grow.",
@@ -80,3 +89,32 @@ export const MONDAY_CLUB = {
 	},
 };
 
+export const MALAYALI_CLUB = {
+	title: "Malayali Business Club",
+	eyebrow: "Business Community & Entrepreneurial Growth",
+	desc: `Malayali Business Club is a business community and learning platform for Malayali entrepreneurs and business professionals to exchange knowledge, build meaningful connections, collaborate, and grow together.`,
+};
+
+export const BHARAT_CLUB = {
+	title: "Bharat Business Club",
+	eyebrow: "Pan-India Business Community",
+	desc: `Bharat Business Club is a business platform for entrepreneurs and professionals across India, bringing people together through business learning, networking, and business development opportunities.`,
+};
+
+export const SCALEUP_SECRET = {
+	title: "Business Scale-Up Secret",
+	eyebrow: "Business Growth & Scaling Programme",
+	desc: `Business Scale-Up Secret is a programme designed to help entrepreneurs understand the key principles, strategies, and systems needed to scale their businesses and move towards the next stage of growth.`,
+};
+
+export const CORPORATE_TRAINING = {
+	title: "Corporate Training",
+	eyebrow: "Professional & Organisational Development",
+	desc: `Casac Benjali delivers customised corporate training programmes designed around organisational goals, team capabilities, and business requirements. The training focuses on developing people, strengthening professional skills, and improving workplace performance.`,
+};
+
+export const FIND_PROGRAMME = {
+	title: "Find a Programme That Moves You Forward",
+	eyebrow: "Find the Right Learning Path",
+	desc: `Explore business coaching, leadership development, sales training, and professional growth programmes designed for entrepreneurs, business professionals, sales teams, and organisations. Find the right programme to support your goals and take your next step with confidence.`,
+};
