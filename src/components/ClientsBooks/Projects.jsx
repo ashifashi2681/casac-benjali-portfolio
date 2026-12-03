@@ -6,18 +6,15 @@ import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { counterUpAll } from "@/animations/counter";
 import Container from "../ui/Container";
+import { PROJECTS } from "@/data/clientsBooks";
+import Desc from "../ui/Desc";
 
-const EYEBROW = "Consulting & Project Experience";
-const TITLE = "Turning Business Challenges Into Progress";
+const { title, eyebrow, desc } = PROJECTS;
+
+
 const PROJECT_COUNT = "2500";
 const CTA_HREF = "#projects";
 const CTA_PRIMARY = "Discuss Your Project";
-
-const INTRO =
-  "With 2,500+ consulting projects across India and the GCC, Casac Benjali brings strategic thinking and practical business experience to organisations seeking better performance and sustainable growth.";
-
-const SUPPORTING =
-  "Experience shaped by diverse business challenges, industries, and organisational goals.";
 
 const FOCUS_AREAS = [
   {
@@ -112,7 +109,6 @@ function Projects() {
       if (revealItems.length) {
         revealTween = gsap.from(revealItems, {
           y: reducedMotion ? 0 : 24,
-          opacity: reducedMotion ? 1 : 0,
           duration: reducedMotion ? 0.01 : 0.9,
           ease: "power3.out",
           stagger: reducedMotion ? 0 : 0.12,
@@ -159,24 +155,22 @@ function Projects() {
 					className="absolute inset-0 z-0 pointer-events-none bg-[repeating-linear-gradient(0deg,rgba(0,163,255,0.03)_0px,rgba(0,163,255,0.03)_1px,transparent_1px,transparent_24px),repeating-linear-gradient(90deg,rgba(0,163,255,0.03)_0px,rgba(0,163,255,0.03)_1px,transparent_1px,transparent_24px)]"
 				/>
 
-				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,80px)]">
+				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] grid-cols-1 items-start gap-y-[clamp(36px,5vw,64px)] lg:grid-cols-12 lg:gap-x-[clamp(32px,5vw,72px)]">
 					<SectionTitle
-						subtitle={EYEBROW}
-						title={TITLE}
-						align="start"
+						eyebrow={eyebrow}
+						title={title}
+						className="lg:col-span-12"
 					/>
 
-					<div
-						data-reveal
-						className="text-[clamp(17px,2vw,21px)] leading-[1.7] text-foreground-secondary mb-[clamp(24px,4vw,40px)]">
-						{INTRO}
+					<div className="lg:col-span-12">
+						<Desc data={desc} />
 					</div>
 
 					{/* Left column � project figure + CTA */}
-					<div className="col-span-12 lg:col-span-5">
+					<div className="min-w-0 lg:col-span-5">
 						<div
 							data-reveal
-							className="flex items-baseline gap-2 mb-6">
+							className="mb-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
 							<span
 								data-count={PROJECT_COUNT}
 								className="text-[clamp(40px,8vw,80px)] font-extrabold leading-none text-foreground tracking-[-0.02em] tabular-nums">
@@ -187,24 +181,20 @@ function Projects() {
 							</span>
 						</div>
 
-						<div
-							data-reveal
-							className="mt-[clamp(16px,3vw,28px)] text-[clamp(15px,1.8vw,18px)] leading-relaxed text-foreground-secondary mb-[clamp(32px,5vw,56px)]">
-							{SUPPORTING}
-						</div>
+					
 
 						<div data-reveal>
 							<a
 								href={CTA_HREF}
-								className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand-blue text-black font-semibold text-[clamp(15px,1.8vw,18px)] hover:bg-brand-blue hover:shadow-[0_0_24px_rgba(0,163,255,0.45)] hover:-translate-y-[2px] transition-all duration-300 ease-out">
+								className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-blue px-6 py-3 text-center font-semibold text-black transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(0,163,255,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue sm:px-8 sm:py-4 sm:text-lg motion-reduce:transition-none">
 								{CTA_PRIMARY}
 							</a>
 						</div>
 					</div>
 
 					{/* Right column � connected blueprint nodes */}
-					<div className="col-span-12 lg:col-span-7">
-						<div className="relative w-full lg:h-[clamp(500px,70vw,760px)]">
+					<div className="min-w-0 lg:col-span-7">
+						<div className="relative grid w-full grid-cols-1 gap-3 sm:gap-4 lg:block lg:h-[clamp(500px,56vw,700px)]">
 							{FOCUS_AREAS.map((area, index) => {
 								const pos = NODE_POSITIONS[index];
 								const isHovered = hoveredIndex === index;
@@ -220,15 +210,16 @@ function Projects() {
 										onMouseLeave={() =>
 											setHoveredIndex(null)
 										}
-										className={`relative flex items-start gap-3 px-4 py-[clamp(16px,3vw,24px)] rounded-xl transition-all duration-300 ease-out w-[clamp(220px,40vw,420px)] ${
+										style={{
+											"--node-top": pos.top,
+											"--node-left": pos.left,
+											"--node-scale": pos.scale,
+										}}
+										className={`relative z-[1] flex min-w-0 items-start gap-3 rounded-xl border px-4 py-[clamp(16px,3vw,24px)] transition-all duration-300 ease-out lg:absolute lg:top-[var(--node-top)] lg:left-[var(--node-left)] lg:w-[clamp(220px,36vw,420px)] lg:scale-[var(--node-scale)] ${
 											isHovered
 												? "bg-surface-soft/50 border border-brand-blue/50 z-10"
 												: "border-transparent hover:border-border-subtle hover:bg-surface-soft/30"
-										} lg:absolute lg:top-[${
-											pos.top
-										}] lg:left-[${pos.left}] lg:scale-[${
-											pos.scale
-										}]`}>
+										}`}>
 										{/* Node marker */}
 										<div className="flex-shrink-0 mt-1">
 											<div
@@ -240,7 +231,7 @@ function Projects() {
 											/>
 										</div>
 
-										<div>
+										<div className="min-w-0">
 											<h4
 												className={`mb-1 font-bold tracking-tight leading-[1.2] ${
 													isHovered
@@ -253,14 +244,6 @@ function Projects() {
 												{area.phrase}
 											</p>
 
-											{/* Short description revealed on hover */}
-											{isHovered && (
-												<p className="mt-2 text-[clamp(12px,1.4vw,14px)] leading-relaxed text-foreground-secondary/80 italic">
-													Focus area for consulting
-													engagements across India and
-													the GCC.
-												</p>
-											)}
 										</div>
 									</div>
 								);
@@ -269,7 +252,7 @@ function Projects() {
 							{/* Connecting lines between nodes */}
 							<svg
 								data-blueprint-lines
-								className="absolute inset-0 w-full h-full pointer-events-none"
+								className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
 								aria-hidden="true">
 								{FOCUS_AREAS.slice(0, -1).map((_, i) => {
 									const p1 = NODE_POSITIONS[i];

@@ -5,17 +5,12 @@ import SectionTitle from "../ui/SectionTitle";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import { INDUSTRIES } from "@/data/clientsBooks";
+import Desc from "../ui/Desc";
 
-const EYEBROW = "Cross-Industry Experience";
-const TITLE = "Business Experience Across Industries";
+const { title, eyebrow, desc } = INDUSTRIES;
 
-const INTRO =
-  "Working across different business environments brings diverse perspectives, challenges, and opportunities. Casac Benjali\u2019s experience spans multiple sectors through consulting, coaching, leadership development, and entrepreneurship \u2014 spanning business consulting across industries, sales coaching, leadership development, corporate training, and business growth consulting.";
-
-const CLOSING =
-  "Different industries. Different challenges. A practical focus on people, performance, and business growth.";
-
-const INDUSTRIES = [
+const INDUSTRIESS = [
   {
     name: "Retail & Business",
     focus: "Sales performance, customer engagement, and business growth.",
@@ -63,13 +58,12 @@ function Industries() {
         .matches;
 
       /* Sequential row reveal � each industry row settles in with a soft
-       * slide-up and fade, staggered for individual timing. */
+       * slide-up, staggered for individual timing. */
       const rowItems = gsap.utils.toArray("[data-industry-row]", root);
       let revealTween;
       if (rowItems.length) {
         revealTween = gsap.from(rowItems, {
           y: reducedMotion ? 0 : 20,
-          opacity: reducedMotion ? 1 : 0,
           duration: reducedMotion ? 0.01 : 0.9,
           ease: "power3.out",
           stagger: reducedMotion ? 0 : 0.14,
@@ -83,8 +77,9 @@ function Industries() {
 
       /* Intro copy reveal. */
       const introItems = gsap.utils.toArray("[data-intro-reveal]", root);
+      let introTween;
       if (introItems.length) {
-        gsap.from(introItems, {
+        introTween = gsap.from(introItems, {
           y: reducedMotion ? 0 : 26,
           opacity: reducedMotion ? 1 : 0,
           duration: reducedMotion ? 0.01 : 0.95,
@@ -119,6 +114,8 @@ function Industries() {
       return () => {
         revealTween?.scrollTrigger?.kill();
         revealTween?.kill();
+        introTween?.scrollTrigger?.kill();
+        introTween?.kill();
         progressTween?.scrollTrigger?.kill();
         progressTween?.kill();
       };
@@ -136,25 +133,28 @@ function Industries() {
 					className="pointer-events-none absolute left-[-10%] top-[-12%] z-0 h-[min(760px,80vw)] w-[min(760px,80vw)] rounded-full bg-[radial-gradient(circle_at_center,rgba(0,163,255,0.06)_0%,rgba(217,154,50,0.03)_45%,transparent_70%)]"
 				/>
 
-				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,80px)]">
+				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] grid-cols-1 gap-y-[clamp(36px,5vw,64px)] lg:grid-cols-12 lg:gap-x-[clamp(32px,5vw,72px)]">
 					<SectionTitle
-						subtitle={EYEBROW}
-						title={TITLE}
+						eyebrow={eyebrow}
+						title={title}
 						align="start"
+						className="lg:col-span-12"
 					/>
 
-					<div
-						data-intro-reveal
-						className="text-[clamp(17px,2vw,21px)] leading-[1.7] text-foreground-secondary mb-[clamp(32px,5vw,56px)]">
-						{INTRO}
+					<div className="lg:col-span-12">
+						<Desc data={desc} />
 					</div>
 
 					{/* Industry index � left column + rows to the right */}
-					<div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(32px,5vw,64px)] items-start">
+					<div className="grid min-w-0 grid-cols-1 items-start gap-[clamp(28px,5vw,56px)] lg:col-span-12 lg:grid-cols-12">
 						{/* LEFT � vertical industry index */}
-						<div className="col-span-12 lg:col-span-3 hidden lg:block">
-							<div className="flex flex-col gap-2">
-								{INDUSTRIES.map((industry, index) => {
+						<div className="hidden lg:col-span-3 lg:block">
+							<div className="sticky top-24 pl-5">
+								<span className="absolute bottom-2 left-1 top-2 w-0.5 overflow-hidden rounded-full bg-brand-blue/20" aria-hidden="true">
+									<span data-index-progress className="block h-full w-full origin-top bg-brand-blue" />
+								</span>
+								<div className="flex flex-col gap-2">
+								{INDUSTRIESS.map((industry, index) => {
 									const isActive = activeIndex === index;
 									const isHovered = hoveredIndex === index;
 									return (
@@ -162,7 +162,9 @@ function Industries() {
 											key={industry.name}
 											type="button"
 											onClick={() =>
-												setActiveIndex(index)
+											setActiveIndex((current) =>
+												current === index ? null : index
+											)
 											}
 											onMouseEnter={() =>
 												setHoveredIndex(index)
@@ -187,20 +189,13 @@ function Industries() {
 									);
 								})}
 								{/* Progress indicator � thin brand line driven by scroll. */}
-								<span
-									data-index-progress
-									className="relative mt-2 w-[2px] h-[clamp(120px,20vw,200px)] bg-brand-blue/30 rounded-full overflow-hidden">
-									<span
-										className="block w-full h-full bg-brand-blue"
-										style={{ transformOrigin: "0% 0%" }}
-									/>
-								</span>
 							</div>
 						</div>
 
 						{/* RIGHT � numbered industry rows */}
-						<div className="col-span-12 lg:col-span-9 space-y-[clamp(32px,5vw,56px)]">
-							{INDUSTRIES.map((industry, index) => {
+						</div>
+						<div className="min-w-0 space-y-[clamp(20px,3vw,40px)] lg:col-span-9">
+							{INDUSTRIESS.map((industry, index) => {
 								const isActive = activeIndex === index;
 								const isHovered = hoveredIndex === index;
 								return (
@@ -208,19 +203,34 @@ function Industries() {
 										key={industry.name}
 										data-industry-row
 										data-index={index}
-										onClick={() => setActiveIndex(index)}
+										role="button"
+										tabIndex={0}
+										aria-pressed={isActive}
+										onClick={() =>
+											setActiveIndex((current) =>
+												current === index ? null : index
+											)
+										}
+										onKeyDown={(event) => {
+											if (event.key === "Enter" || event.key === " ") {
+												event.preventDefault();
+												setActiveIndex((current) =>
+													current === index ? null : index
+												);
+											}
+										}}
 										onMouseEnter={() =>
 											setHoveredIndex(index)
 										}
 										onMouseLeave={() =>
 											setHoveredIndex(null)
 										}
-										className={`relative group cursor-pointer select-none px-4 py-[clamp(20px,3vw,32px)] rounded-2xl transition-all duration-300 ease-out ${
+										className={`group relative cursor-pointer select-none rounded-2xl px-4 py-[clamp(20px,3vw,32px)] transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
 											isActive
 												? "bg-surface-soft/50 border border-brand-blue/50"
 												: "border-transparent hover:border-border-subtle hover:bg-surface-soft/30"
 										}`}>
-										<div className="flex items-start gap-4">
+										<div className="flex min-w-0 items-start gap-4">
 											<div className="flex-shrink-0 mt-0.5">
 												<span
 													className={`font-extrabold leading-none ${
@@ -233,8 +243,8 @@ function Industries() {
 													{index + 1}
 												</span>
 											</div>
-											<div>
-												<h4
+											<div className="min-w-0">
+												<h3
 													className={`mb-1 font-bold tracking-tight leading-[1.2] ${
 														isActive
 															? "text-foreground"
@@ -243,17 +253,15 @@ function Industries() {
 															: "text-foreground-secondary"
 													} text-[clamp(18px,2.2vw,22px)]`}>
 													{industry.name}
-												</h4>
+												</h3>
 												<p className="mb-2 text-[clamp(14px,1.6vw,16px)] leading-relaxed text-foreground-tertiary">
 													{industry.focus}
 												</p>
 
 												{/* Expanded description � shown for the active row only. */}
-												{isActive && (
-													<p className="text-[clamp(14px,1.6vw,16px)] leading-relaxed text-foreground-secondary">
-														{industry.description}
-													</p>
-												)}
+												<p className="text-[clamp(14px,1.6vw,16px)] leading-relaxed text-foreground-secondary">
+													{industry.description}
+												</p>
 
 												<div className="flex items-center gap-2 mt-2">
 													<span
@@ -283,11 +291,7 @@ function Industries() {
 						</div>
 					</div>
 
-					<div
-						data-reveal
-						className="mt-[clamp(32px,5vw,56px)] text-[clamp(16px,1.9vw,20px)] leading-[1.6] font-medium italic text-foreground/90">
-						{CLOSING}
-					</div>
+				
 				</div>
 		</Container>
   );

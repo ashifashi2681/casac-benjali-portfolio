@@ -6,6 +6,10 @@ import SectionTitle from "../ui/SectionTitle";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import { AUTHOR } from "@/data/clientsBooks";
+import Desc from "../ui/Desc";
+
+const {title, eyebrow, desc} = AUTHOR
 
 const BOOKS = [
 	{
@@ -136,19 +140,12 @@ function Author() {
 					<div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.7fr)] lg:items-end lg:gap-16">
 						<div id="author-publications-heading">
 							<SectionTitle
-								subtitle="Author & Publications"
-								title="Books That Turn Experience Into Action"
+								eyebrow={eyebrow}
+								title={title}
 								className="[&]:text-[#1d2528] [&_p]:text-[#80643c] [&_h2]:text-[#1d2528]"
 							/>
 						</div>
-						<p
-							data-author-intro=""
-							className="max-w-[39ch] text-base leading-[1.7] text-[#515956] sm:text-md">
-							Casac Benjali shares practical insights from
-							entrepreneurship, business, and personal performance
-							through books designed to inspire growth and
-							encourage meaningful action.
-						</p>
+					<Desc data={desc}/>
 					</div>
 
 					<div className="grid gap-[clamp(48px,8vw,112px)]">

@@ -5,19 +5,13 @@ import SectionTitle from "../ui/SectionTitle";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import { CLIENTS } from "@/data/clientsBooks";
+import Desc from "../ui/Desc";
 
-const EYEBROW = "Trusted By Businesses & Organisations";
-const TITLE = "Building Trust Through Experience";
+const { title, eyebrow, desc } = CLIENTS;
 const CTA_HREF = "#experience";
 const CTA_PRIMARY = "Explore My Experience";
-
-const INTRO =
-  "Over the years, Casac Benjali has worked with businesses, organisations, and professionals across multiple industries in India and the GCC. These selected organisations reflect a breadth of business consulting experience, corporate training clients, leadership development, and sales coaching engagements \u2014 built on a shared journey of learning and performance.";
-
-const CLOSING =
-  "Different industries. Diverse challenges. A shared journey of learning, leadership, and performance.";
-
-const CLIENTS = [
+const CLIENTSS = [
   "Lulu",
   "Popular Hyundai",
   "Popular Mega",
@@ -34,11 +28,11 @@ const WALL_POSITIONS = [
   { top: "6%", left: "4%", scale: 1 },
   { top: "2%", left: "26%", scale: 1.15 },
   { top: "16%", left: "48%", scale: 1 },
-  { top: "2%", left: "74%", scale: 1.05 },
+  { top: "2%", left: "70%", scale: 1.05 },
   { top: "30%", left: "6%", scale: 1 },
   { top: "24%", left: "62%", scale: 1 },
   { top: "42%", left: "38%", scale: 0.95 },
-  { top: "36%", left: "80%", scale: 1 },
+  { top: "36%", left: "70%", scale: 1 },
 ];
 
 function Clients() {
@@ -117,38 +111,29 @@ function Clients() {
 					className="pointer-events-none absolute left-[-10%] top-[-12%] z-0 h-[min(760px,80vw)] w-[min(760px,80vw)] rounded-full bg-[radial-gradient(circle_at_center,rgba(0,163,255,0.06)_0%,rgba(217,154,50,0.03)_45%,transparent_70%)]"
 				/>
 
-				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,80px)]">
+				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] grid-cols-1 items-start gap-y-[clamp(40px,6vw,72px)] lg:grid-cols-12 lg:gap-x-[clamp(32px,5vw,72px)]">
 					<SectionTitle
-						subtitle={EYEBROW}
-						title={TITLE}
-						align="start"
+						eyebrow={eyebrow}
+						title={title}
+						className="lg:col-span-12"
 					/>
 
 					{/* LEFT � editorial introduction */}
-					<div className="col-span-12 lg:col-span-5">
-						<p
-							data-reveal
-							className="text-[clamp(17px,2vw,21px)] leading-[1.7] text-foreground-secondary mb-6">
-							{INTRO}
-						</p>
+					<div className="min-w-0 lg:col-span-5">
+						<Desc data={desc} />
 
-						<p
-							data-reveal
-							className="mt-4 text-[clamp(16px,1.9vw,20px)] leading-[1.6] text-foreground/90 font-medium italic">
-							{CLOSING}
-						</p>
-
+					
 						<div data-reveal className="mt-[clamp(40px,6vw,72px)]">
 							<a
 								href={CTA_HREF}
-								className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand-blue text-black font-semibold text-[clamp(15px,1.8vw,18px)] hover:bg-brand-blue hover:shadow-[0_0_24px_rgba(0,163,255,0.45)] hover:-translate-y-[2px] transition-all duration-300 ease-out">
+								className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-blue px-6 py-3 text-center font-semibold text-black transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(0,163,255,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue sm:px-8 sm:py-4 sm:text-sm motion-reduce:transition-none">
 								{CTA_PRIMARY}
 							</a>
 						</div>
 					</div>
 
 					{/* RIGHT � The Client Signature Wall */}
-					<div className="col-span-12 lg:col-span-7">
+					<div className="min-w-0 lg:col-span-7">
 						<p
 							data-reveal
 							className="mb-[clamp(16px,3vw,24px)] text-[clamp(13px,1.5vw,16px)] font-bold uppercase tracking-widest text-foreground-tertiary">
@@ -158,8 +143,8 @@ function Clients() {
 						{/* Signature wall container.
                Desktop: fixed-height absolute asymmetrical composition.
                Mobile: responsive two-column grid, all names visible. */}
-						<div className="relative w-full grid grid-cols-2 gap-y-[clamp(24px,4vw,40px)] gap-x-[clamp(24px,5vw,64px)] justify-items-center lg:block lg:h-[clamp(420px,56vw,700px)]">
-							{CLIENTS.map((name, index) => {
+						<div className="relative grid w-full grid-cols-2 justify-items-center gap-x-[clamp(20px,4vw,48px)] gap-y-[clamp(24px,4vw,40px)] lg:block lg:h-[clamp(420px,42vw,600px)]">
+							{CLIENTSS.map((name, index) => {
 								const pos = WALL_POSITIONS[index];
 								const isHovered = hoveredIndex === index;
 								return (
@@ -174,14 +159,14 @@ function Clients() {
 										onMouseLeave={() =>
 											setHoveredIndex(null)
 										}
-										className={`
-                    group relative text-center transition-transform duration-300 ease-out
-                    ${isHovered ? "scale-[1.08] z-10" : "scale-100"}
-                    lg:w-[clamp(110px,16vw,170px)]
-                    lg:absolute lg:top-[${pos.top}] lg:left-[${
-											pos.left
-										}] lg:scale-[${pos.scale}]
-                  `}>
+										style={{
+											"--wall-top": pos.top,
+											"--wall-left": pos.left,
+											"--wall-scale": pos.scale,
+										}}
+										className={`group relative z-[1] text-center transition-transform duration-300 ease-out ${
+											isHovered ? "z-10 scale-[1.08]" : "scale-100"
+										} lg:absolute lg:top-[var(--wall-top)] lg:left-[var(--wall-left)] lg:w-[clamp(110px,16vw,170px)] lg:scale-[var(--wall-scale)]`}>
 										{/*
 										 * Authorised brand logo goes here. Drop the asset into
 										 * /public/images/clients/, then uncomment the <img>

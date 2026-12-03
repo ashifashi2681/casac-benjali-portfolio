@@ -5,7 +5,7 @@ import SectionTitle from "../ui/SectionTitle";
 import Desc from "../ui/Desc";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
-import { counterUpAll } from "@/animations/counter";
+import { counterUpAll, formatValue } from "@/animations/counter";
 import { TRUSTED } from "@/data/clientsBooks";
 import Container from "../ui/Container";
 
@@ -137,7 +137,7 @@ function Trusted() {
 			/>
 
 			<div className="relative z-1 mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,80px)]">
-				<SectionTitle subtitle={eyebrow} title={heading} />
+				<SectionTitle eyebrow={eyebrow} title={heading} />
 
 				{/* INTRO */}
 				<div data-reveal="" className="grid max-w-240 gap-5">
@@ -192,7 +192,9 @@ function Trusted() {
 							className="relative border-l-2 border-brand-blue/60 pl-[clamp(18px,2vw,26px)]">
 							<p className="flex flex-wrap items-baseline gap-1.5 text-xxl font-extrabold leading-none tracking-[-0.04em] tabular-nums text-foreground">
 								{stat.value != null ? (
-									<span data-count={stat.value} />
+									<span data-count={stat.value}>
+										{formatValue(stat.value)}
+									</span>
 								) : (
 									<span>{stat.display}</span>
 								)}
