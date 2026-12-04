@@ -4,6 +4,11 @@ import { useId, useRef, useState } from "react";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import { HELP } from "@/data/contact";
+import SectionTitle from "../ui/SectionTitle";
+import Desc from "../ui/Desc";
+
+const {title, eyebrow, desc} = HELP
 
 const TOPICS = [
 	{
@@ -74,21 +79,11 @@ function Help() {
 					className="pointer-events-none absolute -right-[16%] top-[4%] h-[min(56vw,680px)] w-[min(56vw,680px)] rounded-full bg-[radial-gradient(circle,rgba(0,163,255,0.11)_0%,rgba(0,163,255,0.035)_42%,transparent_70%)]"
 				/>
 				<div className="relative mx-auto max-w-[76rem]">
-					<p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-blue">
-						How can I help?
-					</p>
+				
 					<div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(20rem,1fr)] lg:items-end">
-						<h2
-							id="help-heading"
-							className="max-w-[13ch] text-xxxxl font-extrabold leading-[0.94] tracking-[-0.055em] sm:text-xxxxxl">
-							Let&apos;s Find the Right Way Forward.
-						</h2>
-						<p className="max-w-[58ch] text-base leading-[1.75] text-[#a0a8b6]">
-							Whether you&apos;re growing a business, developing
-							your leadership skills, improving sales performance,
-							or planning a training programme, let&apos;s discuss
-							how the right guidance can help you move forward.
-						</p>
+					
+						<SectionTitle eyebrow={eyebrow} title={title}/>
+						<Desc data={desc}/>
 					</div>
 
 					<div className="mt-[clamp(46px,7vw,88px)] grid gap-10 lg:grid-cols-[minmax(18rem,0.82fr)_minmax(0,1.18fr)] lg:gap-[clamp(54px,8vw,112px)]">

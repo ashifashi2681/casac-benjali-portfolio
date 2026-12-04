@@ -10,15 +10,17 @@ import React from "react";
 function Contact() {
 	return (
 		<div className="bg-pink-800">
-			<Conversation /* container */ />
-			<Help /* container */ />
-			<Consulting /* container */ />
-			<Coaching /* container */ />
-			<Sales /* container */ />
-			<Training /* container */ />
-			<Enquiry /* container */ />
+			<Conversation /* title, desc */ />
+			<Help /* title, desc */ />
+			<Consulting /* title, desc */ />
+			<Coaching /* title, desc */ />
+			<Sales /* title, desc */ />
+			<Training /* title, desc */ />
+			<Enquiry /* title, desc */ />
 		</div>
 	);
 }
 
 export default Contact;
+
+

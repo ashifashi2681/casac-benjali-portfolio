@@ -4,6 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import SectionTitle from "../ui/SectionTitle";
+import Desc from "../ui/Desc";
+import { ENQUIRY } from "@/data/contact";
+
+const {title, eyebrow, desc} = ENQUIRY
 
 const ENQUIRY_TYPES = ["Consulting", "Coaching", "Sales", "Training", "Business Opportunity", "Other"];
 const INITIAL_FORM = { name: "", email: "", phone: "", organisation: "", type: "", message: "", website: "" };
@@ -81,20 +86,8 @@ function Enquiry() {
 				/>
 				<div className="relative mx-auto grid max-w-[78rem] gap-12 lg:grid-cols-[minmax(0,0.84fr)_minmax(28rem,1.16fr)] lg:items-start lg:gap-[clamp(62px,9vw,132px)]">
 					<div data-enquiry-reveal="" className="lg:sticky lg:top-28">
-						<p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b998e7]">
-							Let&apos;s connect
-						</p>
-						<h2
-							id="enquiry-heading"
-							className="mt-5 max-w-[12ch] text-xxxxl font-extrabold leading-[0.94] tracking-[-0.06em] sm:text-xxxxxl">
-							Tell Us What You&apos;re Looking to Achieve.
-						</h2>
-						<p className="mt-7 max-w-[46ch] text-base leading-[1.75] text-[#a8a9b2]">
-							Have a business goal, a challenge to solve, or a
-							development opportunity to explore? Share your
-							requirements with Casac Benjali and start a
-							conversation about the right way forward.
-						</p>
+						<SectionTitle eyebrow={eyebrow} title={title}/>
+						<Desc data={desc}/>
 						<div className="mt-10 border-l border-[#aa91d1]/55 pl-5">
 							<p className="text-xs uppercase tracking-[0.16em] text-[#81818c]">
 								A considered first step

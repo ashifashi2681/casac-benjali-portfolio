@@ -4,6 +4,11 @@ import { useId, useRef, useState } from "react";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import SectionTitle from "../ui/SectionTitle";
+import Desc from "../ui/Desc";
+import { CONSULTING } from "@/data/contact";
+
+const {title, eyebrow, desc} = CONSULTING
 
 const FOCUS_AREAS = [
 	{
@@ -93,27 +98,8 @@ function Consulting() {
 					<div className="grid gap-12 lg:grid-cols-[minmax(0,0.86fr)_minmax(23rem,1.14fr)] lg:gap-[clamp(64px,9vw,132px)]">
 						<div className="flex flex-col justify-between">
 							<div>
-								<p
-									data-consulting-headline=""
-									className="text-xs font-bold uppercase tracking-[0.2em] text-[#9b6f27]">
-									Business consulting enquiries
-								</p>
-								<h2
-									data-consulting-headline=""
-									id="consulting-heading"
-									className="mt-6 max-w-[12ch] text-xxxxl font-extrabold leading-[0.93] tracking-[-0.06em] sm:text-xxxxxl">
-									Let&apos;s Talk About Your Business Goals.
-								</h2>
-								<p
-									data-consulting-headline=""
-									className="mt-7 max-w-[50ch] text-base leading-[1.75] text-[#59615e]">
-									Every business faces different challenges
-									and opportunities. Whether you&apos;re
-									looking to improve performance, strengthen
-									your strategy, or plan your next stage of
-									growth, start a conversation with Casac
-									Benjali.
-								</p>
+								<SectionTitle eyebrow={eyebrow} title={title} />
+								<Desc data={desc}/>
 							</div>
 							<div className="mt-10 border-l-2 border-[#d99a32] pl-5 sm:mt-14">
 								<p className="max-w-[42ch] text-md font-semibold leading-[1.5] tracking-[-0.015em] text-[#303936]">

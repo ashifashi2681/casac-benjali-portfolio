@@ -294,9 +294,7 @@ function Books() {
 				<div
 					data-books-reveal=""
 					className="grid gap-6 border-t border-border-subtle pt-[clamp(32px,5vw,52px)] md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-					<p className="text-xl font-extrabold leading-[1.05] tracking-[-0.04em] text-foreground">
-						Read with Purpose. Think with Clarity. Take Action.
-					</p>
+				
 					<Link
 						href="/contact?subject=books"
 						className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-xl border border-brand-blue bg-brand-blue px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-background transition-all duration-300 hover:-translate-y-1 hover:bg-brand-blue-hover hover:shadow-[0_16px_30px_rgba(0,163,255,0.22)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">

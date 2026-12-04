@@ -4,12 +4,17 @@ import { useId, useRef, useState } from "react";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import { TRAINING } from "@/data/contact";
+import SectionTitle from "../ui/SectionTitle";
+import Desc from "../ui/Desc";
+
+const {title, eyebrow, desc} = TRAINING
 
 const MODULES = [
-	{ title: "Leadership & Management Development", description: "Build the leadership perspective, management skills, and confidence your organisation needs for its next stage.", size: "md:col-span-7 md:row-span-2" },
-	{ title: "Sales & Customer Engagement", description: "Develop practical approaches to customer conversations, sales capability, and meaningful engagement.", size: "md:col-span-5 md:row-span-2" },
-	{ title: "Team Performance & Development", description: "Explore the behaviours, communication, and shared practices that help teams work together well.", size: "md:col-span-5 md:row-span-2" },
-	{ title: "Business Strategy & Entrepreneurship", description: "Create space to discuss strategic thinking, entrepreneurial ideas, and the decisions behind progress.", size: "md:col-span-7 md:row-span-2" },
+	{ title: "Leadership & Management Development", description: "Build the leadership perspective, management skills, and confidence your organisation needs for its next stage.", size: "md:col-span-7" },
+	{ title: "Sales & Customer Engagement", description: "Develop practical approaches to customer conversations, sales capability, and meaningful engagement.", size: "md:col-span-5" },
+	{ title: "Team Performance & Development", description: "Explore the behaviours, communication, and shared practices that help teams work together well.", size: "md:col-span-5" },
+	{ title: "Business Strategy & Entrepreneurship", description: "Create space to discuss strategic thinking, entrepreneurial ideas, and the decisions behind progress.", size: "md:col-span-7" },
 	{ title: "Personal & Professional Development", description: "Support individual growth through reflection, purposeful action, and relevant professional skills.", size: "md:col-span-12 md:row-span-1" },
 ];
 
@@ -30,7 +35,6 @@ function Training() {
 		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const timeline = gsap.timeline({ scrollTrigger: { trigger: root, start: "top 76%", toggleActions: "play none none reverse" } });
 		timeline.from(root.querySelectorAll("[data-training-intro]"), { y: reducedMotion ? 0 : 25, opacity: reducedMotion ? 1 : 0, duration: reducedMotion ? 0.01 : 0.7, ease: "power3.out", stagger: reducedMotion ? 0 : 0.12 });
-		timeline.from(root.querySelectorAll("[data-training-module]"), { y: reducedMotion ? 0 : 20, scale: reducedMotion ? 1 : 0.94, opacity: reducedMotion ? 1 : 0, duration: reducedMotion ? 0.01 : 0.62, ease: "power3.out", stagger: reducedMotion ? 0 : 0.1 }, "-=0.28");
 		return () => { timeline.scrollTrigger?.kill(); timeline.kill(); };
 	}, { scope: rootRef });
 
@@ -66,32 +70,13 @@ function Training() {
 				<div className="relative mx-auto max-w-[78rem]">
 					<header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.72fr)] lg:items-end">
 						<div>
-							<p
-								data-training-intro=""
-								className="text-xs font-bold uppercase tracking-[0.2em] text-[#2d817f]">
-								Corporate training enquiries
-							</p>
-							<h2
-								data-training-intro=""
-								id="training-heading"
-								className="mt-5 max-w-[13ch] text-xxxxl font-extrabold leading-[0.94] tracking-[-0.06em] sm:text-xxxxxl">
-								Develop People. Strengthen Teams. Move Business
-								Forward.
-							</h2>
+							<SectionTitle eyebrow={eyebrow} title={title}/>
 						</div>
-						<p
-							data-training-intro=""
-							className="max-w-[52ch] text-base leading-[1.75] text-[#586a72]">
-							Every organisation needs people with the right
-							skills and capabilities. Connect with Casac Benjali
-							to discuss customised corporate training designed
-							around your organisation&apos;s goals and
-							development needs.
-						</p>
+						<Desc data={desc}/>
 					</header>
 
 					<div className="mt-[clamp(48px,7vw,86px)] grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(19rem,0.7fr)] lg:gap-[clamp(52px,8vw,112px)]">
-						<div className="grid auto-rows-[minmax(8rem,auto)] grid-cols-1 gap-3 sm:gap-4 md:grid-cols-12">
+						<div className="grid auto-rows-[minmax(11rem,auto)] grid-cols-1 gap-3 sm:gap-4 md:grid-cols-12">
 							{MODULES.map((module, index) => {
 								const selected = index === activeIndex;
 								return (
@@ -154,11 +139,11 @@ function Training() {
 							ref={panelRef}
 							id={descriptionId}
 							aria-live="polite"
-							className="rounded-[1.25rem] border border-[#10283a]/10 bg-[#10283a] p-[clamp(24px,4vw,38px)] text-[#f4f8f5] shadow-[0_24px_55px_rgba(16,40,58,0.12)]">
+							className="flex flex-col rounded-[1.25rem] border border-[#10283a]/10 bg-[#10283a] p-[clamp(24px,4vw,38px)] text-[#f4f8f5] shadow-[0_24px_55px_rgba(16,40,58,0.12)]">
 							<p className="text-xs font-bold uppercase tracking-[0.17em] text-[#79c5bc]">
 								Selected learning area
 							</p>
-							<div className="mt-8 min-h-44">
+							<div className="mt-8 min-h-44 flex-1">
 								<p className="text-xxs font-semibold uppercase tracking-[0.16em] text-[#77919a]">
 									{String(activeIndex + 1).padStart(2, "0")} /
 									Training module

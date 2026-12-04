@@ -5,8 +5,12 @@ import Link from "next/link";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
+import Desc from "../ui/Desc";
+import SectionTitle from "../ui/SectionTitle";
+import { CONVERSATION } from "@/data/contact";
 
-const HEADING = "Every Great Opportunity Starts With a Conversation.";
+const {title, eyebrow, desc} = CONVERSATION
+
 const WELCOME_MESSAGE = "Hello — what would you like to explore?";
 
 function Arrow() {
@@ -147,33 +151,9 @@ function Conversation() {
 			/>
 			<div className="relative mx-auto grid w-full max-w-[72rem] gap-[clamp(52px,8vw,112px)] lg:grid-cols-[minmax(0,1fr)_minmax(23rem,0.78fr)] lg:items-center">
 				<div>
-					<p
-						data-conversation-reveal=""
-						className="text-xs font-bold uppercase tracking-[0.2em] text-[#527890]">
-						Let&apos;s Start a Conversation
-					</p>
-					<h1
-						id="conversation-heading"
-						aria-label={HEADING}
-						className="mt-6 max-w-[12ch] text-xxxxxl font-extrabold leading-[0.9] tracking-[-0.065em] text-[#1d2528]">
-						{HEADING.split(" ").map((word, index) => (
-							<span
-								key={`${word}-${index}`}
-								data-conversation-word=""
-								className="mr-[0.22em] inline-block last:mr-0">
-								{word}
-							</span>
-						))}
-					</h1>
-					<p
-						data-conversation-reveal=""
-						className="mt-7 max-w-[48ch] text-base leading-[1.7] text-[#505958] sm:text-md">
-						Have a business challenge, an idea to explore, or a goal
-						you&apos;re ready to achieve? Connect with Casac Benjali
-						to discuss business consulting, performance coaching,
-						leadership development, training, or potential
-						collaborations.
-					</p>
+					
+					<SectionTitle eyebrow={eyebrow} title={title} />
+					<Desc data={desc}/>
 					<p
 						data-conversation-reveal=""
 						className="mt-6 max-w-[45ch] text-lg font-semibold leading-[1.4] tracking-[-0.02em] text-[#1d2528]">
