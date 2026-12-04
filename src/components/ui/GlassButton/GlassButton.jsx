@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { gsap } from "@/animations/gsap";
 import styles from "./GlassButton.module.css";
 
 function GlassButton({
 	children,
 	className = "",
+	variant = "secondary",
+	href,
 	type = "button",
 	disabled = false,
 	onMouseMove,
@@ -15,6 +18,10 @@ function GlassButton({
 	onClick,
 	...props
 }) {
+	const hasHref = href != null;
+	const activeVariant = variant === "link" && !hasHref ? "primary" : variant;
+	const isLinkVariant = activeVariant === "link";
+	const isAnchor = hasHref;
 	const buttonRef = useRef(null);
 	const glowRef = useRef(null);
 	const rippleRef = useRef(null);
@@ -58,7 +65,13 @@ function GlassButton({
 		const glow = glowRef.current;
 		const pointer = setPointerVars(event);
 
-		if (button && pointer && !disabled && !reduceMotionRef.current) {
+		if (
+			button &&
+			pointer &&
+			!disabled &&
+			!isLinkVariant &&
+			!reduceMotionRef.current
+		) {
 			gsap.to(button, {
 				x: pointer.normalizedX * 16,
 				y: pointer.normalizedY * 10,
@@ -72,7 +85,13 @@ function GlassButton({
 			});
 		}
 
-		if (glow && pointer && !disabled && !reduceMotionRef.current) {
+		if (
+			glow &&
+			pointer &&
+			!disabled &&
+			!isLinkVariant &&
+			!reduceMotionRef.current
+		) {
 			gsap.to(glow, {
 				x: pointer.normalizedX * 22,
 				y: pointer.normalizedY * 16,
@@ -90,9 +109,15 @@ function GlassButton({
 		const button = buttonRef.current;
 		const glow = glowRef.current;
 
-		if (button) {
+		if (button && !isLinkVariant) {
 			if (reduceMotionRef.current) {
-				gsap.set(button, { x: 0, y: 0, scale: 1, rotationX: 0, rotationY: 0 });
+				gsap.set(button, {
+					x: 0,
+					y: 0,
+					scale: 1,
+					rotationX: 0,
+					rotationY: 0,
+				});
 			} else {
 				gsap.to(button, {
 					x: 0,
@@ -128,7 +153,7 @@ function GlassButton({
 
 		setPointerVars(event);
 
-		if (button && !disabled && !reduceMotionRef.current) {
+		if (button && !disabled && !isLinkVariant && !reduceMotionRef.current) {
 			gsap.to(button, {
 				scale: 0.965,
 				duration: 0.12,
@@ -145,7 +170,7 @@ function GlassButton({
 			});
 		}
 
-		if (ripple && !disabled && !reduceMotionRef.current) {
+		if (ripple && !isLinkVariant && !disabled && !reduceMotionRef.current) {
 			gsap.fromTo(
 				ripple,
 				{ opacity: 0.95, scale: 0.08, rotate: 0 },
@@ -164,28 +189,51 @@ function GlassButton({
 	};
 
 	const handleClick = (event) => {
-		if (disabled) return;
+		if (disabled) {
+			event.preventDefault();
+			return;
+		}
 		onClick?.(event);
 	};
 
+	const Component = isAnchor ? Link : "button";
+	const variantClass = styles[activeVariant] ?? "";
+	const componentProps = isAnchor
+		? {
+				href,
+				"aria-disabled": disabled || undefined,
+				tabIndex: disabled ? -1 : undefined,
+		  }
+		: { type, disabled };
+
 	return (
-		<button
+		<Component
 			ref={buttonRef}
-			className={`${styles.button} ${className}`.trim()}
-			type={type}
-			disabled={disabled}
+			className={`${styles.button} ${variantClass} ${className}`.trim()}
+			{...componentProps}
 			onMouseMove={handleMouseMove}
 			onMouseLeave={handleMouseLeave}
 			onMouseDown={handleMouseDown}
 			onClick={handleClick}
-			{...props}
-		>
-			<span ref={glowRef} className={styles.pointerGlow} aria-hidden="true" />
-			<span ref={rippleRef} className={styles.ripple} aria-hidden="true" />
-			<span className={styles.liquid} aria-hidden="true" />
-			<span className={styles.edge} aria-hidden="true" />
+			{...props}>
+			{!isLinkVariant && (
+				<>
+					<span
+						ref={glowRef}
+						className={styles.pointerGlow}
+						aria-hidden="true"
+					/>
+					<span
+						ref={rippleRef}
+						className={styles.ripple}
+						aria-hidden="true"
+					/>
+					<span className={styles.liquid} aria-hidden="true" />
+					<span className={styles.edge} aria-hidden="true" />
+				</>
+			)}
 			<span className={styles.label}>{children}</span>
-		</button>
+		</Component>
 	);
 }
 

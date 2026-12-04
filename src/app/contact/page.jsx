@@ -10,9 +10,9 @@ import React from "react";
 function Contact() {
 	return (
 		<div className="bg-pink-800">
-			<Conversation /* title, desc */ />
-			<Help /* title, desc */ />
-			<Consulting /* title, desc */ />
+			<Conversation /* title, desc, button */ />
+			<Help /* title, desc, button */ />
+			<Consulting /* title, desc, button */ />
 			<Coaching /* title, desc */ />
 			<Sales /* title, desc */ />
 			<Training /* title, desc */ />

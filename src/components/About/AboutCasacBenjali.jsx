@@ -111,7 +111,7 @@ function AboutCasacBenjali() {
 	return (
 		<Container
 			ref={rootRef}
-			className="relative overflow-hidden bg-background">
+			className="relative overflow-hidden bg-background text-foreground">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -133,7 +133,14 @@ function AboutCasacBenjali() {
 
 						<div data-reveal="">
 							{/* href="/about" */}
+							<GlassButton variant="primary" href={"/home"}>
+								Explore My Journey
+							</GlassButton>
+
 							<GlassButton>Explore My Journey</GlassButton>
+							<GlassButton variant="link" href={"/home"}>
+								Explore My Journey
+							</GlassButton>
 						</div>
 					</div>
 
@@ -169,8 +176,13 @@ function AboutCasacBenjali() {
 				<div
 					data-banner=""
 					className="grid gap-4 rounded-3xl border border-white/10 bg-white/[0.035] p-[clamp(28px,4vw,56px)] backdrop-blur-md">
-						<SectionTitle as="h4" title={"Building Better Leaders. Scaling Businesses. Creating Peak Performance."}/>
-					
+					<SectionTitle
+						as="h4"
+						title={
+							"Building Better Leaders. Scaling Businesses. Creating Peak Performance."
+						}
+					/>
+
 					<p className="m-0 max-w-64ch leading-[1.7] text-slate-400">
 						Casac Benjali&apos;s work is focused on one objective:
 						helping people and businesses move from{" "}

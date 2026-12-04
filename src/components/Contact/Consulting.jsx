@@ -7,6 +7,7 @@ import Container from "../ui/Container";
 import SectionTitle from "../ui/SectionTitle";
 import Desc from "../ui/Desc";
 import { CONSULTING } from "@/data/contact";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const {title, eyebrow, desc} = CONSULTING
 
@@ -85,138 +86,135 @@ function Consulting() {
 		<Container
 			ref={rootRef}
 			aria-labelledby="consulting-heading"
-			className="relative isolate overflow-hidden bg-[#f1f0eb] text-[#202725]">
-				<span
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(32,39,37,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(32,39,37,0.045)_1px,transparent_1px)] [background-size:84px_84px] [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_80%,transparent)]"
-				/>
-				<span
-					aria-hidden="true"
-					className="pointer-events-none absolute -right-[18%] top-[6%] h-[min(56vw,700px)] w-[min(56vw,700px)] rounded-full bg-[radial-gradient(circle,rgba(217,154,50,0.12)_0%,rgba(217,154,50,0.035)_42%,transparent_70%)]"
-				/>
-				<div className="relative mx-auto max-w-[76rem]">
-					<div className="grid gap-12 lg:grid-cols-[minmax(0,0.86fr)_minmax(23rem,1.14fr)] lg:gap-[clamp(64px,9vw,132px)]">
-						<div className="flex flex-col justify-between">
-							<div>
-								<SectionTitle eyebrow={eyebrow} title={title} />
-								<Desc data={desc}/>
-							</div>
-							<div className="mt-10 border-l-2 border-[#d99a32] pl-5 sm:mt-14">
-								<p className="max-w-[42ch] text-md font-semibold leading-[1.5] tracking-[-0.015em] text-[#303936]">
-									Share your business goals and challenges.
-									Let&apos;s explore a practical way forward.
-								</p>
-								<a
-									href="#enquiry"
-									onClick={openEnquiry}
-									className="group mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#202725] px-5 py-3 text-xs font-bold uppercase tracking-[0.11em] text-[#f7f6f1] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#35413b] hover:shadow-[0_14px_28px_rgba(32,39,37,0.16)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-									Enquire About Consulting <Arrow />
-								</a>
-							</div>
+			className="relative isolate overflow-hidden bg-[#080d14] text-foreground">
+			<span
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(32,39,37,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(32,39,37,0.045)_1px,transparent_1px)] [background-size:84px_84px] [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_80%,transparent)]"
+			/>
+			<span
+				aria-hidden="true"
+				className="pointer-events-none absolute -right-[18%] top-[6%] h-[min(56vw,700px)] w-[min(56vw,700px)] rounded-full bg-[radial-gradient(circle,rgba(217,154,50,0.12)_0%,rgba(217,154,50,0.035)_42%,transparent_70%)]"
+			/>
+			<div className="relative mx-auto max-w-[76rem]">
+				<div className="grid gap-12 lg:grid-cols-[minmax(0,0.86fr)_minmax(23rem,1.14fr)] lg:gap-[clamp(64px,9vw,132px)]">
+					<div className="flex flex-col justify-between">
+						<div>
+							<SectionTitle eyebrow={eyebrow} title={title} />
+							<Desc data={desc} />
 						</div>
+						<div className="mt-10 border-l-2 border-[#d99a32] pl-5 sm:mt-14">
+							<p className="max-w-[42ch] text-md font-semibold leading-[1.5] tracking-[-0.015em] text-[#303936]">
+								Share your business goals and challenges.
+								Let&apos;s explore a practical way forward.
+							</p>
+							<GlassButton
+								href="#enquiry"
+								className="mt-5">
+								Enquire About Consulting
+							</GlassButton>
+						</div>
+					</div>
 
-						<div className="relative border-y border-[#202725]/15">
-							<div className="flex items-center justify-between border-b border-[#202725]/15 py-4">
-								<h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#6b746f]">
-									Areas we can discuss
-								</h3>
-								<span className="text-xxs font-semibold uppercase tracking-[0.14em] text-[#9b6f27]">
-									Strategic brief / 05
-								</span>
-							</div>
-							<div
-								aria-label="Consulting discussion areas"
-								className="divide-y divide-[#202725]/12">
-								{FOCUS_AREAS.map((area, index) => {
-									const selected = index === activeIndex;
-									return (
-										<button
-											key={area.label}
-											id={`consulting-area-${index}`}
-											type="button"
-											aria-pressed={selected}
-											aria-controls={descriptionId}
-											onClick={() =>
-												setActiveIndex(index)
-											}
-											data-consulting-item=""
-											className={`group w-full py-5 text-left transition-colors duration-300 motion-reduce:transition-none sm:py-6 ${
-												selected
-													? "text-[#202725]"
-													: "text-[#737b77] hover:text-[#303936]"
-											}`}>
-											<span className="flex items-center gap-4 sm:gap-5">
-												<span
-													className={`w-8 shrink-0 text-xs font-semibold tabular-nums transition-colors duration-300 ${
-														selected
-															? "text-[#9b6f27]"
-															: "text-[#9ba09c] group-hover:text-[#777f7a]"
-													}`}>
-													{String(index + 1).padStart(
-														2,
-														"0"
-													)}
-												</span>
-												<span className="min-w-0 flex-1">
-													<span className="block text-base font-semibold leading-snug tracking-[-0.02em] sm:text-md">
-														{area.label}
-													</span>
-													<span
-														aria-hidden="true"
-														className="mt-3 block h-px origin-left bg-[#202725]/10">
-														<span
-															data-consulting-line=""
-															className={`block h-full origin-left transition-[background-color] duration-300 ${
-																selected
-																	? "bg-[#c38c34]"
-																	: "bg-[#202725]/20 group-hover:bg-[#9b6f27]/65"
-															}`}
-														/>
-													</span>
-													<span
-														className={`block overflow-hidden text-sm leading-relaxed text-[#626a66] transition-[max-height,opacity,margin] duration-300 motion-reduce:transition-none lg:hidden ${
-															selected
-																? "mt-3 max-h-24 opacity-100"
-																: "mt-0 max-h-0 opacity-0"
-														}`}>
-														{area.description}
-													</span>
+					<div className="relative border-y border-[#202725]/15">
+						<div className="flex items-center justify-between border-b border-[#202725]/15 py-4">
+							<h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#6b746f]">
+								Areas we can discuss
+							</h3>
+							<span className="text-xxs font-semibold uppercase tracking-[0.14em] text-[#9b6f27]">
+								Strategic brief / 05
+							</span>
+						</div>
+						<div
+							aria-label="Consulting discussion areas"
+							className="divide-y divide-[#202725]/12">
+							{FOCUS_AREAS.map((area, index) => {
+								const selected = index === activeIndex;
+								return (
+									<button
+										key={area.label}
+										id={`consulting-area-${index}`}
+										type="button"
+										aria-pressed={selected}
+										aria-controls={descriptionId}
+										onClick={() => setActiveIndex(index)}
+										data-consulting-item=""
+										className={`group w-full py-5 text-left transition-colors duration-300 motion-reduce:transition-none sm:py-6 ${
+											selected
+												? "text-[#202725]"
+												: "text-[#737b77] hover:text-[#303936]"
+										}`}>
+										<span className="flex items-center gap-4 sm:gap-5">
+											<span
+												className={`w-8 shrink-0 text-xs font-semibold tabular-nums transition-colors duration-300 ${
+													selected
+														? "text-[#9b6f27]"
+														: "text-[#9ba09c] group-hover:text-[#777f7a]"
+												}`}>
+												{String(index + 1).padStart(
+													2,
+													"0"
+												)}
+											</span>
+											<span className="min-w-0 flex-1">
+												<span className="block text-base font-semibold leading-snug tracking-[-0.02em] sm:text-md">
+													{area.label}
 												</span>
 												<span
 													aria-hidden="true"
-													className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-300 ${
+													className="mt-3 block h-px origin-left bg-[#202725]/10">
+													<span
+														data-consulting-line=""
+														className={`block h-full origin-left transition-[background-color] duration-300 ${
+															selected
+																? "bg-[#c38c34]"
+																: "bg-[#202725]/20 group-hover:bg-[#9b6f27]/65"
+														}`}
+													/>
+												</span>
+												<span
+													className={`block overflow-hidden text-sm leading-relaxed text-[#626a66] transition-[max-height,opacity,margin] duration-300 motion-reduce:transition-none lg:hidden ${
 														selected
-															? "bg-[#c38c34]"
-															: "bg-[#202725]/15"
-													}`}
-												/>
+															? "mt-3 max-h-24 opacity-100"
+															: "mt-0 max-h-0 opacity-0"
+													}`}>
+													{area.description}
+												</span>
 											</span>
-										</button>
-									);
-								})}
-							</div>
-							<div
-								ref={panelRef}
-								id={descriptionId}
-								role="tabpanel"
-								aria-labelledby={`consulting-area-${activeIndex}`}
-								aria-live="polite"
-								className="hidden min-h-32 border-t border-[#202725]/15 py-6 lg:block">
-								<p className="text-xs font-bold uppercase tracking-[0.15em] text-[#9b6f27]">
-									{String(activeIndex + 1).padStart(2, "0")} /
-									Discussion area
-								</p>
-								<p className="mt-3 max-w-[54ch] text-sm leading-[1.7] text-[#59615e]">
-									{activeArea.description}
-								</p>
-							</div>
-							<p className="border-t border-[#202725]/15 py-4 text-xs leading-relaxed text-[#727a76]">
-								These are starting points for a conversation,
-								not predefined solutions.
+											<span
+												aria-hidden="true"
+												className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-300 ${
+													selected
+														? "bg-[#c38c34]"
+														: "bg-[#202725]/15"
+												}`}
+											/>
+										</span>
+									</button>
+								);
+							})}
+						</div>
+						<div
+							ref={panelRef}
+							id={descriptionId}
+							role="tabpanel"
+							aria-labelledby={`consulting-area-${activeIndex}`}
+							aria-live="polite"
+							className="hidden min-h-32 border-t border-[#202725]/15 py-6 lg:block">
+							<p className="text-xs font-bold uppercase tracking-[0.15em] text-[#9b6f27]">
+								{String(activeIndex + 1).padStart(2, "0")} /
+								Discussion area
+							</p>
+							<p className="mt-3 max-w-[54ch] text-sm leading-[1.7] text-[#59615e]">
+								{activeArea.description}
 							</p>
 						</div>
+						<p className="border-t border-[#202725]/15 py-4 text-xs leading-relaxed text-[#727a76]">
+							These are starting points for a conversation, not
+							predefined solutions.
+						</p>
 					</div>
 				</div>
+			</div>
 		</Container>
 	);
 }

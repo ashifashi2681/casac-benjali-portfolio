@@ -11,9 +11,9 @@
 	border: 1px solid rgb(255 255 255 / 0.42);
 	border-radius: 999px;
 	overflow: hidden;
-	color: rgb(255 255 255 / 0.96);
+	color: rgba(3, 0, 0, 0.705);
 	font: inherit;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1;
 	letter-spacing: 0;
 	text-decoration: none;
@@ -43,7 +43,6 @@
 	user-select: none;
 	-webkit-tap-highlight-color: transparent;
 }
-
 .button::before,
 .button::after {
 	position: absolute;
@@ -109,9 +108,86 @@
 	outline-offset: 4px;
 }
 
-.button:disabled {
+.button:disabled,
+.button[aria-disabled="true"] {
 	cursor: not-allowed;
 	opacity: 0.52;
+}
+
+.secondary {
+	color: inherit;
+	text-shadow: none;
+	border-color: rgb(255 255 255 / 0.68);
+	background: rgb(255 255 255 / 0.035);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.34),
+		0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+.secondary::after {
+	background: linear-gradient(115deg, rgb(255 255 255 / 0.32), transparent 48%, rgb(255 255 255 / 0.2));
+}
+
+.link {
+	display: inline-flex;
+	min-width: 0;
+	min-height: 0;
+	padding: 0.2em 0;
+	border: 0;
+	border-radius: 0;
+	overflow: visible;
+	color: inherit;
+	font-weight: 600;
+	line-height: inherit;
+	text-shadow: none;
+	background: none;
+	box-shadow: none;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	transform: none;
+	transform-style: flat;
+	will-change: auto;
+}
+
+.link::before,
+.link::after {
+	display: none;
+}
+
+.link:hover,
+.link:focus-visible {
+	color: inherit;
+}
+
+.link:focus-visible {
+	outline-color: currentColor;
+}
+
+.link .label {
+	gap: inherit;
+	transform: none;
+}
+
+.link .label::after {
+	position: absolute;
+	right: 0;
+	bottom: -0.14em;
+	left: 0;
+	height: 1px;
+	content: "";
+	background: currentColor;
+	transform: scaleX(0.35);
+	transform-origin: left center;
+	transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.link:hover .label::after,
+.link:focus-visible .label::after {
+	transform: scaleX(1);
+}
+
+.link:active .label::after {
+	transform: scaleX(0.8);
 }
 
 .pointerGlow {
@@ -209,7 +285,8 @@
 @media (prefers-reduced-motion: reduce) {
 	.button,
 	.button::before,
-	.button::after {
+	.button::after,
+	.link .label::after {
 		animation: none;
 		transition: none;
 	}

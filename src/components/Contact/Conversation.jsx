@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import Desc from "../ui/Desc";
 import SectionTitle from "../ui/SectionTitle";
 import { CONVERSATION } from "@/data/contact";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const {title, eyebrow, desc} = CONVERSATION
 
@@ -140,7 +141,7 @@ function Conversation() {
 		<Container
 			ref={rootRef}
 			aria-labelledby="conversation-heading"
-			className="relative isolate overflow-hidden bg-[#eef0ed] text-[#1d2528]">
+			className="relative isolate overflow-hidden bg-[#080d14] text-foreground">
 			<span
 				aria-hidden="true"
 				className="pointer-events-none absolute -left-[15%] top-[15%] h-[min(58vw,660px)] w-[min(58vw,660px)] rounded-full bg-[radial-gradient(circle,rgba(0,163,255,0.13)_0%,rgba(0,163,255,0.045)_38%,transparent_70%)]"
@@ -151,29 +152,18 @@ function Conversation() {
 			/>
 			<div className="relative mx-auto grid w-full max-w-[72rem] gap-[clamp(52px,8vw,112px)] lg:grid-cols-[minmax(0,1fr)_minmax(23rem,0.78fr)] lg:items-center">
 				<div>
-					
 					<SectionTitle eyebrow={eyebrow} title={title} />
-					<Desc data={desc}/>
-					<p
-						data-conversation-reveal=""
-						className="mt-6 max-w-[45ch] text-lg font-semibold leading-[1.4] tracking-[-0.02em] text-[#1d2528]">
-						Let&apos;s explore what&apos;s possible and identify the
-						right way forward.
-					</p>
+					<Desc data={desc} />
+
 					<div
 						data-conversation-reveal=""
 						className="mt-9 flex flex-wrap gap-5">
-						<a
-							href="#enquiry"
-							onClick={scrollToEnquiry}
-							className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-brand-blue px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-background transition-all duration-300 hover:-translate-y-1 hover:bg-brand-blue-hover hover:shadow-[0_18px_34px_rgba(0,163,255,0.22)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-							Start a Conversation <Arrow />
-						</a>
-						<Link
-							href="/about"
-							className="group inline-flex min-h-13 items-center justify-center gap-3 border-b border-[#1d2528]/30 px-1 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[#1d2528] transition-colors duration-300 hover:border-brand-blue hover:text-[#006fae] motion-reduce:transition-none">
-							Explore My Expertise <Arrow />
-						</Link>
+						<GlassButton href={"#enquiry"}>
+							Start a Conversation
+						</GlassButton>
+						<GlassButton variant="link" href={"/about"}>
+							Explore My Expertise
+						</GlassButton>
 					</div>
 				</div>
 
@@ -221,13 +211,9 @@ function Conversation() {
 							Tell me a little about the opportunity, challenge,
 							or goal on your mind.
 						</div>
-						<a
-							href="#enquiry"
-							onClick={scrollToEnquiry}
-							className="group mt-8 flex w-full items-center justify-between rounded-xl border border-brand-blue/30 bg-brand-blue/[0.07] px-5 py-4 text-left text-sm font-bold tracking-[0.02em] text-[#185b7d] transition-colors duration-300 hover:border-brand-blue hover:bg-brand-blue hover:text-background motion-reduce:transition-none">
-							<span>Start a Conversation</span>
-							<Arrow />
-						</a>
+						<GlassButton className="w-full mt-8 " href={"#enquiry"}>
+							Start a Conversation
+						</GlassButton>
 					</div>
 				</div>
 			</div>
