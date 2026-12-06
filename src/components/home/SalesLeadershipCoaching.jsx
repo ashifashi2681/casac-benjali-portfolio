@@ -7,6 +7,7 @@ import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
 import Desc from "../ui/Desc";
 import { SALESLEADERSHIPCOACHING } from "@/data/home";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const SERVICES = [
 	{
@@ -265,7 +266,7 @@ function SalesLeadershipCoaching() {
 	return (
 		<Container
 			ref={rootRef}
-			className="relative overflow-hidden bg-[#050505]">
+			className="relative overflow-hidden bg-background text-foreground">
 			{/* ambient glows — gold for sales, blue for leadership */}
 			<span
 				aria-hidden="true"
@@ -428,19 +429,9 @@ function SalesLeadershipCoaching() {
 							data-ctas=""
 							className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
 							{LINKS.map((link) => (
-								<a
-									key={link.label}
-									href={link.href}
-									className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-slate-50 transition-colors duration-300 hover:text-white">
-									<span className="border-b border-white/25 pb-1 transition-colors duration-300 group-hover:border-white/70">
-										{link.label}
-									</span>
-									<span
-										aria-hidden="true"
-										className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-										→
-									</span>
-								</a>
+								<GlassButton variant="link" className="text-base!" key={link.label}
+									href={link.href}>{link.label}</GlassButton>
+								
 							))}
 						</div>
 					</div>

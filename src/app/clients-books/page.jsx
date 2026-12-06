@@ -9,14 +9,15 @@ import React from "react";
 function ClientsBooks() {
 	return (
 		<div className="bg-purple-800">
-			<Trusted /* title, desc */ />
-			<Clients /* title, desc */ />
-			<Industries /* title, desc */ />
-			<Projects /* title, desc */ />
-			<Author /* title, desc */ />
-			<Books /* title, desc */ />
+			<Trusted /* title, desc, button */ />
+			<Clients /* title, desc, button */ />
+			<Industries /* title, desc, button */ />
+			<Projects /* title, desc, button */ />
+			<Author /* title, desc, button */ />
+			<Books /* title, desc, button */ />
 		</div>
 	);
 }
 
 export default ClientsBooks;
+

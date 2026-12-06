@@ -178,7 +178,7 @@ function Conversation() {
 						aria-hidden="true"
 						className="absolute -bottom-7 right-[8%] h-14 w-14 rounded-full border border-brand-blue/25"
 					/>
-					<div className="relative overflow-hidden rounded-[1.6rem] border border-[#1d2528]/12 bg-[#f9faf8]/85 p-[clamp(22px,4vw,38px)] shadow-[0_28px_65px_rgba(28,42,48,0.14)] backdrop-blur-md">
+					<div className="relative overflow-hidden rounded-[1.6rem] border border-border-strong bg-background-elevated p-[clamp(22px,4vw,38px)] shadow-[0_28px_65px_rgba(28,42,48,0.14)] backdrop-blur-md">
 						<div className="flex items-center justify-between border-b border-[#1d2528]/10 pb-5">
 							<div className="flex items-center gap-3">
 								<span className="h-2.5 w-2.5 rounded-full bg-brand-blue shadow-[0_0_0_5px_rgba(0,163,255,0.12)]" />

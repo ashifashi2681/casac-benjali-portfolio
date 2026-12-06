@@ -13,14 +13,12 @@ function Contact() {
 			<Conversation /* title, desc, button */ />
 			<Help /* title, desc, button */ />
 			<Consulting /* title, desc, button */ />
-			<Coaching /* title, desc */ />
-			<Sales /* title, desc */ />
-			<Training /* title, desc */ />
-			<Enquiry /* title, desc */ />
+			<Coaching /* title, desc, button */ />
+			<Sales /* title, desc, button */ />
+			<Training /* title, desc, button */ />
+			<Enquiry /* title, desc, button */ />
 		</div>
 	);
 }
 
 export default Contact;
-
-

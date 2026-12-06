@@ -8,6 +8,7 @@ import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
 import { BOOKS } from "@/data/clientsBooks";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const {title,eyebrow,desc} = BOOKS
 
@@ -165,7 +166,7 @@ function Books() {
 			id="books"
 			ref={rootRef}
 			aria-labelledby="books-heading"
-			className="relative isolate overflow-hidden bg-background">
+			className="relative isolate overflow-hidden bg-background text-foreground">
 			<span
 				aria-hidden="true"
 				className="pointer-events-none absolute left-1/2 top-[29%] h-[min(48vw,650px)] w-[min(48vw,650px)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,163,255,0.2)_0%,rgba(11,45,69,0.23)_36%,transparent_70%)] blur-xl"
@@ -178,12 +179,9 @@ function Books() {
 			<div className="relative mx-auto grid w-full max-w-[72rem] gap-[clamp(48px,6vw,80px)]">
 				<div className="grid gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(22rem,0.65fr)] lg:items-end lg:gap-16">
 					<div id="books-heading">
-						<SectionTitle
-							eyebrow={eyebrow}
-							title={title}
-						/>
+						<SectionTitle eyebrow={eyebrow} title={title} />
 					</div>
-				<Desc data={desc}/>
+					<Desc data={desc} />
 				</div>
 
 				<div className="grid gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(23rem,1fr)] lg:items-center lg:gap-[clamp(48px,8vw,120px)]">
@@ -203,13 +201,15 @@ function Books() {
 						<p className="mt-5 max-w-[40ch] text-base leading-[1.7] text-foreground-secondary">
 							{activeBook.description}
 						</p>
-						<Link
+						<GlassButton
+							className="text-base! mt-10"
+							variant="link"
 							href={`/contact?book=${encodeURIComponent(
 								activeBook.title
-							)}`}
-							className="group mt-8 inline-flex items-center gap-3 border-b border-foreground/30 pb-2 text-sm font-bold uppercase tracking-[0.14em] text-foreground transition-colors duration-300 hover:border-brand-blue hover:text-brand-blue motion-reduce:transition-none">
-							Explore Book <Arrow />
-						</Link>
+							)}`}>
+							Explore Book
+						</GlassButton>
+
 						<div
 							className="mt-10 flex items-center gap-3"
 							aria-label="Choose a featured book">
@@ -294,12 +294,10 @@ function Books() {
 				<div
 					data-books-reveal=""
 					className="grid gap-6 border-t border-border-subtle pt-[clamp(32px,5vw,52px)] md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-				
-					<Link
-						href="/contact?subject=books"
-						className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-xl border border-brand-blue bg-brand-blue px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-background transition-all duration-300 hover:-translate-y-1 hover:bg-brand-blue-hover hover:shadow-[0_16px_30px_rgba(0,163,255,0.22)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-						View All Books / Enquire Now <Arrow />
-					</Link>
+					<p></p>
+					<GlassButton href="/contact?subject=books">
+						View All Books / Enquire Now
+					</GlassButton>
 				</div>
 			</div>
 		</Container>

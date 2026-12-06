@@ -7,6 +7,7 @@ import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
 import { LEADX } from "@/data/programmes";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const { eyebrow, title, paragraphs } = LEADX;
 
@@ -89,7 +90,7 @@ function LeadX() {
 		<Container
 			id="leadx"
 			ref={rootRef}
-			className="relative z-1 w-full overflow-hidden bg-background">
+			className="relative z-1 w-full overflow-hidden bg-background text-foreground">
 			{/* Section eyebrow + title (SectionTitle handles the glyph dust reveal). */}
 			<SectionTitle
 				eyebrow={eyebrow}
@@ -164,21 +165,16 @@ function LeadX() {
 						</ul>
 					</div>
 
-
 					{/* CTA: Learn More / Join Now. */}
 					<div
 						data-leadx-copy=""
 						className="mt-6 flex flex-col sm:flex-row gap-3">
-						<a
-							href="/contact"
-							className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-blue text-sm font-semibold text-white hover:bg-brand-blue-hover transition-colors">
+						<GlassButton variant="primary" href="/contact">
 							Learn More
-						</a>
-						<a
-							href="/contact#enquiry"
-							className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-border-strong bg-surface text-sm font-semibold text-foreground hover:bg-surface-hover transition-colors">
+						</GlassButton>
+						<GlassButton href="/contact#enquiry">
 							Join Now
-						</a>
+						</GlassButton>
 					</div>
 				</div>
 			</div>

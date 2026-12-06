@@ -130,7 +130,7 @@ function MyExpertise() {
 	});
 
 	return (
-		<Container ref={rootRef} className="relative bg-background">
+		<Container ref={rootRef} className="relative bg-background text-foreground">
 			<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(36px,5vw,64px)]">
 				<SectionTitle
 					eyebrow={EXPERTISE.eybrow}
@@ -281,21 +281,11 @@ function MyExpertise() {
 					</div>
 
 					<div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-						<GlassButton>
-							Explore Services{" "}
-							<span
-								aria-hidden="true"
-								className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-								→
-							</span>
+						<GlassButton variant="primary">
+							Explore Services
 						</GlassButton>
 						<GlassButton>
 							Work With Me
-							<span
-								aria-hidden="true"
-								className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-								→
-							</span>
 						</GlassButton>
 					</div>
 				</div>

@@ -1,12 +1,13 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import SectionTitle from "../ui/SectionTitle";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
 import { FIND_PROGRAMME } from "@/data/programmes";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const { title, eyebrow, desc } = FIND_PROGRAMME;
 const CTA_PRIMARY = "Find Your Programme";
@@ -55,7 +56,6 @@ function FindProgramme() {
   const rootRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const contentRef = useRef(null);
-  const indicatorRef = useRef(null);
 
   useGsap(
     () => {
@@ -95,38 +95,16 @@ function FindProgramme() {
     { scope: rootRef }
   );
 
-  useLayoutEffect(() => {
-    const root = rootRef.current;
-    const indicator = indicatorRef.current;
-    if (!root || !indicator) return;
-
-    const updateIndicator = () => {
-      const tab = root.querySelectorAll("[data-tab]")[activeIndex];
-      if (!tab) return;
-
-      gsap.to(indicator, {
-        x: tab.offsetLeft,
-        width: tab.offsetWidth,
-        duration: 0.35,
-        ease: "power3.out",
-        overwrite: true,
-      });
-    };
-
-    updateIndicator();
-    window.addEventListener("resize", updateIndicator);
-    return () => {
-      window.removeEventListener("resize", updateIndicator);
-      gsap.killTweensOf(indicator);
-    };
-  }, [activeIndex]);
-
   const handleTabClick = (nextIndex) => {
     if (nextIndex === activeIndex) return;
 
-    const root = rootRef.current;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setActiveIndex(nextIndex);
+      gsap.set(contentRef.current, { opacity: 1 });
+      return;
+    }
+
     gsap.killTweensOf(contentRef.current);
-    gsap.killTweensOf(indicatorRef.current);
 
     gsap.to(contentRef.current, {
       opacity: 0,
@@ -134,7 +112,6 @@ function FindProgramme() {
       onComplete: () => {
         setActiveIndex(nextIndex);
         gsap.to(contentRef.current, { opacity: 1, duration: 0.4 });
-
       },
     });
   };
@@ -143,7 +120,7 @@ function FindProgramme() {
   return (
 		<Container
 			ref={rootRef}
-			className="relative z-1 overflow-hidden bg-background">
+			className="relative z-1 overflow-hidden bg-background text-foreground">
 			{/* Subtle brand-accent glow behind the content — immersive dark backdrop. */}
 			<div
 				className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-brand-blue/5 blur-[128px] -z-10"
@@ -163,12 +140,12 @@ function FindProgramme() {
 					</div>
 				</div>
 
-				{/* Horizontal selectable category tabs */}
+				{/* Responsive selectable category tabs */}
 				<div>
 					<div
 						role="tablist"
 						aria-label="Programme categories"
-						className="relative flex w-full gap-3 overflow-x-auto pb-3">
+						className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
 						{PROGRAMMES.map((p, i) => (
 							<button
 								key={p.category}
@@ -199,20 +176,18 @@ function FindProgramme() {
 										?.querySelectorAll("[data-tab]")
 										[nextIndex]?.focus();
 								}}
-								className={`min-w-[min(45vw,220px)] flex-1 rounded-xl border border-border-subtle bg-surface/50 px-5 py-4 text-center text-xs font-semibold uppercase tracking-wider transition-colors duration-300 sm:text-sm lg:min-w-0 ${
+								className={`group relative flex min-h-[5.5rem] w-full min-w-0 items-center justify-center rounded-xl border bg-surface/50 px-4 py-4 text-center text-xs font-semibold uppercase leading-snug tracking-[0.08em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:px-5 sm:text-sm ${
 									activeIndex === i
 										? "border-brand-blue bg-surface text-brand-blue shadow-[0_0_20px_rgba(0,163,255,0.15)]"
 										: "text-foreground-secondary hover:border-border-strong hover:text-foreground hover:bg-surface-hover"
 								}`}>
-								{p.category}
+								<span className="text-balance">{p.category}</span>
+								<span
+									aria-hidden="true"
+									className={`absolute inset-x-4 bottom-0 h-1 rounded-t-full bg-brand-blue transition-opacity ${activeIndex === i ? "opacity-100" : "opacity-0"}`}
+								/>
 							</button>
 						))}
-						{/* Sliding indicator under the active category */}
-						<div
-							ref={indicatorRef}
-							className="pointer-events-none absolute bottom-1 h-1 rounded-full bg-brand-blue shadow-[0_0_14px_rgba(0,163,255,0.7)]"
-							style={{ left: 0, width: 0 }}
-						/>
 					</div>
 				</div>
 
@@ -233,7 +208,7 @@ function FindProgramme() {
 							align="center"
 							className="max-w-[40rem]"
 						/>
-				
+
 						<p className="m-0 max-w-[60ch] text-[clamp(0.95rem,0.85rem+0.25vw,1.15rem)] leading-[1.75] text-foreground-secondary">
 							{active.description}
 						</p>
@@ -243,21 +218,10 @@ function FindProgramme() {
 				{/* Closing — tagline + CTA pair */}
 				<div className="mt-4 grid items-center gap-6 text-center">
 					<div className="flex flex-col sm:flex-row gap-3 justify-center">
-						<a
-							href="/contact"
-							className="group inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-							{CTA_PRIMARY}
-							<span
-								aria-hidden="true"
-								className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-								→
-							</span>
-						</a>
-						<a
-							href="/contact#enquiry"
-							className="inline-flex items-center justify-center gap-2.5 rounded-lg border border-border-strong bg-surface px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground transition-all duration-300 hover:bg-surface-hover hover:border-border-strong motion-reduce:transition-none">
+						<GlassButton variant="primary" href="/contact">{CTA_PRIMARY}</GlassButton>
+						<GlassButton href="/contact#enquiry">
 							{CTA_SECONDARY}
-						</a>
+						</GlassButton>					
 					</div>
 				</div>
 			</div>

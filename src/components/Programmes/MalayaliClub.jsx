@@ -7,6 +7,7 @@ import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
 import { MALAYALI_CLUB } from "@/data/programmes";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const {title, eyebrow, desc} = MALAYALI_CLUB
 
@@ -155,7 +156,7 @@ function MalayaliClub() {
 	return (
 		<Container
 			ref={rootRef}
-			className="relative z-1 overflow-hidden bg-background">
+			className="relative z-1 overflow-hidden bg-background text-foreground">
 			{/* Eyebrow + title — SectionTitle handles the premium glyph-dust reveal. */}
 			<SectionTitle
 				eyebrow={eyebrow}
@@ -173,7 +174,7 @@ function MalayaliClub() {
 						</span>
 						<p className="text-white">image</p>
 					</div>
-				<Desc data={desc}/>
+					<Desc data={desc} />
 				</div>
 
 				{/* RIGHT — layered rectangular panels */}
@@ -255,41 +256,19 @@ function MalayaliClub() {
 			</div>
 
 			{/* Closing — tagline + CTA */}
-			<div className=" mt-[clamp(48px,6vw,80px)] grid max-w-240 gap-6 items-center text-center">
-	
+			<div className=" mt-[clamp(48px,6vw,80px)] text-center">
 				<div className="flex flex-col sm:flex-row gap-3 justify-center">
-					<a
-						href={CTA_HREF}
-						className="group inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-						{CTA_PRIMARY}
-						<span
-							aria-hidden="true"
-							className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-							→
-						</span>
-					</a>
-					<a
-						href={CTA_HREF}
-						className="inline-flex items-center justify-center gap-2.5 rounded-lg border border-border-strong bg-surface px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground transition-all duration-300 hover:bg-surface-hover hover:border-border-strong motion-reduce:transition-none">
-						{CTA_SECONDARY}
-					</a>
+					<GlassButton variant="primary" href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
+					<GlassButton href={CTA_HREF}>{CTA_SECONDARY}</GlassButton>
 				</div>
 			</div>
 
 			{/* Image placeholder — genuine photograph of Malayali entrepreneurs at a
            business meeting, networking event, or group discussion.
            Uncomment and set src when the photo is available. */}
-			{/*
-        <div className="absolute right-[-10%] bottom-[-10%] lg:right-[-6%] lg:bottom-[-6%] w-[clamp(200px,30vw,520px)] h-[clamp(200px,30vw,520px)] -z-10 overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl">
-          <img
-            src="/images/malayali-club.webp"
-            alt="Malayali entrepreneurs at a business networking event"
-            className="w-full h-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      */}
+		
+    
+      
 		</Container>
 	);
 }

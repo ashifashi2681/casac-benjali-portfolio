@@ -9,15 +9,16 @@ import React from 'react'
 function Ventures() {
   return (
 		<div className="bg-yellow-800">
-			<BusinessOpportunities /* title, desc */ />
-			<Entrepreneur /* title, desc */ />
-			<EntrepreneurialJourney /* title, desc */ />
-			<Venture /* title, desc */ />
-			<IndustryVentures /* title, desc */ />
-			<Execution /* title, desc */ />
+			<BusinessOpportunities /* title, desc, button */ />
+			<Entrepreneur /* title, desc, button */ />
+			<EntrepreneurialJourney /* title, desc, button */ />
+			<Venture /* title, desc, button */ />
+			<IndustryVentures /* title, desc, button */ />
+			<Execution /* title, desc, button */ />
 		</div>
   );
 }
 
 export default Ventures
+
 

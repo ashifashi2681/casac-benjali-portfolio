@@ -7,6 +7,7 @@ import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { MONDAY_CLUB } from "@/data/programmes";
 import Container from "../ui/Container";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const { eyebrow, heading, description, content, benefits, tagline, cta } =
 	MONDAY_CLUB;
@@ -158,7 +159,7 @@ function MondayClub() {
 	return (
 		<Container
 			id="monday-club"
-			className="relative overflow-hidden bg-background ">
+			className="relative overflow-hidden bg-background text-foreground">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -170,7 +171,7 @@ function MondayClub() {
 
 				{/* INTRO */}
 				<div data-reveal="" className="grid max-w-240 gap-5">
-					<Desc data={description}/>
+					<Desc data={description} />
 					<div
 						data-reveal=""
 						className="grid gap-4 border-l-2 border-border pl-[clamp(18px,2.5vw,28px)]">
@@ -240,8 +241,22 @@ function MondayClub() {
 								key={benefit.title}
 								data-benefit=""
 								style={{
-									left: `${50 + Math.cos((radialAngles[index] * Math.PI) / 180) * 40}%`,
-									top: `${50 + Math.sin((radialAngles[index] * Math.PI) / 180) * 40}%`,
+									left: `${
+										50 +
+										Math.cos(
+											(radialAngles[index] * Math.PI) /
+												180
+										) *
+											40
+									}%`,
+									top: `${
+										50 +
+										Math.sin(
+											(radialAngles[index] * Math.PI) /
+												180
+										) *
+											40
+									}%`,
 								}}
 								className="absolute flex w-[clamp(9rem,34cqi,12rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2.5 rounded-xl border border-border-subtle bg-surface/50 px-3 py-3 backdrop-blur-sm transition-colors duration-300 hover:border-brand-blue/50 hover:bg-surface/70 sm:px-4 [will-change:transform,opacity]">
 								<div className="flex items-center justify-center w-10 h-10 rounded-full border border-brand-blue/20 bg-brand-blue/5 text-xs font-bold text-brand-blue">
@@ -262,19 +277,8 @@ function MondayClub() {
 				<div
 					data-closing=""
 					className="grid max-w-240 gap-6 items-center text-center mx-auto">
-					<p className="text-xl font-extrabold leading-none tracking-[-0.02em] text-foreground">
-						{tagline}
-					</p>
-					<a
-						href={cta.href}
-						className="group inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-						{cta.label}
-						<span
-							aria-hidden="true"
-							className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-							→
-						</span>
-					</a>
+					<GlassButton href={cta.href}>{cta.label}</GlassButton>
+					
 				</div>
 			</div>
 		</Container>

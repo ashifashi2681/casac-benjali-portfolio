@@ -7,6 +7,7 @@ import Container from "../ui/Container";
 import { SALES } from "@/data/contact";
 import SectionTitle from "../ui/SectionTitle";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const { title, eyebrow, desc } = SALES;
 
@@ -171,7 +172,7 @@ function Sales() {
 			/>
 			<div className="relative mx-auto max-w-[78rem]">
 				<SectionTitle eyebrow={eyebrow} title={title} align="center" />
-				<Desc data={desc} className={"text-center"}/>
+				<Desc data={desc} className={"text-center"} />
 
 				<div className="mt-[clamp(54px,8vw,96px)]">
 					<div className="hidden lg:block">
@@ -294,16 +295,10 @@ function Sales() {
 				</div>
 
 				<div className="mt-12 flex flex-col items-center text-center sm:mt-16">
-					<p className="max-w-[54ch] text-md font-semibold leading-[1.5] tracking-[-0.015em] text-[#dce5ee]">
-						Better conversations. Stronger customer relationships.
-						More effective sales teams.
-					</p>
-					<a
-						href="#enquiry"
-						onClick={openEnquiry}
-						className="group mt-7 inline-flex min-h-13 items-center justify-center gap-3 rounded-lg bg-brand-blue px-7 py-4 text-xs font-bold uppercase tracking-[0.12em] text-background transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-blue-hover hover:shadow-[0_16px_34px_rgba(0,163,255,0.22)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-						Discuss Your Sales Requirements <Arrow />
-					</a>
+					<GlassButton href="#enquiry">
+						Discuss Your Sales Requirements
+					</GlassButton>
+			
 					<p className="mt-4 text-xs leading-relaxed text-[#68778a]">
 						This journey is a communication concept for exploring
 						sales conversations.

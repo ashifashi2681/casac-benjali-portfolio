@@ -7,6 +7,7 @@ import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
 import { ENTERPRENAUR } from "@/data/venture";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const { title, eyebrow, desc } = ENTERPRENAUR;
 
@@ -182,7 +183,7 @@ function Entrepreneur() {
 		<Container
 			id="ventures"
 			ref={rootRef}
-			className="relative z-1 bg-background">
+			className="relative z-1 bg-background text-foreground">
 			{/* Subtle brand-accent glow behind the gallery — immersive dark canvas. */}
 			<div
 				className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[min(700px,100vw)] w-[min(700px,100vw)] -translate-x-1/2 rounded-full bg-brand-blue/5 blur-[128px]"
@@ -192,26 +193,23 @@ function Entrepreneur() {
 			{/* Editorial headline */}
 			<SectionTitle eyebrow={eyebrow} title={title} align="center" />
 
-			<div ref={stageRef} className="mx-auto mt-[clamp(48px,7vw,88px)] grid w-full max-w-[80rem] gap-[clamp(40px,7vw,80px)] lg:grid-cols-12">
+			<div
+				ref={stageRef}
+				className="mx-auto mt-[clamp(48px,7vw,88px)] grid w-full max-w-[80rem] gap-[clamp(40px,7vw,80px)] lg:grid-cols-12">
 				{/* LEFT — editorial introduction */}
-				<div data-reveal="" className="grid min-w-0 content-center gap-[clamp(24px,4vw,40px)] lg:col-span-5">
+				<div
+					data-reveal=""
+					className="grid min-w-0 content-center gap-[clamp(24px,4vw,40px)] lg:col-span-5">
 					<Desc data={desc} />
-
-					<a
-						href={CTA_HREF}
-						className="group inline-flex items-center justify-center gap-2.5 self-start rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-						{CTA_PRIMARY}
-						<span
-							aria-hidden="true"
-							className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-							→
-						</span>
-					</a>
+					<GlassButton href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
+					
 				</div>
 
 				{/* RIGHT — horizontal venture gallery */}
 				<div className="flex min-w-0 flex-col lg:col-span-7">
-					<p data-reveal="" className="m-0 mb-6 text-xs font-bold uppercase tracking-[0.16em] text-foreground-secondary">
+					<p
+						data-reveal=""
+						className="m-0 mb-6 text-xs font-bold uppercase tracking-[0.16em] text-foreground-secondary">
 						Business Ventures
 					</p>
 					<div className="relative flex-1">
@@ -222,28 +220,28 @@ function Entrepreneur() {
 							<div
 								ref={trackRef}
 								className="flex w-max min-w-full items-stretch gap-4 sm:gap-6">
-							{VENTURES.map((v, i) => (
-								<article
-									key={v.name}
-									data-venture-panel=""
-									className={`flex min-h-[280px] w-[min(82vw,320px)] shrink-0 snap-start flex-col rounded-2xl border border-border-subtle bg-surface p-6 transition-colors duration-300 lg:w-[320px] ${
-										activeIndex === i
-											? "border-brand-blue bg-surface/80 shadow-[0_0_30px_rgba(0,163,255,0.2)]"
-											: "hover:border-border-strong hover:bg-surface-hover"
-									}`}>
-									<span className="mb-2 block text-[clamp(0.8rem,0.7rem+0.2vw,0.95rem)] font-bold uppercase tracking-wider text-brand-blue">
-										{v.descriptor}
-									</span>
-									<h3 className="m-0 mb-3 text-[clamp(1.25rem,2vw,1.75rem)] font-extrabold leading-tight tracking-[-0.01em] text-foreground">
-										{v.name}
-									</h3>
-									{v.description && (
-										<p className="m-0 text-[clamp(0.85rem,0.8rem+0.15vw,1rem)] leading-relaxed text-foreground-secondary/80">
-											{v.description}
-										</p>
-									)}
-								</article>
-							))}
+								{VENTURES.map((v, i) => (
+									<article
+										key={v.name}
+										data-venture-panel=""
+										className={`flex min-h-[280px] w-[min(82vw,320px)] shrink-0 snap-start flex-col rounded-2xl border border-border-subtle bg-surface p-6 transition-colors duration-300 lg:w-[320px] ${
+											activeIndex === i
+												? "border-brand-blue bg-surface/80 shadow-[0_0_30px_rgba(0,163,255,0.2)]"
+												: "hover:border-border-strong hover:bg-surface-hover"
+										}`}>
+										<span className="mb-2 block text-[clamp(0.8rem,0.7rem+0.2vw,0.95rem)] font-bold uppercase tracking-wider text-brand-blue">
+											{v.descriptor}
+										</span>
+										<h3 className="m-0 mb-3 text-[clamp(1.25rem,2vw,1.75rem)] font-extrabold leading-tight tracking-[-0.01em] text-foreground">
+											{v.name}
+										</h3>
+										{v.description && (
+											<p className="m-0 text-[clamp(0.85rem,0.8rem+0.15vw,1rem)] leading-relaxed text-foreground-secondary/80">
+												{v.description}
+											</p>
+										)}
+									</article>
+								))}
 							</div>
 						</div>
 						{/* Horizontal scroll hint */}

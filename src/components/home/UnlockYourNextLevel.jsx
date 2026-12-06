@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import SectionTitle from "../ui/SectionTitle";
 import Desc from "../ui/Desc";
 import { UNLOCKYOURNEXTLEVEL } from "@/data/home";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 function Arrow() {
 	return (
@@ -129,20 +130,13 @@ function UnlockYourNextLevel() {
 				<div
 					data-next-reveal=""
 					className="mt-10 flex flex-wrap items-center justify-center gap-5">
-					<Link
-						href="/contact#enquiry"
-						className="group relative inline-flex min-h-13 items-center justify-center gap-3 overflow-hidden rounded-lg bg-brand-blue px-7 py-4 text-xs font-bold uppercase tracking-[0.12em] text-background transition-all duration-300 hover:-translate-y-1 hover:bg-brand-blue-hover hover:shadow-[0_18px_40px_rgba(0,163,255,0.25)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-						<span
-							aria-hidden="true"
-							className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/35 transition-transform duration-700 group-hover:translate-x-[430%] motion-reduce:transition-none"
-						/>
-						Start a Conversation <Arrow />
-					</Link>
-					<Link
-						href="/programmes"
-						className="group inline-flex min-h-13 items-center gap-3 border-b border-white/30 px-1 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:border-brand-gold hover:text-brand-gold motion-reduce:transition-none">
-						Explore My Programmes <Arrow />
-					</Link>
+					<GlassButton href="/contact#enquiry">
+						Start a Conversation
+					</GlassButton>
+					<GlassButton variant="link" href="/programmes">
+						Explore My Programmes
+					</GlassButton>
+					
 				</div>
 				<p
 					data-next-reveal=""

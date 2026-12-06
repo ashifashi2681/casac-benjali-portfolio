@@ -7,6 +7,7 @@ import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
 import { ENTERPRENEURIAL } from "@/data/venture";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const {title, eyebrow, desc} = ENTERPRENEURIAL
  
@@ -115,112 +116,102 @@ function EntrepreneurialJourney() {
   return (
 		<Container
 			ref={rootRef}
-			className="relative z-1 overflow-hidden bg-background">
-				{/* Subtle radial brand-accent glow behind the timeline — warm canvas. */}
-				<div
-					className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-brand-blue/5 blur-[128px] -z-10"
-					aria-hidden="true"
-				/>
+			className="relative z-1 overflow-hidden bg-background text-foreground">
+			{/* Subtle radial brand-accent glow behind the timeline — warm canvas. */}
+			<div
+				className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-brand-blue/5 blur-[128px] -z-10"
+				aria-hidden="true"
+			/>
 
-				<SectionTitle
-					eyebrow={eyebrow}
-					title={title}
-					align="center"
-				/>
+			<SectionTitle eyebrow={eyebrow} title={title} align="center" />
 
-				<div className="mx-auto mt-[clamp(48px,7vw,88px)] grid w-full max-w-[80rem] items-center gap-[clamp(32px,6vw,64px)] lg:grid-cols-12">
-					{/* LEFT — short description */}
-					<div className="grid min-w-0 gap-[clamp(24px,4vw,40px)] lg:col-span-5">
-						<Desc data={desc} />
-					</div>
+			<div className="mx-auto mt-[clamp(48px,7vw,88px)] grid w-full max-w-[80rem] items-center gap-[clamp(32px,6vw,64px)] lg:grid-cols-12">
+				{/* LEFT — short description */}
+				<div className="grid min-w-0 gap-[clamp(24px,4vw,40px)] lg:col-span-5">
+					<Desc data={desc} />
+				</div>
 
-					{/* RIGHT — horizontal timeline */}
-					<div className="flex min-w-0 flex-col items-center lg:col-span-7">
-						<div
-							className="relative w-full max-w-[700px]"
-							role="group"
-							aria-label="Entrepreneurial journey timeline with milestones from 2007, 2011, and 2016">
-							{/* Desktop horizontal timeline line */}
-							<svg
-								className="pointer-events-none absolute left-0 top-16 hidden h-0.5 w-full md:block"
-								viewBox="0 0 100 100"
-								preserveAspectRatio="none"
-								fill="none"
-								aria-hidden="true">
-								<line
-									data-timeline-line=""
-									x1="0"
-									y1="50"
-									x2="100"
-									y2="50"
-									stroke="rgba(148,163,184,0.35)"
-									strokeWidth="2"
-									vectorEffect="non-scaling-stroke"
-									className="transition-all duration-300"
-								/>
-							</svg>
+				{/* RIGHT — horizontal timeline */}
+				<div className="flex min-w-0 flex-col items-center lg:col-span-7">
+					<div
+						className="relative w-full max-w-[700px]"
+						role="group"
+						aria-label="Entrepreneurial journey timeline with milestones from 2007, 2011, and 2016">
+						{/* Desktop horizontal timeline line */}
+						<svg
+							className="pointer-events-none absolute left-0 top-16 hidden h-0.5 w-full md:block"
+							viewBox="0 0 100 100"
+							preserveAspectRatio="none"
+							fill="none"
+							aria-hidden="true">
+							<line
+								data-timeline-line=""
+								x1="0"
+								y1="50"
+								x2="100"
+								y2="50"
+								stroke="rgba(148,163,184,0.35)"
+								strokeWidth="2"
+								vectorEffect="non-scaling-stroke"
+								className="transition-all duration-300"
+							/>
+						</svg>
 
-							{/* Mobile vertical timeline line */}
-							<svg
-								className="pointer-events-none absolute bottom-0 left-[7px] top-0 block w-0.5 md:hidden"
-								viewBox="0 0 100 100"
-								preserveAspectRatio="none"
-								fill="none"
-								aria-hidden="true">
-								<line
-									data-timeline-line=""
-									x1="50"
-									y1="0"
-									x2="50"
-									y2="100"
-									stroke="rgba(148,163,184,0.35)"
-									strokeWidth="2"
-									vectorEffect="non-scaling-stroke"
-									className="transition-all duration-300"
-								/>
-							</svg>
-							{/* Milestone cards */}
+						{/* Mobile vertical timeline line */}
+						<svg
+							className="pointer-events-none absolute bottom-0 left-[7px] top-0 block w-0.5 md:hidden"
+							viewBox="0 0 100 100"
+							preserveAspectRatio="none"
+							fill="none"
+							aria-hidden="true">
+							<line
+								data-timeline-line=""
+								x1="50"
+								y1="0"
+								x2="50"
+								y2="100"
+								stroke="rgba(148,163,184,0.35)"
+								strokeWidth="2"
+								vectorEffect="non-scaling-stroke"
+								className="transition-all duration-300"
+							/>
+						</svg>
+						{/* Milestone cards */}
 						<div className="relative z-10 grid gap-7 md:grid-cols-3 md:gap-6">
-								{MILESTONES.map((m) => (
-									<div
-										key={m.year}
-										data-milestone-card=""
+							{MILESTONES.map((m) => (
+								<div
+									key={m.year}
+									data-milestone-card=""
 									className="group relative min-w-0 pl-8 md:flex md:flex-col md:items-center md:px-3 md:pl-0 md:text-center">
 									<span className="mb-2 block text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-none tracking-tight text-brand-blue md:mb-8">
-											{m.year}
-										</span>
-									<span aria-hidden="true" className="absolute left-[2px] top-[0.4rem] size-3 rounded-full border-2 border-brand-blue bg-background shadow-[0_0_12px_rgba(0,163,255,0.45)] md:left-1/2 md:top-[3.625rem] md:-translate-x-1/2" />
+										{m.year}
+									</span>
+									<span
+										aria-hidden="true"
+										className="absolute left-[2px] top-[0.4rem] size-3 rounded-full border-2 border-brand-blue bg-background shadow-[0_0_12px_rgba(0,163,255,0.45)] md:left-1/2 md:top-[3.625rem] md:-translate-x-1/2"
+									/>
 									<h4 className="m-0 mb-2 text-sm font-semibold leading-tight tracking-[-0.01em] text-foreground transition-colors group-hover:text-brand-blue">
-											{m.title}
-										</h4>
+										{m.title}
+									</h4>
 									<p className="m-0 text-sm leading-relaxed text-foreground-secondary/80">
-											{m.description}
-										</p>
-									</div>
-								))}
-							</div>
+										{m.description}
+									</p>
+								</div>
+							))}
 						</div>
 					</div>
 				</div>
+			</div>
 
-				{/* Closing — closing line + CTA */}
-				<div className="mx-auto mt-[clamp(48px,6vw,80px)] grid max-w-240 gap-6 items-center text-center">
-					 
-					<a
-						href={CTA_HREF}
-						className="group mx-auto inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-						{CTA_PRIMARY}
-						<span
-							aria-hidden="true"
-							className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-							→
-						</span>
-					</a>
-				</div>
+			{/* Closing — closing line + CTA */}
+			<div className="mt-[clamp(48px,6vw,80px)] text-center">
+				<GlassButton href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
+			
+			</div>
 
-				{/* Image placeholder — chronological photos can be added later beside milestones.
+			{/* Image placeholder — chronological photos can be added later beside milestones.
            Use small archival-style images rather than generic stock photography. */}
-				{/*
+			{/*
         <div className="absolute right-[-8%] bottom-[-8%] md:right-[-4%] md:bottom-[-4%] w-[clamp(200px,25vw,480px)] h-[clamp(200px,25vw,480px)] -z-10 overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl">
           <img
             src="/images/entrepreneurial-journey.svg"

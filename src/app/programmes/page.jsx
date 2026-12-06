@@ -17,17 +17,19 @@ import React from "react";
 function Programmes() {
 	return (
 		<div className="bg-green-800">
-			<MillionDollarSalesman /* title, desc */ />
-			<LeadX /* title, desc */ />
-			<MondayClub /* title, desc */ />
-			<MalayaliClub /* title, desc */ />
-			<BharatClub /* title, desc */ />
-			<ScaleUpSecret /* title, desc */ />
-			<CorporateTraining /* title, desc */ />
-			<FindProgramme /* title, desc */ />
+			<MillionDollarSalesman /* title, desc, button */ />
+			<LeadX /* title, desc, button */ />
+			<MondayClub /* title, desc, button*/ />
+			<MalayaliClub /* title, desc, button */ />
+			<BharatClub /* title, desc, button */ />
+			<ScaleUpSecret /* title, desc, button */ />
+			<CorporateTraining /* title, desc, button */ />
+			<FindProgramme /* title, desc, button */ />
 		</div>
 	);
 }
 
 export default Programmes;
+
+
 

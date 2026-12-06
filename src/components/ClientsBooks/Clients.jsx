@@ -7,6 +7,7 @@ import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
 import { CLIENTS } from "@/data/clientsBooks";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const { title, eyebrow, desc } = CLIENTS;
 const CTA_HREF = "#experience";
@@ -104,128 +105,121 @@ function Clients() {
   return (
 		<Container
 			ref={rootRef}
-			className="relative z-1 overflow-hidden bg-background">
-				{/* Ambient brand glow � matches the Trusted section treatment. */}
-				<span
-					aria-hidden="true"
-					className="pointer-events-none absolute left-[-10%] top-[-12%] z-0 h-[min(760px,80vw)] w-[min(760px,80vw)] rounded-full bg-[radial-gradient(circle_at_center,rgba(0,163,255,0.06)_0%,rgba(217,154,50,0.03)_45%,transparent_70%)]"
+			className="relative z-1 overflow-hidden bg-background text-foreground">
+			{/* Ambient brand glow � matches the Trusted section treatment. */}
+			<span
+				aria-hidden="true"
+				className="pointer-events-none absolute left-[-10%] top-[-12%] z-0 h-[min(760px,80vw)] w-[min(760px,80vw)] rounded-full bg-[radial-gradient(circle_at_center,rgba(0,163,255,0.06)_0%,rgba(217,154,50,0.03)_45%,transparent_70%)]"
+			/>
+
+			<div className="relative z-1 mx-auto grid w-full max-w-[72rem] grid-cols-1 items-start gap-y-[clamp(40px,6vw,72px)] lg:grid-cols-12 lg:gap-x-[clamp(32px,5vw,72px)]">
+				<SectionTitle
+					eyebrow={eyebrow}
+					title={title}
+					className="lg:col-span-12"
 				/>
 
-				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] grid-cols-1 items-start gap-y-[clamp(40px,6vw,72px)] lg:grid-cols-12 lg:gap-x-[clamp(32px,5vw,72px)]">
-					<SectionTitle
-						eyebrow={eyebrow}
-						title={title}
-						className="lg:col-span-12"
-					/>
+				{/* LEFT � editorial introduction */}
+				<div className="min-w-0 lg:col-span-5">
+					<Desc data={desc} />
 
-					{/* LEFT � editorial introduction */}
-					<div className="min-w-0 lg:col-span-5">
-						<Desc data={desc} />
-
-					
-						<div data-reveal className="mt-[clamp(40px,6vw,72px)]">
-							<a
-								href={CTA_HREF}
-								className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-blue px-6 py-3 text-center font-semibold text-black transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(0,163,255,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue sm:px-8 sm:py-4 sm:text-sm motion-reduce:transition-none">
-								{CTA_PRIMARY}
-							</a>
-						</div>
-					</div>
-
-					{/* RIGHT � The Client Signature Wall */}
-					<div className="min-w-0 lg:col-span-7">
-						<p
-							data-reveal
-							className="mb-[clamp(16px,3vw,24px)] text-[clamp(13px,1.5vw,16px)] font-bold uppercase tracking-widest text-foreground-tertiary">
-							Selected Organisations
-						</p>
-
-						{/* Signature wall container.
-               Desktop: fixed-height absolute asymmetrical composition.
-               Mobile: responsive two-column grid, all names visible. */}
-						<div className="relative grid w-full grid-cols-2 justify-items-center gap-x-[clamp(20px,4vw,48px)] gap-y-[clamp(24px,4vw,40px)] lg:block lg:h-[clamp(420px,42vw,600px)]">
-							{CLIENTSS.map((name, index) => {
-								const pos = WALL_POSITIONS[index];
-								const isHovered = hoveredIndex === index;
-								return (
-									<div
-										key={name}
-										data-reveal
-										data-client
-										data-index={index}
-										onMouseEnter={() =>
-											setHoveredIndex(index)
-										}
-										onMouseLeave={() =>
-											setHoveredIndex(null)
-										}
-										style={{
-											"--wall-top": pos.top,
-											"--wall-left": pos.left,
-											"--wall-scale": pos.scale,
-										}}
-										className={`group relative z-[1] text-center transition-transform duration-300 ease-out ${
-											isHovered ? "z-10 scale-[1.08]" : "scale-100"
-										} lg:absolute lg:top-[var(--wall-top)] lg:left-[var(--wall-left)] lg:w-[clamp(110px,16vw,170px)] lg:scale-[var(--wall-scale)]`}>
-										{/*
-										 * Authorised brand logo goes here. Drop the asset into
-										 * /public/images/clients/, then uncomment the <img>
-										 * below and remove the <span>. Keep logos monochrome.
-										 *
-										 * <img
-										 *   src={`/images/clients/${name.toLowerCase().replace(/\s+/g, '-')}.svg`}
-										 *   alt={`${name} logo`}
-										 *   width={150}
-										 *   height={40}
-										 *   loading="lazy"
-										 *   className="h-8 w-auto max-w-[75%] object-contain opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 motion-reduce:transition-none"
-										 * />
-										 */}
-										<span
-											data-client-name
-											aria-label={name}
-											className={`block text-[clamp(13px,1.7vw,17px)] font-bold uppercase leading-[1.4] tracking-[0.18em] transition-all duration-300 ease-out ${
-												isHovered
-													? "text-brand-blue"
-													: hoveredIndex === null
-													? "text-foreground-tertiary"
-													: "text-foreground-tertiary/40"
-											}`}>
-											{name}
-										</span>
-									</div>
-								);
-							})}
-
-							{/* Connecting lines � thin brand accent weaving between identities. */}
-							<svg
-								data-connect-lines
-								className="absolute inset-0 w-full h-full pointer-events-none"
-								aria-hidden="true">
-								{WALL_POSITIONS.slice(0, -1).map((p, i) => {
-									const next = WALL_POSITIONS[i + 1];
-									const x1 = `${parseFloat(p.left) + 6}%`;
-									const y1 = `${parseFloat(p.top) + 4}%`;
-									const x2 = `${parseFloat(next.left) + 6}%`;
-									const y2 = `${parseFloat(next.top) + 4}%`;
-									return (
-										<line
-											key={i}
-											data-connect-line
-											x1={x1}
-											y1={y1}
-											x2={x2}
-											y2={y2}
-											stroke="rgba(0,163,255,0.2)"
-											strokeWidth={1}
-											strokeLinecap="round"
-										/>
-									);
-								})}
-							</svg>
-						</div>
+					<div data-reveal className="mt-[clamp(40px,6vw,72px)]">
+						<GlassButton href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
 					</div>
 				</div>
+
+				{/* RIGHT � The Client Signature Wall */}
+				<div className="min-w-0 lg:col-span-7">
+					<p
+						data-reveal
+						className="mb-[clamp(16px,3vw,24px)] text-[clamp(13px,1.5vw,16px)] font-bold uppercase tracking-widest text-foreground-tertiary">
+						Selected Organisations
+					</p>
+
+					{/* Signature wall container.
+               Desktop: fixed-height absolute asymmetrical composition.
+               Mobile: responsive two-column grid, all names visible. */}
+					<div className="relative grid w-full grid-cols-2 justify-items-center gap-x-[clamp(20px,4vw,48px)] gap-y-[clamp(24px,4vw,40px)] lg:block lg:h-[clamp(420px,42vw,600px)]">
+						{CLIENTSS.map((name, index) => {
+							const pos = WALL_POSITIONS[index];
+							const isHovered = hoveredIndex === index;
+							return (
+								<div
+									key={name}
+									data-reveal
+									data-client
+									data-index={index}
+									onMouseEnter={() => setHoveredIndex(index)}
+									onMouseLeave={() => setHoveredIndex(null)}
+									style={{
+										"--wall-top": pos.top,
+										"--wall-left": pos.left,
+										"--wall-scale": pos.scale,
+									}}
+									className={`group relative z-[1] text-center transition-transform duration-300 ease-out ${
+										isHovered
+											? "z-10 scale-[1.08]"
+											: "scale-100"
+									} lg:absolute lg:top-[var(--wall-top)] lg:left-[var(--wall-left)] lg:w-[clamp(110px,16vw,170px)] lg:scale-[var(--wall-scale)]`}>
+									{/*
+									 * Authorised brand logo goes here. Drop the asset into
+									 * /public/images/clients/, then uncomment the <img>
+									 * below and remove the <span>. Keep logos monochrome.
+									 *
+									 * <img
+									 *   src={`/images/clients/${name.toLowerCase().replace(/\s+/g, '-')}.svg`}
+									 *   alt={`${name} logo`}
+									 *   width={150}
+									 *   height={40}
+									 *   loading="lazy"
+									 *   className="h-8 w-auto max-w-[75%] object-contain opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 motion-reduce:transition-none"
+									 * />
+									 */}
+									<span
+										data-client-name
+										aria-label={name}
+										className={`block text-[clamp(13px,1.7vw,17px)] font-bold uppercase leading-[1.4] tracking-[0.18em] transition-all duration-300 ease-out ${
+											isHovered
+												? "text-brand-blue"
+												: hoveredIndex === null
+												? "text-foreground-tertiary"
+												: "text-foreground-tertiary/40"
+										}`}>
+										{name}
+									</span>
+								</div>
+							);
+						})}
+
+						{/* Connecting lines � thin brand accent weaving between identities. */}
+						<svg
+							data-connect-lines
+							className="absolute inset-0 w-full h-full pointer-events-none"
+							aria-hidden="true">
+							{WALL_POSITIONS.slice(0, -1).map((p, i) => {
+								const next = WALL_POSITIONS[i + 1];
+								const x1 = `${parseFloat(p.left) + 6}%`;
+								const y1 = `${parseFloat(p.top) + 4}%`;
+								const x2 = `${parseFloat(next.left) + 6}%`;
+								const y2 = `${parseFloat(next.top) + 4}%`;
+								return (
+									<line
+										key={i}
+										data-connect-line
+										x1={x1}
+										y1={y1}
+										x2={x2}
+										y2={y2}
+										stroke="rgba(0,163,255,0.2)"
+										strokeWidth={1}
+										strokeLinecap="round"
+									/>
+								);
+							})}
+						</svg>
+					</div>
+				</div>
+			</div>
 		</Container>
   );
 }

@@ -7,6 +7,7 @@ import Container from "../ui/Container";
 import { COACHING } from "@/data/contact";
 import SectionTitle from "../ui/SectionTitle";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const { title, eyebrow, desc } = COACHING;
 
@@ -224,7 +225,7 @@ function Coaching() {
 		<Container
 			ref={rootRef}
 			aria-labelledby="coaching-heading"
-			className="relative isolate overflow-hidden bg-[#e9e6ed] text-[#27262d]">
+			className="relative isolate overflow-hidden bg-background-elevated text-foreground">
 			<span
 				aria-hidden="true"
 				className="pointer-events-none absolute -left-[18%] top-[4%] h-[min(58vw,700px)] w-[min(58vw,700px)] rounded-full bg-[radial-gradient(circle,rgba(131,114,167,0.13)_0%,rgba(131,114,167,0.045)_42%,transparent_70%)]"
@@ -341,12 +342,10 @@ function Coaching() {
 				</div>
 
 				<div className="mt-10 text-center sm:mt-14">
-					<a
-						href="#enquiry"
-						onClick={openEnquiry}
-						className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-lg bg-[#37313f] px-7 py-4 text-xs font-bold uppercase tracking-[0.12em] text-[#faf9fb] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#514762] hover:shadow-[0_16px_34px_rgba(69,59,91,0.2)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-						Discuss Your Coaching Goals <Arrow />
-					</a>
+					<GlassButton href="#enquiry">
+						Discuss Your Coaching Goals
+					</GlassButton>
+
 					<p className="mx-auto mt-4 max-w-[55ch] text-xs leading-relaxed text-[#77727e]">
 						Coaching conversations begin with your goals and
 						context; outcomes depend on each person and situation.

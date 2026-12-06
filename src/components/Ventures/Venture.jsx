@@ -7,6 +7,7 @@ import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
 import { VENTURE } from "@/data/venture";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const { title, eyebrow, desc } = VENTURE;
 
@@ -77,6 +78,17 @@ const VENTURES = [
     description: "",
     link: null,
   },
+];
+
+const VENTURE_GRID_POSITIONS = [
+	"col-span-2 min-h-36 lg:col-span-3 lg:row-span-2 lg:col-start-1 lg:row-start-1",
+	"lg:col-start-4 lg:row-start-1",
+	"lg:col-start-4 lg:row-start-2",
+	"lg:col-span-2 lg:col-start-3 lg:row-start-3",
+	"lg:col-span-2 lg:col-start-1 lg:row-start-3",
+	"lg:col-span-2 lg:col-start-1 lg:row-start-4",
+	"lg:col-start-3 lg:row-start-4",
+	"lg:col-start-4 lg:row-start-4",
 ];
 
 function Venture() {
@@ -175,18 +187,14 @@ function Venture() {
   return (
 		<Container
 			ref={rootRef}
-			className="relative z-1 overflow-hidden bg-background">
+			className="relative z-1 overflow-hidden bg-background text-foreground">
 			{/* Subtle radial brand-accent glow behind the constellation — neutral canvas. */}
 			<div
 				className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-brand-blue/5 blur-[128px] -z-10"
 				aria-hidden="true"
 			/>
 
-			<SectionTitle
-				eyebrow={eyebrow}
-				title={title}
-				align="center"
-			/>
+			<SectionTitle eyebrow={eyebrow} title={title} align="center" />
 
 			<div className="mx-auto mt-[clamp(48px,7vw,88px)] grid w-full max-w-[80rem] items-center gap-[clamp(32px,6vw,64px)] lg:grid-cols-12">
 				{/* LEFT — short description */}
@@ -202,14 +210,14 @@ function Venture() {
 						aria-label="Venture portfolio constellation">
 						{/* Animated connecting line across business areas */}
 						<svg
-							className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block"
+							className="pointer-events-none absolute inset-[clamp(8px,2vw,16px)] hidden overflow-visible lg:block"
 							viewBox="0 0 100 100"
 							preserveAspectRatio="none"
 							fill="none"
 							aria-hidden="true">
 							<polyline
 								data-constellation-line=""
-								points="22,38 48,52 74,62 52,84 26,90"
+								points="37.5,25 87.5,12.5 87.5,37.5 75,62.5 25,62.5 25,87.5 62.5,87.5 87.5,87.5"
 								stroke="rgba(148,163,184,0.35)"
 								strokeWidth="1.5"
 								vectorEffect="non-scaling-stroke"
@@ -237,18 +245,33 @@ function Venture() {
 										onClick={() => setSelectedIndex(i)}
 										onKeyDown={(event) => {
 											let nextIndex = i;
-											if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (i + 1) % VENTURES.length;
-											else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (i - 1 + VENTURES.length) % VENTURES.length;
-											else if (event.key === "Home") nextIndex = 0;
-											else if (event.key === "End") nextIndex = VENTURES.length - 1;
+											if (
+												event.key === "ArrowRight" ||
+												event.key === "ArrowDown"
+											)
+												nextIndex =
+													(i + 1) % VENTURES.length;
+											else if (
+												event.key === "ArrowLeft" ||
+												event.key === "ArrowUp"
+											)
+												nextIndex =
+													(i - 1 + VENTURES.length) %
+													VENTURES.length;
+											else if (event.key === "Home")
+												nextIndex = 0;
+											else if (event.key === "End")
+												nextIndex = VENTURES.length - 1;
 											else return;
 											event.preventDefault();
 											setSelectedIndex(nextIndex);
-											rootRef.current?.querySelectorAll('[role="tab"]')[nextIndex]?.focus();
+											rootRef.current
+												?.querySelectorAll(
+													'[role="tab"]'
+												)
+												[nextIndex]?.focus();
 										}}
-										className={`group flex min-h-28 min-w-0 flex-col items-center justify-center rounded-xl border border-border-subtle bg-surface p-3 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:p-4 ${
-											i === 0 ? "col-span-2 min-h-36 lg:col-span-3 lg:row-span-2" : ""
-										} ${i === 3 ? "lg:col-span-2 lg:col-start-3" : ""} ${i === 5 ? "lg:col-span-2" : ""} ${
+										className={`group flex min-h-28 min-w-0 flex-col items-center justify-center rounded-xl border border-border-subtle bg-surface p-3 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:p-4 ${VENTURE_GRID_POSITIONS[i]} ${
 											isSelected
 												? "relative z-10 border-brand-blue bg-surface/90 shadow-[0_0_30px_rgba(0,163,255,0.2)]"
 												: "hover:border-border-strong hover:bg-surface-hover"
@@ -309,21 +332,9 @@ function Venture() {
 				</div>
 			</div>
 			{/* Closing — tagline + CTA */}
-			<div className="mx-auto mt-[clamp(48px,6vw,80px)] grid max-w-240 gap-6 items-center text-center">
-			
-				<a
-					href={CTA_HREF}
-				className="group mx-auto inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-					{CTA_PRIMARY}
-					<span
-						aria-hidden="true"
-						className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-						→
-					</span>
-				</a>
+			<div className="mt-[clamp(48px,6vw,80px)] text-center">
+				<GlassButton href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
 			</div>
-
-			
 		</Container>
   );
 }

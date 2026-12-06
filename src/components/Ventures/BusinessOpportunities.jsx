@@ -7,6 +7,7 @@ import { useGsap } from "@/hooks/useGsap";
 import Container from "../ui/Container";
 import { BUSINESS_OPPERTUNITIES } from "@/data/venture";
 import Desc from "../ui/Desc";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const { title, eyebrow, desc } = BUSINESS_OPPERTUNITIES;
 const CTA_HREF = "/contact#enquiry";
@@ -134,31 +135,28 @@ function BusinessOpportunities() {
   return (
 		<Container
 			ref={rootRef}
-			className="relative z-1 overflow-hidden bg-background">
-				{/* Subtle radial brand-accent glow behind the diagram — immersive dark canvas. */}
-				<div
-					className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-brand-blue/5 blur-[128px] -z-10"
-					aria-hidden="true"
-				/>
+			className="relative z-1 overflow-hidden bg-background text-foreground">
+			{/* Subtle radial brand-accent glow behind the diagram — immersive dark canvas. */}
+			<div
+				className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-brand-blue/5 blur-[128px] -z-10"
+				aria-hidden="true"
+			/>
 
-				<SectionTitle
-					eyebrow={eyebrow}
-					title={title}
-					align="center"
-				/>
+			<SectionTitle eyebrow={eyebrow} title={title} align="center" />
 
-				<div className="mx-auto mt-[clamp(48px,7vw,88px)] grid w-full max-w-[80rem] items-center gap-[clamp(32px,6vw,64px)] lg:grid-cols-12">
-					{/* LEFT — short description */}
-					<div className="grid min-w-0 gap-[clamp(24px,4vw,40px)] lg:col-span-5">
-						<Desc data={desc} />
-					</div>
+			<div className="mx-auto mt-[clamp(48px,7vw,88px)] grid w-full max-w-[80rem] items-center gap-[clamp(32px,6vw,64px)] lg:grid-cols-12">
+				{/* LEFT — short description */}
+				<div className="grid min-w-0 gap-[clamp(24px,4vw,40px)] lg:col-span-5">
+					<Desc data={desc} />
+				</div>
 
-					{/* RIGHT — orbital opportunity signal diagram */}
-					<div className="flex min-w-0 flex-col items-center lg:col-span-7">
-						<p className="sr-only">
-							Opportunity themes: ideas, connections, and business growth.
-						</p>
-						<div className="w-full max-w-[560px]">
+				{/* RIGHT — orbital opportunity signal diagram */}
+				<div className="flex min-w-0 flex-col items-center lg:col-span-7">
+					<p className="sr-only">
+						Opportunity themes: ideas, connections, and business
+						growth.
+					</p>
+					<div className="w-full max-w-[560px]">
 						<div className="relative aspect-square w-full">
 							<svg
 								viewBox="0 0 100 100"
@@ -202,15 +200,23 @@ function BusinessOpportunities() {
 										cx={CENTER.x}
 										cy={CENTER.y}
 										r="2.5"
-									fill="#00a3ff"
+										fill="#00a3ff"
 										className="shadow-[0_0_10px_rgba(0,163,255,0.8)]"
 									/>
 								))}
 							</svg>
 
 							<div className="absolute left-1/2 top-1/2 z-10 flex h-[clamp(6rem,24vw,9rem)] w-[clamp(6rem,24vw,9rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-brand-blue/30 bg-surface/90 px-3 text-center shadow-[0_0_32px_rgba(0,163,255,0.14)] backdrop-blur-sm">
-								<span className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-brand-blue">Opportunity</span>
-								<span className="mt-1 text-sm font-bold leading-tight text-foreground sm:text-base">Create<br />Connect<br />Grow</span>
+								<span className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-brand-blue">
+									Opportunity
+								</span>
+								<span className="mt-1 text-sm font-bold leading-tight text-foreground sm:text-base">
+									Create
+									<br />
+									Connect
+									<br />
+									Grow
+								</span>
 							</div>
 
 							{/* Three theme nodes positioned around the diagram */}
@@ -218,10 +224,17 @@ function BusinessOpportunities() {
 								{THEMES.map((theme, index) => (
 									<div
 										key={theme.id}
-						style={{ left: `${theme.position.x}%`, top: `${theme.position.y}%` }}
-						className="group pointer-events-auto absolute flex w-[clamp(6.5rem,24vw,10rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 rounded-xl border border-border-subtle bg-surface/95 px-2 py-2.5 text-center shadow-lg backdrop-blur-sm sm:px-3">
-						<div className="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-surface text-lg transition-all duration-300 group-hover:border-brand-blue group-hover:bg-brand-blue/10 group-hover:scale-110">
-											<span aria-hidden="true" className="text-sm font-bold text-brand-blue">0{index + 1}</span>
+										style={{
+											left: `${theme.position.x}%`,
+											top: `${theme.position.y}%`,
+										}}
+										className="group pointer-events-auto absolute flex w-[clamp(6.5rem,24vw,10rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 rounded-xl border border-border-subtle bg-surface/95 px-2 py-2.5 text-center shadow-lg backdrop-blur-sm sm:px-3">
+										<div className="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-surface text-lg transition-all duration-300 group-hover:border-brand-blue group-hover:bg-brand-blue/10 group-hover:scale-110">
+											<span
+												aria-hidden="true"
+												className="text-sm font-bold text-brand-blue">
+												0{index + 1}
+											</span>
 										</div>
 										<h4 className="m-0 text-sm font-semibold leading-tight tracking-[-0.01em] text-foreground group-hover:text-brand-blue transition-colors text-center">
 											{theme.title}
@@ -232,30 +245,24 @@ function BusinessOpportunities() {
 						</div>
 						<div className="mt-5 grid w-full gap-3 sm:grid-cols-3">
 							{THEMES.map((theme) => (
-								<article key={theme.id} className="rounded-xl border border-border-subtle bg-surface/60 p-4">
-									<h4 className="m-0 mb-2 text-sm font-bold text-foreground">{theme.title}</h4>
-									<p className="m-0 text-sm leading-relaxed text-foreground-secondary">{theme.description}</p>
+								<article
+									key={theme.id}
+									className="rounded-xl border border-border-subtle bg-surface/60 p-4">
+									<h4 className="m-0 mb-2 text-sm font-bold text-foreground">
+										{theme.title}
+									</h4>
+									<p className="m-0 text-sm leading-relaxed text-foreground-secondary">
+										{theme.description}
+									</p>
 								</article>
 							))}
 						</div>
 					</div>
 				</div>
-				</div>
-				{/* Closing — tagline + CTA */}
-				<div className="mx-auto mt-[clamp(48px,6vw,80px)] grid max-w-240 gap-6 items-center text-center">
-					
-					<a
-						href={CTA_HREF}
-						className="group mx-auto inline-flex items-center justify-center gap-2.5 rounded-lg border border-brand-blue bg-brand-blue px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-foreground-on-brand transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(0,163,255,0.35)] active:bg-brand-blue-active motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-						{CTA_PRIMARY}
-						<span
-							aria-hidden="true"
-							className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none">
-							→
-						</span>
-					</a>
-				</div>
-
+			</div>
+			{/* Closing — tagline + CTA */}
+			
+				<GlassButton className="mt-8" href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
 		
 		</Container>
   );

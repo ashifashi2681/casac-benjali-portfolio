@@ -132,15 +132,7 @@ function AboutCasacBenjali() {
 						</div>
 
 						<div data-reveal="">
-							{/* href="/about" */}
-							<GlassButton variant="primary" href={"/home"}>
-								Explore My Journey
-							</GlassButton>
-
 							<GlassButton>Explore My Journey</GlassButton>
-							<GlassButton variant="link" href={"/home"}>
-								Explore My Journey
-							</GlassButton>
 						</div>
 					</div>
 

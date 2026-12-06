@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import SectionTitle from "../ui/SectionTitle";
 import Desc from "../ui/Desc";
 import { FEATUREDPROGRAMMESBOOKS } from "@/data/home";
+import GlassButton from "../ui/GlassButton/GlassButton";
 
 const PROGRAMMES = [
 	{
@@ -159,10 +160,8 @@ function FeaturedProgrammesBooks() {
 							eyebrow={"Learn. Grow. Perform."}
 						/>
 					</div>
-					<p
-						data-curated-reveal=""
-						className="">
-						<Desc data={FEATUREDPROGRAMMESBOOKS?.desc}/>
+					<p data-curated-reveal="" className="">
+						<Desc data={FEATUREDPROGRAMMESBOOKS?.desc} />
 					</p>
 				</header>
 
@@ -235,11 +234,12 @@ function FeaturedProgrammesBooks() {
 								<p className="mt-5 max-w-[40ch] text-base leading-[1.7] text-[#5b6561]">
 									{activeProgramme.description}
 								</p>
-								<Link
+								<GlassButton
 									href={activeProgramme.href}
-									className="group mt-8 inline-flex items-center gap-3 border-b border-[#202725]/30 pb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#202725] transition-colors duration-300 hover:border-[#9b6f27] hover:text-[#9b6f27] motion-reduce:transition-none">
-									Explore Programme <Arrow />
-								</Link>
+									className="text-base! mt-6"
+									variant="link">
+									Explore Programme
+								</GlassButton>
 							</div>
 						</div>
 					</div>
@@ -300,16 +300,14 @@ function FeaturedProgrammesBooks() {
 				<div
 					data-curated-reveal=""
 					className="mt-8 flex flex-wrap gap-4">
-					<Link
-						href="/programmes"
-						className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#f5f7fa] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#0b111a] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white motion-reduce:transition-none">
-						Explore All Programmes <Arrow />
-					</Link>
-					<Link
-						href="/clients-books"
-						className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-white/20 px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:border-brand-gold hover:text-brand-gold motion-reduce:transition-none">
-						Discover All Books <Arrow />
-					</Link>
+					<GlassButton variant="primary" href="/programmes">
+						Explore All Programmes
+					</GlassButton>
+					<GlassButton href="/clients-books">
+						Discover All Books
+					</GlassButton>
+
+					
 				</div>
 			</div>
 		</Container>

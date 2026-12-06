@@ -10,15 +10,15 @@ import UnlockYourNextLevel from "@/components/home/UnlockYourNextLevel";
 
 export default function Home() {
 	return (
-		<div className="bg-amber-800">
+		<div className="">
 			{/* <Hero /> */}
-			<ImpactAtAGlance /* tile, desc */ />
-			<MyExpertise /* tile, desc */ />
-			<PerformanceBusinessCoaching /* tile, desc */ />
-			<StrategicConsulting /* tile, desc */ />
-			<SalesLeadershipCoaching /* tile, desc */ />
-			<FeaturedProgrammesBooks /* container */ />;
-			<UnlockYourNextLevel /* tile, desc */ />
+			<ImpactAtAGlance /* tile, desc, button */ />
+			<MyExpertise /* tile, desc, button */ />
+			<PerformanceBusinessCoaching /* tile, desc, button */ />
+			<StrategicConsulting /* tile, desc, button */ />
+			<SalesLeadershipCoaching /* tile, desc, button */ />
+			<FeaturedProgrammesBooks /* container, button */ />;
+			<UnlockYourNextLevel /* tile, desc, button */ />
 		</div>
 	);
 }
