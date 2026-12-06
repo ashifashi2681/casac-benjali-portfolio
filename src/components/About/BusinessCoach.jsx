@@ -272,6 +272,15 @@ function BusinessCoach() {
 							</li>
 						))}
 					</ul>
+
+					<div className="grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
+						<p className="m-0 text-base font-semibold leading-relaxed">
+							One-to-one coaching photograph
+						</p>
+						<p className="m-0 text-sm leading-relaxed text-slate-600">
+							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
+						</p>
+					</div>
 				</div>
 			</div>
 

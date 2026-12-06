@@ -427,12 +427,26 @@ function SalesLeadershipCoaching() {
 						{/* CTAs */}
 						<div
 							data-ctas=""
-							className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-							{LINKS.map((link) => (
-								<GlassButton variant="link" className="text-base!" key={link.label}
-									href={link.href}>{link.label}</GlassButton>
-								
-							))}
+							className="grid w-full max-w-[60rem] items-center gap-[clamp(24px,4vw,48px)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+							<div className="grid aspect-[4/3] w-full max-w-[36rem] place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
+								<p className="m-0 text-base font-semibold leading-relaxed">
+									Casac addressing or coaching a sales/leadership team
+								</p>
+								<p className="m-0 text-sm leading-relaxed text-slate-600">
+									Recommended image resolution: 1600 × 1200 px (4:3 landscape)
+								</p>
+							</div>
+							<div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+								{LINKS.map((link) => (
+									<GlassButton
+										variant="link"
+										className="text-base!"
+										key={link.label}
+										href={link.href}>
+										{link.label}
+									</GlassButton>
+								))}
+							</div>
 						</div>
 					</div>
 				</div>

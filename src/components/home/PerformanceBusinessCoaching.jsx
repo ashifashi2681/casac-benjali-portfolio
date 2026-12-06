@@ -541,7 +541,16 @@ function PerformanceBusinessCoaching() {
 			<div className="relative z-1 w-full">
 				<div
 					data-outro=""
-					className="mx-auto grid w-full max-w-[72rem] gap-[clamp(28px,4vw,48px)]">
+					className="mx-auto grid w-full max-w-[72rem] items-center gap-[clamp(28px,4vw,48px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+					<div className="grid aspect-[4/3] w-full max-w-[36rem] place-content-center justify-self-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900 lg:justify-self-start">
+						<p className="m-0 text-base font-semibold leading-relaxed">
+							Casac conducting a one-to-one coaching or business discussion session
+						</p>
+						<p className="m-0 text-sm leading-relaxed text-slate-600">
+							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
+						</p>
+					</div>
+
 					<div className="grid gap-5">
 						<h4 className="m-0 text-[clamp(2rem,1.3rem+3.4vw,4.8rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-50">
 							Better Thinking.

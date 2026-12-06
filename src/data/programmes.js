@@ -110,7 +110,7 @@ export const SCALEUP_SECRET = {
 export const CORPORATE_TRAINING = {
 	title: "Corporate Training",
 	eyebrow: "Professional & Organisational Development",
-	desc: `Casac Benjali delivers customised corporate training programmes designed around organisational goals, team capabilities, and business requirements. The training focuses on developing people, strengthening professional skills, and improving workplace performance.`,
+	desc: `Casac Benchalley delivers customised corporate training programmes designed around organisational goals, team capabilities, and business requirements. The training focuses on developing people, strengthening professional skills, and improving workplace performance.`,
 };
 
 export const FIND_PROGRAMME = {

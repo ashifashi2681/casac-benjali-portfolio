@@ -294,21 +294,36 @@ function StrategicConsulting() {
 
 					<div
 						data-outro=""
-						className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-4">
-						{[
-							{
-								label: "Explore Strategic Consulting",
-								href: "/contact",
-							},
-							{
-								label: "Book a Consultation",
-								href: "/contact",
-							},
-						].map((link) => (
-							<GlassButton className="text-base!" variant="link" key={link.label}
-								href={link.href}>{link.label}</GlassButton>
-						
-						))}
+						className="grid items-center gap-[clamp(24px,4vw,48px)] pt-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+						<div className="grid aspect-[4/3] w-full max-w-[36rem] place-content-center justify-self-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900 lg:justify-self-start">
+							<p className="m-0 text-base font-semibold leading-relaxed">
+								Casac in a corporate meeting with business leaders
+							</p>
+							<p className="m-0 text-sm leading-relaxed text-slate-600">
+								Recommended image resolution: 1600 × 1200 px (4:3 landscape)
+							</p>
+						</div>
+
+						<div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+							{[
+								{
+									label: "Explore Strategic Consulting",
+									href: "/contact",
+								},
+								{
+									label: "Book a Consultation",
+									href: "/contact",
+								},
+							].map((link) => (
+								<GlassButton
+									className="text-base!"
+									variant="link"
+									key={link.label}
+									href={link.href}>
+									{link.label}
+								</GlassButton>
+							))}
+						</div>
 					</div>
 				</div>
 			</div>

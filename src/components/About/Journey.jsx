@@ -231,6 +231,15 @@ function Journey() {
 							</ol>
 						</div>
 					</div>
+
+					<div className="grid aspect-[3/2] min-h-56 w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
+						<p className="m-0 text-base font-semibold leading-relaxed">
+							Older professional photographs showing his career progression
+						</p>
+						<p className="m-0 text-sm leading-relaxed text-slate-600">
+							Recommended image resolution: 1800 × 1200 px (3:2 landscape)
+						</p>
+					</div>
 				</div>
 		</Container>
 	);

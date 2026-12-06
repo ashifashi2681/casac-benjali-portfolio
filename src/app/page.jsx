@@ -17,7 +17,7 @@ export default function Home() {
 			<PerformanceBusinessCoaching /* tile, desc, button */ />
 			<StrategicConsulting /* tile, desc, button */ />
 			<SalesLeadershipCoaching /* tile, desc, button */ />
-			<FeaturedProgrammesBooks /* container, button */ />;
+			<FeaturedProgrammesBooks /* container, button, image */ />;
 			<UnlockYourNextLevel /* tile, desc, button */ />
 		</div>
 	);

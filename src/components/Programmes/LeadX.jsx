@@ -101,34 +101,20 @@ function LeadX() {
 			<div className="mt-[clamp(48px,6vw,80px)] grid items-center gap-[clamp(32px,6vw,64px)] lg:grid-cols-12">
 				{/* Left column: oversized LEADX visual + tagline. */}
 				<div className="relative min-w-0 lg:col-span-5">
-					{/*
-          Image recommendation: professional leadership / team-collaboration photograph.
-          Kept blank & commented out — add later.
-          <Image
-            src="/images/leadx-leadership.jpg"
-            alt="Leadership session"
-            className="absolute inset-0 w-full h-full object-cover opacity-40 lg:opacity-30"
-            priority
-          />
-          */}
+					
 
 					<div className="relative z-1">
 						<span className="inline-block mb-2 font-bold uppercase tracking-[0.22em] text-xs text-brand-gold">
 							LeadX Programme
 						</span>
-						<h2
-							aria-label="LeadX"
-							className="m-0 whitespace-nowrap text-[clamp(4rem,13vw,9rem)] font-black leading-none tracking-[-0.09em] text-foreground">
-							{"LEADX".split("").map((letter, index) => (
-								<span
-									key={`${letter}-${index}`}
-									aria-hidden="true"
-									data-leadx-letter=""
-									className="inline-block">
-									{letter}
-								</span>
-							))}
-						</h2>
+						<div className="mt-5 grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
+							<p className="m-0 text-base font-semibold leading-relaxed">
+								Leadership workshop or management team
+							</p>
+							<p className="m-0 text-sm leading-relaxed text-slate-600">
+								Recommended image resolution: 1200 × 900 px (4:3 landscape)
+							</p>
+						</div>
 						<p className="mt-4 max-w-[44ch] text-[clamp(1rem,1vw,1.25rem)] font-semibold leading-relaxed tracking-[-0.01em] text-foreground-secondary">
 							Build better leaders. Build better businesses.
 						</p>

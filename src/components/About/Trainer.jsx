@@ -702,6 +702,15 @@ function Trainer() {
 					</ol>
 				</div>
 			</div>
+
+			<div className="relative z-1 mx-auto mt-[clamp(88px,11vw,160px)] grid aspect-video min-h-56 w-full max-w-[72rem] place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
+				<p className="m-0 text-base font-semibold leading-relaxed">
+					Casac conducting a large training programme
+				</p>
+				<p className="m-0 text-sm leading-relaxed text-slate-600">
+					Recommended image resolution: 1920 × 1080 px (16:9 landscape)
+				</p>
+			</div>
 		</Container>
 	);
 }

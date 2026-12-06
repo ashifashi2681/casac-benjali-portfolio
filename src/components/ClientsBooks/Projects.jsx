@@ -187,6 +187,14 @@ Projects() {
 						<GlassButton href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
 						
 					</div>
+					<div className="mt-[clamp(24px,4vw,40px)] grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
+						<p className="m-0 text-base font-semibold leading-relaxed">
+							Real consulting meetings and project activities
+						</p>
+						<p className="m-0 text-sm leading-relaxed text-slate-600">
+							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
+						</p>
+					</div>
 				</div>
 
 				{/* Right column � connected blueprint nodes */}

@@ -60,7 +60,7 @@ export const EXPERTISE = {
 	subTitle: "Expertise Built on Experience. Focused on Performance.",
 	desc: `From strategic consulting and business coaching
 				to sales, leadership, entrepreneurship, and
-				professional training, Casac Benjali brings
+				professional training, Casac Benchalley brings
 				together practical business experience and
 				strategic thinking to help people and
 				organisations perform at their best. <br>
@@ -79,7 +79,7 @@ export const PERFOMANCEBUSINESSCOACHING = {
 	eybrow: "eyborwws",
 	title: "Performance Business Coaching",
 	subTitle: "Transforming Entrepreneurs From Potential to Performance",
-	desc: `Casac Benjali&apos;s
+	desc: `Casac Benchalley&apos;s
 			<strong class="font-semibold text-foreground">
 				Performance Business Coaching
 			</strong>
@@ -92,7 +92,7 @@ export const PERFOMANCEBUSINESSCOACHING = {
 				business consulting, entrepreneurship,
 				leadership, sales, and performance coaching
 			</strong>
-			, Casac Benjali combines practical business
+			, Casac Benchalley combines practical business
 			experience with structured coaching to help
 			individuals think strategically, make better
 			decisions, and turn their goals into meaningful
@@ -100,7 +100,7 @@ export const PERFOMANCEBUSINESSCOACHING = {
 };
 
 export const STARTEGICCONSULTING = {
-	desc: `Casac Benjali provides
+	desc: `Casac Benchalley provides
 			<strong class="font-semibold text-foreground">
 				strategic business consulting
 			</strong>
@@ -123,7 +123,7 @@ export const STARTEGICCONSULTING = {
 };
 
 export const SALESLEADERSHIPCOACHING = {
-	desc: `Casac Benjali helps
+	desc: `Casac Benchalley helps
 			<strong class="font-semibold text-foreground">
 				sales professionals, sales teams, business
 				leaders, and managers
@@ -135,7 +135,7 @@ export const SALESLEADERSHIPCOACHING = {
 
 export const FEATUREDPROGRAMMESBOOKS = {
 	desc: `Explore business development programmes and books by
-			Casac Benjali, designed to encourage <strong class="font-semibold text-foreground">stronger
+			Casac Benchalley, designed to encourage <strong class="font-semibold text-foreground">stronger
 			performance, leadership, entrepreneurial thinking, and
 			personal growth.</strong>`,
 };
@@ -144,15 +144,15 @@ export const UNLOCKYOURNEXTLEVEL = {
 	desc: `Every new level of growth begins with a decision to move
 			forward. Whether you&apos;re building a business, developing
 			as a leader, or improving performance, take the next step
-			with Casac Benjali.`,
+			with Casac Benchalley.`,
 };
 
 export const ABOUT = {
 	eybrow: "Eybroww",
-	title: "About Casac Benjali",
+	title: "About Casac Benchalley",
 	subTitle: "From Sales to Strategy, Coaching & Entrepreneurship",
 	// desc: `<strong class="font-semibold text-foreground">
-	// 				Casac Benjali
+	// 				Casac Benchalley
 	// 			</strong>
 	// 			is a Strategic Consultant, Performance Business
 	// 			Coach, Sales Coach, Leadership Coach, Serial
@@ -188,7 +188,7 @@ export const ABOUT = {
 	// 			consulting, business growth, leadership
 	// 			development, sales enhancement, operational
 	// 			efficiency, and performance improvement.
-	// 			Today, Casac Benjali works with
+	// 			Today, Casac Benchalley works with
 	// 			<strong class="font-semibold text-foreground">
 	// 				entrepreneurs, business owners, corporate
 	// 				leaders, sales teams, and organisations
@@ -204,7 +204,7 @@ export const ABOUT = {
 	// 				measurable growth
 	// 			</strong>.`,
 	desc: `<strong class="font-semibold text-foreground">
-		Casac Benjali
+		Casac Benchalley
 		</strong>
 		is a Strategic Consultant, Performance Business Coach, Sales Coach,
 		Leadership Coach, Serial Entrepreneur, and Author, helping entrepreneurs,

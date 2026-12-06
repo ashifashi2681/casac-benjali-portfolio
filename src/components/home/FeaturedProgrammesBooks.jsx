@@ -280,7 +280,7 @@ function FeaturedProgrammesBooks() {
 											}}
 										/>
 										<p className="relative mt-10 text-xxs font-bold uppercase tracking-[0.2em] text-white/50">
-											Casac Benjali / Selected read
+											Casac Benchalley / Selected read
 										</p>
 										<h3 className="relative mt-5 text-xxxl font-extrabold leading-[0.9] tracking-[-0.06em]">
 											{book.title}
@@ -306,8 +306,6 @@ function FeaturedProgrammesBooks() {
 					<GlassButton href="/clients-books">
 						Discover All Books
 					</GlassButton>
-
-					
 				</div>
 			</div>
 		</Container>

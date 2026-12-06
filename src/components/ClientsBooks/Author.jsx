@@ -18,20 +18,14 @@ const BOOKS = [
 		kicker: "Personal & Professional Development",
 		description:
 			"Unlock your personal and professional potential. A book focused on improving performance and moving towards your peak potential.",
-		coverTone: "from-[#18364b] via-[#102431] to-[#08151e]",
-		accent: "bg-brand-blue",
 		accentText: "text-brand-blue",
-		coverNumber: "01",
 	},
 	{
 		title: "Passion to Profit",
 		kicker: "Entrepreneurship & Business",
 		description:
 			"Turn passion into meaningful business opportunities. Explore the mindset of entrepreneurship and creating value through business.",
-		coverTone: "from-[#5b3519] via-[#35200f] to-[#1d1109]",
-		accent: "bg-brand-gold",
 		accentText: "text-brand-gold",
-		coverNumber: "02",
 	},
 ];
 
@@ -167,24 +161,13 @@ function Author() {
 								className="relative mx-auto block w-full max-w-[21rem] [perspective:1200px] md:max-w-none">
 								<div className="absolute inset-y-[3%] -left-2 w-3 rounded-l-sm bg-[#111a1d]/70 [transform:rotateY(55deg)] [transform-origin:right]" />
 								<div
-									className={`relative aspect-[3/4.25] overflow-hidden bg-gradient-to-br ${book.coverTone} p-[clamp(22px,3vw,38px)] shadow-[20px_25px_38px_rgba(29,37,40,0.26)] transition-[transform,box-shadow] duration-500 ease-out group-hover:-translate-y-3 group-hover:[transform:rotateY(-7deg)_rotateX(2deg)] group-hover:shadow-[28px_34px_48px_rgba(29,37,40,0.32)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:[transform:none]`}>
-									{/* Replace this typographic placeholder with the verified cover asset. <img src="/images/books/peak-performance.jpg" alt="Peak Performance by Casac Benjali" className="absolute inset-0 h-full w-full object-cover" /> */}
-									<div
-										className={`h-1.5 w-14 ${book.accent}`}
-									/>
-									<p className="mt-8 text-[10px] font-bold uppercase tracking-[0.26em] text-white/55">
-										Casac Benjali
+									className={`grid aspect-[2/3] w-full place-content-center gap-3 overflow-hidden rounded-sm bg-white p-[clamp(16px,3vw,28px)] text-center text-slate-900 shadow-[20px_25px_38px_rgba(29,37,40,0.26)] transition-[transform,box-shadow] duration-500 ease-out group-hover:-translate-y-3 group-hover:[transform:rotateY(-7deg)_rotateX(2deg)] group-hover:shadow-[28px_34px_48px_rgba(29,37,40,0.32)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:[transform:none]`}>
+									<p className="m-0 text-sm font-semibold leading-relaxed sm:text-base">
+										Actual book cover images
 									</p>
-
-									<h3 className="mt-auto flex min-h-[8.3rem] items-end text-[clamp(2.15rem,4.3vw,4.35rem)] font-extrabold leading-[0.86] tracking-[-0.065em] text-[#f8f2e8]">
-										{book.title}
-									</h3>
-									<p className="mt-6 border-t border-white/20 pt-3 text-[9px] font-bold uppercase tracking-[0.22em] text-white/60">
-										{book.kicker}
+									<p className="m-0 text-xs leading-relaxed text-slate-600 sm:text-sm">
+										Recommended resolution: 1600 × 2400 px per cover (2:3 portrait)
 									</p>
-									<span className="absolute right-5 top-5 text-xs font-bold tracking-widest text-white/35">
-										{book.coverNumber}
-									</span>
 								</div>
 							</Link>
 

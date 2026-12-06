@@ -352,6 +352,15 @@ function Coaching() {
 					</p>
 				</div>
 			</div>
+
+			<div className="relative mx-auto mt-[clamp(48px,7vw,88px)] grid aspect-[4/5] w-full max-w-[24rem] place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,40px)] text-center text-slate-900">
+				<p className="m-0 text-base font-semibold leading-relaxed">
+					One-to-one coaching photograph
+				</p>
+				<p className="m-0 text-sm leading-relaxed text-slate-600">
+					Recommended image resolution: 1200 × 1500 px (4:5 portrait)
+				</p>
+			</div>
 		</Container>
 	);
 }

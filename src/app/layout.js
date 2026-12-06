@@ -47,14 +47,18 @@ contents--
 Page: Programmes. section: 1. -- full seo friendly content only for "Sales Coach". make the contents shortened, because i have lots of other sections and that's make page too long. keep this section ui   style differ from previous section idea. don't generate sample images. if this section type usually use images in other website or use the image ideas in this section. otherwise no need. while generating content, structure the content based on 'what premium animated section look like.' 
 */
 
+/* In this section, find a suitable place to add an image without disrupting the existing layout. Make sure the image container is fully responsive across all screen sizes.
+For now, don't add an actual image tag. Instead, add a <div> with a white background and include the following text inside a <p> tag:
+"Casac addressing a corporate team"
+Also, mention the recommended image resolution inside the div so I can replace it with the actual image later. */
 
 // container --
 // title --
 // desc --
-// button
+// button --
 // card
 // link
-// images
+// images -
 // icons
 // data
 // colors

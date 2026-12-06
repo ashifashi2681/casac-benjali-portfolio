@@ -55,14 +55,14 @@ function BookCover({ book, active, compact = false }) {
 	return (
 		<div
 			className={`relative flex aspect-[3/4.22] flex-col overflow-hidden bg-gradient-to-br ${book.coverClass} p-[clamp(20px,3vw,38px)] shadow-[0_30px_55px_rgba(0,0,0,0.48)]`}>
-			{/* Replace this placeholder with the verified front-cover asset. <img src="/images/books/peak-performance.jpg" alt="Peak Performance by Casac Benjali" className="absolute inset-0 h-full w-full object-cover" /> */}
+			{/* Replace this placeholder with the verified front-cover asset. <img src="/images/books/peak-performance.jpg" alt="Peak Performance by Casac Benchalley" className="absolute inset-0 h-full w-full object-cover" /> */}
 			<div
 				aria-hidden="true"
 				className="absolute inset-0 bg-[radial-gradient(circle_at_82%_12%,rgba(255,255,255,0.15),transparent_30%)]"
 			/>
 			<div className={`relative h-1.5 w-14 ${book.accentClass}`} />
 			<p className="relative mt-7 text-[9px] font-bold uppercase tracking-[0.28em] text-white/55">
-				Casac Benjali
+				Casac Benchalley
 			</p>
 			<h3
 				className={`relative mt-auto flex ${

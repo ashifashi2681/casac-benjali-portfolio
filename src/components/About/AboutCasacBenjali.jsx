@@ -141,7 +141,7 @@ function AboutCasacBenjali() {
 						<div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] backdrop-blur-md">
 							<Image
 								src="/images/sectionImages/casac.jpg"
-								alt="Casac Benjali, business consultant and performance coach"
+								alt="Casac Benchalley, business consultant and performance coach"
 								fill
 								sizes="(min-width: 1024px) 38vw, 86vw"
 								className="object-cover"
@@ -176,8 +176,8 @@ function AboutCasacBenjali() {
 					/>
 
 					<p className="m-0 max-w-64ch leading-[1.7] text-slate-400">
-						Casac Benjali&apos;s work is focused on one objective:
-						helping people and businesses move from{" "}
+						Casac Benchalley&apos;s work is focused on one
+						objective: helping people and businesses move from{" "}
 						<strong className="font-semibold text-slate-50">
 							potential to performance
 						</strong>{" "}

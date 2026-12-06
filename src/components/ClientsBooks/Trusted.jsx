@@ -11,14 +11,7 @@ import Container from "../ui/Container";
 
 const { eyebrow, heading, paragraphs, clients, note, impact } = TRUSTED;
 
-/*
- * Section 1 — Trusted by Businesses & Business Leaders.
- *
- * Editorial client logo wall + impact highlights. Client names are
- * rendered as typographic placeholders — swap in the authorised brand
- * logos (see TRUSTED.clients in src/data/clientsBooks.js) when the
- * assets are ready. No pinning; the section stays compact.
- */
+
 function Trusted() {
 	const rootRef = useRef(null);
 

@@ -139,13 +139,15 @@ function Execution() {
 						<Desc className="mb-5" key={i} data={par} />
 					))}
 
-					{/* Decorative image placeholder � intentionally omitted per component convention. */}
-					{/* <img
-							data-reveal
-							src="/images/execution.webp"
-							alt="Strategy into execution workflow"
-							className="mt-[clamp(32px,6vw,64px)] w-full rounded-xl object-cover"
-						/> */}
+					{/* Responsive image placeholder for the team and strategy content. */}
+					<div className="mt-[clamp(32px,6vw,64px)] grid aspect-[4/3] w-full place-content-center gap-3 rounded-xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
+						<p className="m-0 text-base font-semibold leading-relaxed">
+							Casac working with a team or reviewing business strategy
+						</p>
+						<p className="m-0 text-sm leading-relaxed text-slate-600">
+							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
+						</p>
+					</div>
 				</div>
 
 				<div className="col-span-12 lg:col-span-7">

@@ -20,11 +20,11 @@ const VENTURES = [
 		name: "Sanme Deco",
 		descriptor: "Founder & CEO",
 		description:
-			"A business consulting and ventures company founded and led by Casac Benjali.",
+			"A business consulting and ventures company founded and led by Casac Benchalley.",
 		href: "#",
 	},
 	{
-		name: "Benjali Business School",
+		name: "Benchalley Business School",
 		descriptor: "Business education and development",
 		description:
 			"Business education and development programmes for professionals and entrepreneurs.",
@@ -250,6 +250,15 @@ function Entrepreneur() {
 						</div>
 					</div>
 				</div>
+			</div>
+
+			<div className="mx-auto mt-[clamp(48px,6vw,80px)] grid aspect-[4/3] min-h-56 w-full max-w-[56rem] place-content-center justify-self-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
+				<p className="m-0 text-base font-semibold leading-relaxed">
+					Casac in a professional business environment
+				</p>
+				<p className="m-0 text-sm leading-relaxed text-slate-600">
+					Recommended image resolution: 1600 × 1200 px (4:3 landscape)
+				</p>
 			</div>
 
 			{/* Image placeholder — genuine venture photographs can be added later as

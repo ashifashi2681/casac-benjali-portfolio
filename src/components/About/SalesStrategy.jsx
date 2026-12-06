@@ -186,6 +186,15 @@ function SalesStrategy() {
 							})}
 						</ol>
 					</div>
+
+					<div className="grid aspect-video min-h-56 w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
+						<p className="m-0 text-base font-semibold leading-relaxed">
+							A collage of sales, coaching, consulting and business activities
+						</p>
+						<p className="m-0 text-sm leading-relaxed text-slate-600">
+							Recommended image resolution: 1920 × 1080 px (16:9 landscape)
+						</p>
+					</div>
 				</div>
 		</Container>
 	);

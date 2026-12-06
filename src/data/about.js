@@ -1,8 +1,8 @@
 export const ABOUT_US = {
-	eyebrow: "About Casac Benjali",
+	eyebrow: "About Casac Benchalley",
 	heading: "From Sales to Strategy, Coaching & Entrepreneurship",
 	paragraphs: [
-		`<strong class="font-semibold text-foreground">Casac Benjali</strong> is a <strong class="font-semibold text-foreground">Strategic Consultant, Performance Business Coach, Sales Coach, Leadership Coach, Serial Entrepreneur, and Author</strong> with extensive experience helping entrepreneurs, business leaders, sales professionals, and organisations improve performance and achieve sustainable growth.`,
+		`<strong class="font-semibold text-foreground">Casac Benchalley</strong> is a <strong class="font-semibold text-foreground">Strategic Consultant, Performance Business Coach, Sales Coach, Leadership Coach, Serial Entrepreneur, and Author</strong> with extensive experience helping entrepreneurs, business leaders, sales professionals, and organisations improve performance and achieve sustainable growth.`,
 		`His professional journey began in <strong class="font-semibold text-foreground">sales</strong>, later expanding into <strong class="font-semibold text-foreground">corporate coaching, leadership development, strategic consulting, and entrepreneurship</strong>. Since beginning his consulting journey in <strong class="font-semibold text-foreground">Dubai in 2011</strong>, he has worked with individuals and organisations across <strong class="font-semibold text-foreground">India and the GCC</strong>.`,
 		`Today, his work brings together <strong class="font-semibold text-foreground">practical business experience, strategic thinking, and performance-focused coaching</strong> to help people and businesses make better decisions, strengthen capabilities, and move towards meaningful growth.`,
 	],
@@ -38,7 +38,7 @@ export const JOURNEY = {
 	eyebrow: "My Professional Journey",
 	heading: "From Sales Experience to Strategic Leadership",
 	paragraphs: [
-		`Casac Benjali's professional journey began in <strong class="font-semibold text-foreground">sales</strong>, where he developed a practical understanding of <strong class="font-semibold text-foreground">customer relationships, business development, and performance</strong>.`,
+		`Casac Benchalley's professional journey began in <strong class="font-semibold text-foreground">sales</strong>, where he developed a practical understanding of <strong class="font-semibold text-foreground">customer relationships, business development, and performance</strong>.`,
 		`In <strong class="font-semibold text-foreground">2007</strong>, he entered the field of <strong class="font-semibold text-foreground">corporate and leadership coaching</strong>, expanding his focus towards people development, leadership, and organisational performance.`,
 		`His <strong class="font-semibold text-foreground">strategic consulting journey began in Dubai in 2011</strong>, where he gained experience helping businesses navigate challenges, improve operations, and pursue growth opportunities.`,
 		`Since <strong class="font-semibold text-foreground">2016</strong>, he has focused extensively on <strong class="font-semibold text-foreground">entrepreneurship and business coaching</strong>, combining practical business ownership with strategic consulting and performance development.`,
@@ -80,7 +80,7 @@ export const SALES_STRATEGY = {
 	description:
 		"A journey shaped by sales, leadership, strategic consulting, and entrepreneurship—focused on helping people and businesses achieve meaningful, sustainable growth.",
 	paragraphs: [
-		`Casac Benjali's professional journey began in <strong class="font-semibold text-foreground">sales</strong>, building a strong foundation in <strong class="font-semibold text-foreground">customer relationships, business development, and performance</strong>.`,
+		`Casac Benchalley's professional journey began in <strong class="font-semibold text-foreground">sales</strong>, building a strong foundation in <strong class="font-semibold text-foreground">customer relationships, business development, and performance</strong>.`,
 		`His experience expanded into <strong class="font-semibold text-foreground">corporate and leadership coaching, strategic consulting in Dubai, and entrepreneurship</strong>. Today, he combines practical business knowledge with performance-focused coaching and strategic guidance to help individuals, leaders, and organisations grow with <strong class="font-semibold text-foreground">clarity and confidence</strong>.`,
 	],
 	stages: [
@@ -115,7 +115,7 @@ export const SALES_STRATEGY = {
 export const EXPERIENCE = {
 	eyebrow: "Experience at a Glance",
 	heading: "Experience That Drives Business Growth",
-	description: `With extensive experience across strategic consulting, business coaching, leadership development, and entrepreneurship, Casac Benjali helps individuals and organisations achieve stronger performance and sustainable <strong class="text-foreground"> growth across India and the GCC.</strong>`,
+	description: `With extensive experience across strategic consulting, business coaching, leadership development, and entrepreneurship, Casac Benchalley helps individuals and organisations achieve stronger performance and sustainable <strong class="text-foreground"> growth across India and the GCC.</strong>`,
 	stats: [
 		{
 			value: 15,
@@ -140,9 +140,9 @@ export const CONSULTANT = {
 	eyebrow: "Strategic Consulting",
 	heading: "Turning Business Challenges into Clear Strategies",
 	description:
-		"Casac Benjali provides strategic consulting that helps businesses identify opportunities, improve performance, and build practical plans for sustainable growth across India and the GCC.",
+		"Casac Benchalley provides strategic consulting that helps businesses identify opportunities, improve performance, and build practical plans for sustainable growth across India and the GCC.",
 	content: [
-		`With experience in <strong class="font-semibold text-foreground">business strategy, growth planning, sales, marketing, leadership, and operational efficiency</strong>, Casac Benjali helps organisations make informed decisions and move forward with confidence.`,
+		`With experience in <strong class="font-semibold text-foreground">business strategy, growth planning, sales, marketing, leadership, and operational efficiency</strong>, Casac Benchalley helps organisations make informed decisions and move forward with confidence.`,
 		`His consulting approach combines <strong class="font-semibold text-foreground">strategic thinking, practical business insight, and performance-focused execution</strong>.`,
 	],
 	expertise: [
@@ -175,7 +175,7 @@ export const BUSINESS_COACH = {
 	eyebrow: "Performance Business Coaching",
 	heading: "Building Better Businesses Through Better Performance",
 	description:
-		"Casac Benjali helps entrepreneurs, business owners, and professionals improve performance, strengthen leadership, and achieve sustainable business growth through practical coaching and strategic guidance.",
+		"Casac Benchalley helps entrepreneurs, business owners, and professionals improve performance, strengthen leadership, and achieve sustainable business growth through practical coaching and strategic guidance.",
 	content: [
 		`His performance coaching focuses on <strong class="font-semibold text-foreground">business strategy, entrepreneurship, leadership, sales, marketing, personal development, and operational efficiency</strong>.`,
 		`By combining <strong class="font-semibold text-foreground">practical experience with personalised guidance</strong>, he helps clients gain clarity, overcome challenges, and turn their goals into measurable progress.`,
@@ -209,7 +209,7 @@ export const SALES_COACH = {
 	eyebrow: "Sales Coaching",
 	heading: "Turning Sales Potential into Consistent Performance",
 	description:
-		"Casac Benjali helps sales professionals, teams, and business leaders improve selling skills, strengthen customer relationships, and achieve better sales results.",
+		"Casac Benchalley helps sales professionals, teams, and business leaders improve selling skills, strengthen customer relationships, and achieve better sales results.",
 	content: [
 		`His sales coaching approach focuses on <strong class="font-semibold text-foreground">communication, customer understanding, sales strategy, negotiation, confidence, and performance improvement</strong>.`,
 		`Through <strong class="font-semibold text-foreground">practical guidance and performance-driven techniques</strong>, he helps sales teams build stronger habits and convert opportunities into sustainable business growth.`,
@@ -242,7 +242,7 @@ export const LEADERSHIP_COACH = {
 	eyebrow: "Leadership Coaching",
 	heading: "Developing Leaders Who Create Lasting Impact",
 	description:
-		"Casac Benjali helps business leaders and professionals strengthen leadership capabilities, improve decision-making, and build high-performing teams.",
+		"Casac Benchalley helps business leaders and professionals strengthen leadership capabilities, improve decision-making, and build high-performing teams.",
 	content: [
 		`His leadership coaching focuses on <strong class="font-semibold text-foreground">communication, strategic thinking, team development, accountability, and personal effectiveness</strong>.`,
 		`Through <strong class="font-semibold text-foreground">practical and performance-oriented guidance</strong>, he supports leaders in handling challenges, inspiring teams, and creating a stronger organisational culture.`,
@@ -278,7 +278,7 @@ export const TRAINER = {
 	eyebrow: "Global Training",
 	heading: "Sharing Knowledge That Creates Real-World Impact",
 	description:
-		"Casac Benjali delivers practical training and development programmes that help individuals, teams, and organisations improve skills, strengthen performance, and achieve professional growth.",
+		"Casac Benchalley delivers practical training and development programmes that help individuals, teams, and organisations improve skills, strengthen performance, and achieve professional growth.",
 	content: [
 		`His training approach combines <strong class="font-semibold text-foreground">business experience, leadership insight, sales expertise, and personal development</strong> to deliver relevant, action-oriented learning.`,
 		`Through <strong class="font-semibold text-foreground">corporate training, business programmes, and professional development sessions</strong>, he helps participants turn knowledge into practical results.`,
@@ -339,7 +339,7 @@ export const PHILOSOPHY = {
 	eyebrow: "My Philosophy",
 	heading: "Practical Insight. Purposeful Action. Lasting Growth.",
 	description:
-		"Casac Benjali believes meaningful growth comes from combining clear strategy, continuous learning, and consistent execution.",
+		"Casac Benchalley believes meaningful growth comes from combining clear strategy, continuous learning, and consistent execution.",
 	content: [
 		`His approach is built on <strong class="font-semibold text-foreground">understanding real business challenges, developing people, and turning knowledge into practical action</strong>.`,
 		`Whether through <strong class="font-semibold text-foreground">consulting, coaching, or training</strong>, the focus remains on creating <strong class="font-semibold text-foreground">measurable improvement, stronger performance, and sustainable growth</strong>.`,

@@ -2,7 +2,7 @@ export const CONVERSATION = {
 	title: "Every Great Opportunity Starts With a Conversation.",
 	eyebrow: "Let's Start a Conversation",
 	desc: `Have a business challenge, an idea to explore, or a goal
-						you&apos;re ready to achieve? Connect with Casac Benjali
+						you&apos;re ready to achieve? Connect with Casac Benchalley
 						to discuss business consulting, performance coaching,
 						leadership development, training, or potential
 						collaborations.`,
@@ -25,7 +25,7 @@ export const CONSULTING = {
             looking to improve performance, strengthen
             your strategy, or plan your next stage of
             growth, start a conversation with Casac
-            Benjali.`,
+            Benchalley.`,
 };
 
 export const COACHING = {
@@ -34,7 +34,7 @@ export const COACHING = {
 	desc: `Growth begins with clarity, the right mindset, and
             purposeful action. Whether you&apos;re an
             entrepreneur, business leader, or professional,
-            connect with Casac Benjali to discuss your goals and
+            connect with Casac Benchalley to discuss your goals and
             explore the right coaching approach.`,
 };
 
@@ -44,7 +44,7 @@ export const SALES = {
 	desc: `Successful sales take more than selling skills. They
 			require customer understanding, effective
 			communication, confidence, and a consistent
-			approach. Connect with Casac Benjali to discuss your
+			approach. Connect with Casac Benchalley to discuss your
 			sales development and training needs.`,
 };
 
@@ -52,7 +52,7 @@ export const TRAINING = {
 	title: "Develop People. Strengthen Teams. Move Business Forward.",
 	eyebrow: "Corporate training enquiries",
 	desc: `Every organisation needs people with the right
-			skills and capabilities. Connect with Casac Benjali
+			skills and capabilities. Connect with Casac Benchalley
 			to discuss customised corporate training designed
 			around your organisation&apos;s goals and
 			development needs.`,
@@ -63,6 +63,6 @@ export const ENQUIRY = {
 	eyebrow: "Let's connect",
 	desc: `Have a business goal, a challenge to solve, or a
 			development opportunity to explore? Share your
-			requirements with Casac Benjali and start a
+			requirements with Casac Benchalley and start a
 			conversation about the right way forward.`,
 };

@@ -13,7 +13,7 @@ const EXPERTIS = [
 		title: "Strategic Consultant",
 		tagline: "Strategy That Moves Businesses Forward",
 		description:
-			"Casac Benjali helps businesses identify opportunities, address critical challenges, improve operational efficiency, and develop practical strategies for sustainable growth.",
+			"Casac Benchalley helps businesses identify opportunities, address critical challenges, improve operational efficiency, and develop practical strategies for sustainable growth.",
 		focus: [
 			"Business Strategy",
 			"Growth Strategy",
@@ -28,7 +28,7 @@ const EXPERTIS = [
 		title: "Performance Business Coach",
 		tagline: "Transforming Potential Into Performance",
 		description:
-			"Through structured business coaching, Casac Benjali helps entrepreneurs and business professionals strengthen their strategic thinking, leadership capabilities, personal effectiveness, and execution.",
+			"Through structured business coaching, Casac Benchalley helps entrepreneurs and business professionals strengthen their strategic thinking, leadership capabilities, personal effectiveness, and execution.",
 		focus: [
 			"Entrepreneurship",
 			"Business Strategy",
@@ -44,7 +44,7 @@ const EXPERTIS = [
 		title: "Sales Coach",
 		tagline: "Turning Sales Teams Into Peak Performers",
 		description:
-			"With professional roots in sales, Casac Benjali brings practical sales experience to coaching individuals and teams to improve their sales capabilities, customer engagement, conversion, productivity, and revenue performance.",
+			"With professional roots in sales, Casac Benchalley brings practical sales experience to coaching individuals and teams to improve their sales capabilities, customer engagement, conversion, productivity, and revenue performance.",
 		focus: [
 			"Sales Performance",
 			"Sales Strategy",
@@ -60,7 +60,7 @@ const EXPERTIS = [
 		title: "Leadership Coach",
 		tagline: "Developing Leaders Who Create Impact",
 		description:
-			"Casac Benjali works with business leaders, managers, and management teams to strengthen leadership capabilities, build high-performing teams, make better decisions, and improve organisational performance.",
+			"Casac Benchalley works with business leaders, managers, and management teams to strengthen leadership capabilities, build high-performing teams, make better decisions, and improve organisational performance.",
 		focus: [
 			"Leadership Mindset",
 			"Team Building",
@@ -76,7 +76,7 @@ const EXPERTIS = [
 		title: "Serial Entrepreneur",
 		tagline: "Building Businesses Through Execution",
 		description:
-			"Beyond consulting and coaching, Casac Benjali brings hands-on entrepreneurial experience from building and managing businesses across multiple industries.",
+			"Beyond consulting and coaching, Casac Benchalley brings hands-on entrepreneurial experience from building and managing businesses across multiple industries.",
 		focus: [
 			"Entrepreneurship",
 			"Business Development",
@@ -91,7 +91,7 @@ const EXPERTIS = [
 		title: "Global Trainer",
 		tagline: "Developing People. Strengthening Performance.",
 		description:
-			"Casac Benjali delivers customised training and development programmes for entrepreneurs, sales professionals, business leaders, teams, and organisations, designed around specific business objectives, people capabilities, and performance requirements.",
+			"Casac Benchalley delivers customised training and development programmes for entrepreneurs, sales professionals, business leaders, teams, and organisations, designed around specific business objectives, people capabilities, and performance requirements.",
 		focus: [
 			"Leadership",
 			"Sales",
@@ -240,7 +240,16 @@ function MyExpertise() {
 				<div
 					ref={outroRef}
 					data-outro=""
-					className="mx-auto grid w-full max-w-[72rem] gap-[clamp(28px,4vw,48px)]">
+					className="mx-auto grid w-full max-w-[72rem] items-center gap-[clamp(28px,4vw,48px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+					<div className="grid aspect-[4/5] w-full max-w-[24rem] place-content-center justify-self-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900 lg:justify-self-start">
+						<p className="m-0 text-base font-semibold leading-relaxed">
+							Professional portrait of Casac in a business environment
+						</p>
+						<p className="m-0 text-sm leading-relaxed text-slate-600">
+							Recommended image resolution: 1200 × 1500 px (4:5 portrait)
+						</p>
+					</div>
+
 					<div className="grid gap-5">
 						<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
 							Expertise That Connects Strategy With Execution

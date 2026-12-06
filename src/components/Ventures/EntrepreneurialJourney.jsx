@@ -129,6 +129,14 @@ function EntrepreneurialJourney() {
 				{/* LEFT — short description */}
 				<div className="grid min-w-0 gap-[clamp(24px,4vw,40px)] lg:col-span-5">
 					<Desc data={desc} />
+					<div className="grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
+						<p className="m-0 text-base font-semibold leading-relaxed">
+							Personal photographs from different career stages
+						</p>
+						<p className="m-0 text-sm leading-relaxed text-slate-600">
+							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
+						</p>
+					</div>
 				</div>
 
 				{/* RIGHT — horizontal timeline */}
