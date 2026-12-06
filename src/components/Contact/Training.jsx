@@ -19,9 +19,6 @@ const MODULES = [
 	{ title: "Personal & Professional Development", description: "Support individual growth through reflection, purposeful action, and relevant professional skills.", size: "md:col-span-12 md:row-span-1" },
 ];
 
-function Arrow() {
-	return <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.5" /></svg>;
-}
 
 function Training() {
 	const [activeIndex, setActiveIndex] = useState(0);

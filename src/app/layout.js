@@ -58,7 +58,7 @@ Also, mention the recommended image resolution inside the div so I can replace i
 // button --
 // card
 // link
-// images -
+// images - up fade, down single corner sharp
 // icons
 // data
 // colors
