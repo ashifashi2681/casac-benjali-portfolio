@@ -8,6 +8,8 @@ import Container from "../ui/Container";
 import Desc from "../ui/Desc";
 import { SALESLEADERSHIPCOACHING } from "@/data/home";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import PlainCard from "../ui/cards/PlainCard";
+import ImageContainer from "../ui/ImageContainer";
 
 const SERVICES = [
 	{
@@ -397,9 +399,7 @@ function SalesLeadershipCoaching() {
 
 						{/* short service descriptions — staggered */}
 						<div className="grid w-full max-w-[60rem] gap-[clamp(16px,2vw,24px)] md:grid-cols-2">
-							<div
-								data-note=""
-								className="grid gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 text-left transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.06]">
+							<PlainCard data-note="">
 								<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
 									Sales <span aria-hidden="true">→</span>{" "}
 									Performance
@@ -408,10 +408,8 @@ function SalesLeadershipCoaching() {
 									Sales capabilities, customer engagement,
 									negotiation, and conversion.
 								</p>
-							</div>
-							<div
-								data-note=""
-								className="grid gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 text-left transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.06]">
+							</PlainCard>
+							<PlainCard data-note="">
 								<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
 									Leadership <span aria-hidden="true">→</span>{" "}
 									Impact
@@ -421,21 +419,31 @@ function SalesLeadershipCoaching() {
 									decision-making, and organisational
 									performance.
 								</p>
-							</div>
+							</PlainCard>
 						</div>
 
 						{/* CTAs */}
 						<div
 							data-ctas=""
 							className="grid w-full max-w-[60rem] items-center gap-[clamp(24px,4vw,48px)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-							<div className="grid aspect-[4/3] w-full max-w-[36rem] place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
+							{/* <div className="grid aspect-[4/3] w-full max-w-[36rem] place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
 								<p className="m-0 text-base font-semibold leading-relaxed">
-									Casac addressing or coaching a sales/leadership team
+									Casac addressing or coaching a
+									sales/leadership team
 								</p>
 								<p className="m-0 text-sm leading-relaxed text-slate-600">
-									Recommended image resolution: 1600 × 1200 px (4:3 landscape)
+									Recommended image resolution: 1600 × 1200 px
+									(4:3 landscape)
 								</p>
-							</div>
+							</div> */}
+							<ImageContainer
+								src={"/images/home/4-1600x1200.jpeg"}
+								alt={
+									"Casac addressing or coaching a sales/leadership team"
+								}
+								aspectRatio="4/3"
+								side={"right"}
+							/>
 							<div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
 								{LINKS.map((link) => (
 									<GlassButton

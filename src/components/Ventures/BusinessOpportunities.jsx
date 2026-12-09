@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import { BUSINESS_OPPERTUNITIES } from "@/data/venture";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import PlainCard from "../ui/cards/PlainCard";
 
 const { title, eyebrow, desc } = BUSINESS_OPPERTUNITIES;
 const CTA_HREF = "/contact#enquiry";
@@ -245,25 +246,24 @@ function BusinessOpportunities() {
 						</div>
 						<div className="mt-5 grid w-full gap-3 sm:grid-cols-3">
 							{THEMES.map((theme) => (
-								<article
-									key={theme.id}
-									className="rounded-xl border border-border-subtle bg-surface/60 p-4">
+								<PlainCard key={theme.id} size="sm">
 									<h4 className="m-0 mb-2 text-sm font-bold text-foreground">
 										{theme.title}
 									</h4>
 									<p className="m-0 text-sm leading-relaxed text-foreground-secondary">
 										{theme.description}
 									</p>
-								</article>
+								</PlainCard>
 							))}
 						</div>
 					</div>
 				</div>
 			</div>
 			{/* Closing — tagline + CTA */}
-			
-				<GlassButton className="mt-8" href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
-		
+
+			<GlassButton className="mt-8" href={CTA_HREF}>
+				{CTA_PRIMARY}
+			</GlassButton>
 		</Container>
   );
 }

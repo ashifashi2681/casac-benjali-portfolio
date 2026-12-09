@@ -149,7 +149,7 @@ function FeaturedProgrammesBooks() {
 		<Container
 			ref={rootRef}
 			aria-labelledby="curated-heading"
-			className="relative isolate overflow-hidden bg-[#ecece7] text-[#202725]">
+			className="relative isolate overflow-hidden bg-background text-foreground">
 			<div className="relative ">
 				<header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.65fr)] lg:items-end">
 					<div>
@@ -160,25 +160,27 @@ function FeaturedProgrammesBooks() {
 							eyebrow={"Learn. Grow. Perform."}
 						/>
 					</div>
-					<p data-curated-reveal="" className="">
-						<Desc data={FEATUREDPROGRAMMESBOOKS?.desc} />
-					</p>
+					<Desc
+						data={FEATUREDPROGRAMMESBOOKS?.desc}
+						data-curated-reveal=""
+						className="max-w-[60ch] lg:justify-self-end"
+					/>
 				</header>
 
 				<div className="mt-[clamp(54px,8vw,100px)] grid gap-10 lg:grid-cols-[minmax(11rem,0.3fr)_minmax(0,1.7fr)] lg:gap-14">
 					<div
 						data-curated-reveal=""
-						className="hidden border-r border-[#202725]/15 lg:block">
-						<p className="text-[clamp(3.5rem,8vw,8rem)] font-extrabold leading-none tracking-[-0.09em] text-[#202725]/10 [writing-mode:vertical-rl]">
+						className="hidden border-r border-white/10 lg:block">
+						<p className="text-[clamp(3.5rem,8vw,8rem)] font-extrabold leading-none tracking-[-0.09em] text-white/[0.06] [writing-mode:vertical-rl]">
 							PROGRAMMES
 						</p>
 					</div>
 					<div>
-						<div className="mb-7 flex items-center justify-between border-b border-[#202725]/15 pb-4">
-							<p className="text-xs font-bold uppercase tracking-[0.18em] text-[#68736e]">
+						<div className="mb-7 flex items-center justify-between border-b border-white/10 pb-4">
+							<p className="text-xs font-bold uppercase tracking-[0.18em] text-foreground-secondary">
 								Featured programmes
 							</p>
-							<span className="text-xxs font-semibold uppercase tracking-[0.14em] text-[#9b6f27]">
+							<span className="text-xxs font-semibold uppercase tracking-[0.14em] text-brand-gold">
 								Selected highlights / 04
 							</span>
 						</div>
@@ -186,7 +188,7 @@ function FeaturedProgrammesBooks() {
 							<nav
 								data-programme-list=""
 								aria-label="Featured programmes"
-								className="divide-y divide-[#202725]/15 border-y border-[#202725]/15">
+							className="divide-y divide-white/10 border-y border-white/10">
 								{PROGRAMMES.map((programme, index) => (
 									<button
 										key={programme.title}
@@ -196,14 +198,14 @@ function FeaturedProgrammesBooks() {
 										data-programme-row=""
 										className={`group flex w-full items-center gap-4 py-5 text-left transition-colors duration-300 motion-reduce:transition-none sm:py-6 ${
 											activeIndex === index
-												? "text-[#202725]"
-												: "text-[#7b837f] hover:text-[#3a4440]"
+											? "text-foreground"
+											: "text-foreground-secondary hover:text-foreground"
 										}`}>
 										<span
 											className={`text-xs font-bold tabular-nums transition-colors ${
 												activeIndex === index
-													? "text-[#9b6f27]"
-													: "text-[#a7adaa]"
+													? "text-brand-gold"
+													: "text-foreground-tertiary"
 											}`}>
 											0{index + 1}
 										</span>
@@ -214,8 +216,8 @@ function FeaturedProgrammesBooks() {
 											aria-hidden="true"
 											className={`h-2 w-2 rounded-full transition-colors ${
 												activeIndex === index
-													? "bg-[#d99a32]"
-													: "bg-[#202725]/15 group-hover:bg-[#d99a32]/60"
+													? "bg-brand-gold"
+													: "bg-white/20 group-hover:bg-brand-gold/70"
 											}`}
 										/>
 									</button>
@@ -224,14 +226,14 @@ function FeaturedProgrammesBooks() {
 							<div
 								ref={detailRef}
 								className="lg:sticky lg:top-24">
-								<p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9b6f27]">
+								<p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-gold">
 									{String(activeIndex + 1).padStart(2, "0")} /
 									Programme focus
 								</p>
 								<h3 className="mt-5 max-w-[12ch] text-xxxl font-extrabold leading-[0.95] tracking-[-0.055em] sm:text-xxxxl">
 									{activeProgramme.title}
 								</h3>
-								<p className="mt-5 max-w-[40ch] text-base leading-[1.7] text-[#5b6561]">
+								<p className="mt-5 max-w-[40ch] text-base leading-[1.7] text-foreground-secondary">
 									{activeProgramme.description}
 								</p>
 								<GlassButton
@@ -245,7 +247,7 @@ function FeaturedProgrammesBooks() {
 					</div>
 				</div>
 
-				<div className="mt-[clamp(80px,12vw,160px)] bg-[#0b111a] px-[clamp(22px,5vw,56px)] py-[clamp(34px,6vw,72px)] text-[#f5f7fa]">
+				<div className="mt-[clamp(80px,12vw,160px)] bg-background-elevated px-[clamp(22px,5vw,56px)] py-[clamp(34px,6vw,72px)] text-foreground">
 					<div className="grid gap-10 lg:grid-cols-[minmax(11rem,0.3fr)_minmax(0,1.7fr)] lg:gap-14">
 						<div className="hidden border-r border-white/10 lg:block">
 							<p className="text-[clamp(3.5rem,8vw,8rem)] font-extrabold leading-none tracking-[-0.09em] text-white/[0.08] [writing-mode:vertical-rl]">

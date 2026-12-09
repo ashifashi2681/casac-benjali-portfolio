@@ -52,13 +52,16 @@ For now, don't add an actual image tag. Instead, add a <div> with a white backgr
 "Casac addressing a corporate team"
 Also, mention the recommended image resolution inside the div so I can replace it with the actual image later. */
 
-// container --
-// title --
-// desc --
-// button --
+
+
+// button icon
 // card
 // link
 // images - up fade, down single corner sharp
 // icons
 // data
 // colors
+// nav
+// client logos
+// title word breaking
+// hero

@@ -8,17 +8,42 @@ import { TRAINING } from "@/data/contact";
 import SectionTitle from "../ui/SectionTitle";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import PlainCard from "../ui/cards/PlainCard";
 
-const {title, eyebrow, desc} = TRAINING
+const { title, eyebrow, desc } = TRAINING;
 
 const MODULES = [
-	{ title: "Leadership & Management Development", description: "Build the leadership perspective, management skills, and confidence your organisation needs for its next stage.", size: "md:col-span-7" },
-	{ title: "Sales & Customer Engagement", description: "Develop practical approaches to customer conversations, sales capability, and meaningful engagement.", size: "md:col-span-5" },
-	{ title: "Team Performance & Development", description: "Explore the behaviours, communication, and shared practices that help teams work together well.", size: "md:col-span-5" },
-	{ title: "Business Strategy & Entrepreneurship", description: "Create space to discuss strategic thinking, entrepreneurial ideas, and the decisions behind progress.", size: "md:col-span-7" },
-	{ title: "Personal & Professional Development", description: "Support individual growth through reflection, purposeful action, and relevant professional skills.", size: "md:col-span-12 md:row-span-1" },
+	{
+		title: "Leadership & Management Development",
+		description:
+			"Build the leadership perspective, management skills, and confidence your organisation needs for its next stage.",
+		size: "md:col-span-7",
+	},
+	{
+		title: "Sales & Customer Engagement",
+		description:
+			"Develop practical approaches to customer conversations, sales capability, and meaningful engagement.",
+		size: "md:col-span-5",
+	},
+	{
+		title: "Team Performance & Development",
+		description:
+			"Explore the behaviours, communication, and shared practices that help teams work together well.",
+		size: "md:col-span-5",
+	},
+	{
+		title: "Business Strategy & Entrepreneurship",
+		description:
+			"Create space to discuss strategic thinking, entrepreneurial ideas, and the decisions behind progress.",
+		size: "md:col-span-7",
+	},
+	{
+		title: "Personal & Professional Development",
+		description:
+			"Support individual growth through reflection, purposeful action, and relevant professional skills.",
+		size: "md:col-span-12 md:row-span-1",
+	},
 ];
-
 
 function Training() {
 	const [activeIndex, setActiveIndex] = useState(0);
@@ -27,20 +52,57 @@ function Training() {
 	const descriptionId = useId();
 	const activeModule = MODULES[activeIndex];
 
-	useGsap(() => {
-		const root = rootRef.current;
-		if (!root) return;
-		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const timeline = gsap.timeline({ scrollTrigger: { trigger: root, start: "top 76%", toggleActions: "play none none reverse" } });
-		timeline.from(root.querySelectorAll("[data-training-intro]"), { y: reducedMotion ? 0 : 25, opacity: reducedMotion ? 1 : 0, duration: reducedMotion ? 0.01 : 0.7, ease: "power3.out", stagger: reducedMotion ? 0 : 0.12 });
-		return () => { timeline.scrollTrigger?.kill(); timeline.kill(); };
-	}, { scope: rootRef });
+	useGsap(
+		() => {
+			const root = rootRef.current;
+			if (!root) return;
+			const reducedMotion = window.matchMedia(
+				"(prefers-reduced-motion: reduce)"
+			).matches;
+			const timeline = gsap.timeline({
+				scrollTrigger: {
+					trigger: root,
+					start: "top 76%",
+					toggleActions: "play none none reverse",
+				},
+			});
+			timeline.from(root.querySelectorAll("[data-training-intro]"), {
+				y: reducedMotion ? 0 : 25,
+				opacity: reducedMotion ? 1 : 0,
+				duration: reducedMotion ? 0.01 : 0.7,
+				ease: "power3.out",
+				stagger: reducedMotion ? 0 : 0.12,
+			});
+			return () => {
+				timeline.scrollTrigger?.kill();
+				timeline.kill();
+			};
+		},
+		{ scope: rootRef }
+	);
 
-	useGsap(() => {
-		const panel = panelRef.current;
-		if (!panel || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		return gsap.fromTo(panel, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out", clearProps: "transform,opacity" });
-	}, { scope: panelRef, dependencies: [activeIndex] });
+	useGsap(
+		() => {
+			const panel = panelRef.current;
+			if (
+				!panel ||
+				window.matchMedia("(prefers-reduced-motion: reduce)").matches
+			)
+				return;
+			return gsap.fromTo(
+				panel,
+				{ y: 10, opacity: 0 },
+				{
+					y: 0,
+					opacity: 1,
+					duration: 0.35,
+					ease: "power2.out",
+					clearProps: "transform,opacity",
+				}
+			);
+		},
+		{ scope: panelRef, dependencies: [activeIndex] }
+	);
 
 	const openEnquiry = (event) => {
 		event.preventDefault();
@@ -53,7 +115,13 @@ function Training() {
 		url.hash = "enquiry";
 		url.searchParams.set("topic", topic);
 		window.history.replaceState(null, "", url);
-		target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+		target.scrollIntoView({
+			behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+				.matches
+				? "auto"
+				: "smooth",
+			block: "start",
+		});
 	};
 
 	return (
@@ -78,57 +146,59 @@ function Training() {
 						{MODULES.map((module, index) => {
 							const selected = index === activeIndex;
 							return (
-								<button
-									key={module.title}
-									type="button"
-									aria-pressed={selected}
-									aria-controls={descriptionId}
-									onClick={() => setActiveIndex(index)}
-									data-training-module=""
-									className={`group relative min-h-36 overflow-hidden rounded-[1.25rem] border p-6 text-left transition-all duration-500 motion-reduce:transition-none md:min-h-0 ${
-										module.size
-									} ${
-										selected
-											? "border-[#2d817f]/55 bg-[#e1edeb] shadow-[0_18px_38px_rgba(23,71,79,0.1)]"
-											: "border-[#10283a]/10 bg-white/65 hover:-translate-y-1 hover:border-[#2d817f]/35 hover:bg-white"
-									}`}>
-									<span
-										aria-hidden="true"
-										className={`absolute -right-2 -top-7 text-[7rem] font-extrabold leading-none tracking-[-0.1em] transition-colors duration-500 ${
+								
+									<PlainCard
+										key={module.title}
+										type="button"
+										aria-pressed={selected}
+										aria-controls={descriptionId}
+										onClick={() => setActiveIndex(index)}
+										data-training-module=""
+										className={`group relative min-h-36 overflow-hidden transition-all duration-500 motion-reduce:transition-none md:min-h-0 ${
+											module.size
+										} ${
 											selected
-												? "text-[#2d817f]/16"
-												: "text-[#10283a]/[0.045] group-hover:text-[#2d817f]/10"
+												? "border-[#2d817f]/55 shadow-[0_18px_38px_rgba(23,71,79,0.1)]"
+												: "border-[#10283a]/10 bg-background-elevated! hover:-translate-y-1 hover:border-[#2d817f]/35 hover:bg-white"
 										}`}>
-										{String(index + 1).padStart(2, "0")}
-									</span>
-									<span className="relative flex h-full flex-col justify-between">
-										<span className="flex items-center justify-between">
-											<span
-												className={`text-xs font-bold uppercase tracking-[0.15em] ${
-													selected
-														? "text-[#2d817f]"
-														: "text-[#73848a]"
-												}`}>
-												Module{" "}
-												{String(index + 1).padStart(
-													2,
-													"0"
-												)}
+										<span
+											aria-hidden="true"
+											className={`absolute -right-2 -top-7 text-[7rem] font-extrabold leading-none tracking-[-0.1em] transition-colors duration-500 ${
+												selected
+													? "text-[#2d817f]/16!"
+													: "text-[#10283a]/[0.045]! group-hover:text-[#2d817f]/10"
+											}`}>
+											{String(index + 1).padStart(2, "0")}
+										</span>
+										<span className="relative flex h-full flex-col justify-between">
+											<span className="flex items-center justify-between">
+												<span
+													className={`text-xs font-bold uppercase tracking-[0.15em] ${
+														selected
+															? "text-[#2d817f]"
+															: "text-[#73848a]"
+													}`}>
+													Module{" "}
+													{String(index + 1).padStart(
+														2,
+														"0"
+													)}
+												</span>
+												<span
+													aria-hidden="true"
+													className={`h-2 w-2 rounded-full transition-colors ${
+														selected
+															? "bg-[#2d817f] shadow-[0_0_0_5px_rgba(45,129,127,0.12)]"
+															: "bg-[#10283a]/15 group-hover:bg-[#2d817f]/60"
+													}`}
+												/>
 											</span>
-											<span
-												aria-hidden="true"
-												className={`h-2 w-2 rounded-full transition-colors ${
-													selected
-														? "bg-[#2d817f] shadow-[0_0_0_5px_rgba(45,129,127,0.12)]"
-														: "bg-[#10283a]/15 group-hover:bg-[#2d817f]/60"
-												}`}
-											/>
+											<span className="mt-9 max-w-[22ch] text-md font-bold leading-[1.1] tracking-[-0.03em] sm:text-lg">
+												{module.title}
+											</span>
 										</span>
-										<span className="mt-9 max-w-[22ch] text-md font-bold leading-[1.1] tracking-[-0.03em] sm:text-lg">
-											{module.title}
-										</span>
-									</span>
-								</button>
+									</PlainCard>
+								
 							);
 						})}
 					</div>
@@ -137,7 +207,7 @@ function Training() {
 						ref={panelRef}
 						id={descriptionId}
 						aria-live="polite"
-						className="flex flex-col rounded-[1.25rem] border border-[#10283a]/10 bg-[#10283a] p-[clamp(24px,4vw,38px)] text-[#f4f8f5] shadow-[0_24px_55px_rgba(16,40,58,0.12)]">
+						className="flex flex-col rounded-[1.25rem] border border-border-strong bg-background-elevated p-[clamp(24px,4vw,38px)] text-[#f4f8f5] shadow-[0_24px_55px_rgba(16,40,58,0.12)]">
 						<p className="text-xs font-bold uppercase tracking-[0.17em] text-[#79c5bc]">
 							Selected learning area
 						</p>
@@ -146,7 +216,7 @@ function Training() {
 								{String(activeIndex + 1).padStart(2, "0")} /
 								Training module
 							</p>
-							<h3 className="mt-4 text-xxxl font-bold leading-[1.04] tracking-[-0.045em]">
+							<h3 className="mt-4 text-xl font-bold leading-[1.04] tracking-[-0.045em]">
 								{activeModule.title}
 							</h3>
 							<p className="mt-5 text-base leading-[1.7] text-[#b7c7c9]">
@@ -167,7 +237,7 @@ function Training() {
 					<GlassButton href="#enquiry">
 						Discuss Your Training Requirements
 					</GlassButton>
-					
+
 					<p className="mt-4 text-xs leading-relaxed text-[#718286]">
 						Every programme is discussed and tailored to the
 						organisation&apos;s requirements.
@@ -179,7 +249,8 @@ function Training() {
 						Casac addressing a corporate team
 					</p>
 					<p className="m-0 text-sm leading-relaxed text-slate-600">
-						Recommended image resolution: 1920 × 1080 px (16:9 landscape)
+						Recommended image resolution: 1920 × 1080 px (16:9
+						landscape)
 					</p>
 				</div>
 			</div>

@@ -129,8 +129,54 @@ function Venture() {
        * Constellation line — draws progressively as the section enters view.
        */
       const lines = gsap.utils.toArray("[data-constellation-line]", root);
+      const constellation = root.querySelector(
+        '[aria-label="Venture portfolio constellation"]'
+      );
+      const constellationSvg = constellation?.querySelector(
+        "[data-constellation-svg]"
+      );
+      const ventureGrid = root.querySelector('[role="tablist"]');
+      const bubbles = gsap.utils.toArray("[data-venture-bubble]", root);
       let lineTween;
+
+      const updateConstellationLine = () => {
+        if (
+          !constellationSvg ||
+          !ventureGrid ||
+          !lines.length ||
+          !bubbles.length
+        )
+          return;
+
+        const svgBounds = constellationSvg.getBoundingClientRect();
+        if (!svgBounds.width || !svgBounds.height) return;
+        const gridBounds = ventureGrid.getBoundingClientRect();
+
+        const points = bubbles
+          .map((bubble) => {
+            const centerX =
+              gridBounds.left + bubble.offsetLeft + bubble.offsetWidth / 2;
+            const centerY =
+              gridBounds.top + bubble.offsetTop + bubble.offsetHeight / 2;
+            const x = ((centerX - svgBounds.left) / svgBounds.width) * 100;
+            const y = ((centerY - svgBounds.top) / svgBounds.height) * 100;
+            return `${x},${y}`;
+          })
+          .join(" ");
+
+        lines.forEach((line) => {
+          line.setAttribute("points", points);
+          const length = line.getTotalLength();
+          const progress = lineTween?.progress() ?? 0;
+          gsap.set(line, {
+            strokeDasharray: length,
+            strokeDashoffset: length * (1 - progress),
+          });
+        });
+      };
+
       if (lines.length) {
+        updateConstellationLine();
         lines.forEach((line) => {
           const length = line?.getTotalLength();
           gsap.set(line, { strokeDasharray: length, strokeDashoffset: length });
@@ -148,10 +194,14 @@ function Venture() {
         });
       }
 
+      const resizeObserver = constellation
+        ? new ResizeObserver(updateConstellationLine)
+        : null;
+      if (constellation) resizeObserver?.observe(constellation);
+
       /*
        * Venture bubbles — appear in sequence as the section enters view.
        */
-      const bubbles = gsap.utils.toArray("[data-venture-bubble]", root);
       bubbles.forEach((bubble) => {
         gsap.fromTo(
           bubble,
@@ -174,6 +224,7 @@ function Venture() {
       return () => {
         narrativeTween?.kill();
         lineTween?.kill();
+        resizeObserver?.disconnect();
         gsap.killTweensOf(narrativeItems);
         gsap.killTweensOf(lines);
         bubbles.forEach((bubble) => gsap.killTweensOf(bubble));
@@ -218,14 +269,15 @@ function Venture() {
 						aria-label="Venture portfolio constellation">
 						{/* Animated connecting line across business areas */}
 						<svg
-							className="pointer-events-none absolute inset-[clamp(8px,2vw,16px)] hidden overflow-visible lg:block"
+							data-constellation-svg=""
+							className="pointer-events-none absolute inset-[clamp(8px,2vw,16px)] invisible overflow-visible lg:visible"
 							viewBox="0 0 100 100"
 							preserveAspectRatio="none"
 							fill="none"
 							aria-hidden="true">
 							<polyline
 								data-constellation-line=""
-								points="37.5,25 87.5,12.5 87.5,37.5 75,62.5 25,62.5 25,87.5 62.5,87.5 87.5,87.5"
+								points=""
 								stroke="rgba(148,163,184,0.35)"
 								strokeWidth="1.5"
 								vectorEffect="non-scaling-stroke"
@@ -290,8 +342,8 @@ function Venture() {
 										<span
 											className={`m-0 leading-tight tracking-[-0.02em] text-foreground group-hover:text-brand-blue transition-colors ${
 												isLarge
-													? "text-[clamp(1.1rem,2.2vw,1.75rem)] font-extrabold"
-													: "text-[clamp(0.9rem,1.6vw,1.25rem)] font-semibold"
+													? "text-md font-extrabold"
+													: "text-base font-semibold"
 											}`}>
 											{v.name}
 										</span>

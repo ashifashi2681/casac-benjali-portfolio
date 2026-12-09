@@ -197,12 +197,12 @@ function Coaching() {
 						{String(index + 1).padStart(2, "0")}
 					</span>
 					<span className="min-w-0 flex-1">
-						<span className="block text-base font-semibold leading-snug tracking-[-0.02em] sm:text-md">
+						<span className="block text-base font-semibold leading-snug tracking-[-0.02em] sm:text-md text-foreground">
 							{area.title}
 						</span>
 						<span
 							aria-hidden={!selected}
-							className={`block overflow-hidden text-sm leading-[1.65] text-[#66636f] transition-[max-height,opacity,margin] duration-300 motion-reduce:transition-none ${
+							className={`block overflow-hidden text-sm leading-[1.65] text-foreground-secondary transition-[max-height,opacity,margin] duration-300 motion-reduce:transition-none ${
 								selected
 									? "mt-2 max-h-24 opacity-100"
 									: "mt-0 max-h-0 opacity-0"
@@ -228,11 +228,11 @@ function Coaching() {
 			className="relative isolate overflow-hidden bg-background-elevated text-foreground">
 			<span
 				aria-hidden="true"
-				className="pointer-events-none absolute -left-[18%] top-[4%] h-[min(58vw,700px)] w-[min(58vw,700px)] rounded-full bg-[radial-gradient(circle,rgba(131,114,167,0.13)_0%,rgba(131,114,167,0.045)_42%,transparent_70%)]"
+				className="pointer-events-none absolute -left-[18%] top-[4%] h-[min(58vw,700px)] w-[min(58vw,700px)] rounded-full bg-[radial-gradient(circle,rgba(0,163,255,0.13)_0%,rgba(0,163,255,0.045)_42%,transparent_70%)]"
 			/>
 			<span
 				aria-hidden="true"
-				className="pointer-events-none absolute -bottom-48 -right-24 h-[min(48vw,560px)] w-[min(48vw,560px)] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.65)_0%,transparent_70%)]"
+				className="pointer-events-none absolute -bottom-48 -right-24 h-[min(48vw,560px)] w-[min(48vw,560px)] rounded-full bg-[radial-gradient(circle,rgba(0,163,255,0.08)_0%,transparent_70%)]"
 			/>
 			<div className="relative mx-auto max-w-[76rem]">
 				<header className="mx-auto max-w-[58rem] text-center">
@@ -288,7 +288,7 @@ function Coaching() {
 						</div>
 						<div
 							ref={circleRef}
-							className="relative z-10 col-start-2 row-span-3 row-start-1 mx-auto flex aspect-square w-full max-w-[23rem] items-center justify-center rounded-full border border-[#8372a7]/25 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.84)_0%,rgba(245,242,248,0.58)_43%,rgba(131,114,167,0.09)_72%,transparent_73%)] shadow-[0_26px_80px_rgba(69,59,91,0.08)]">
+							className="relative z-10 col-start-2 row-span-3 row-start-1 mx-auto flex aspect-square w-full max-w-[23rem] items-center justify-center rounded-full border border-[#8372a7]/25 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.84)_0%,rgba(235,247,255,0.58)_43%,rgba(0,163,255,0.12)_72%,transparent_73%)] shadow-[0_26px_80px_rgba(69,59,91,0.08)]">
 							<div
 								aria-hidden="true"
 								className="absolute inset-[9%] rounded-full border border-dashed border-[#8372a7]/25"
@@ -297,7 +297,7 @@ function Coaching() {
 								aria-hidden="true"
 								className="absolute inset-[20%] rounded-full border border-[#8372a7]/20"
 							/>
-							<div className="relative flex h-[58%] w-[58%] flex-col items-center justify-center rounded-full border border-white/80 bg-white/55 text-center shadow-[0_10px_40px_rgba(69,59,91,0.07)] backdrop-blur-sm">
+							<div className="relative flex h-[58%] w-[58%] flex-col items-center justify-center rounded-full border border-[#00a3ff]/25 bg-[#eaf7ff]/65 text-center shadow-[0_10px_40px_rgba(0,49,78,0.12)] backdrop-blur-sm">
 								<span
 									aria-hidden="true"
 									className="mb-4 h-2.5 w-2.5 rounded-full bg-[#8372a7] shadow-[0_0_0_7px_rgba(131,114,167,0.12)]"

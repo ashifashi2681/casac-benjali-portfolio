@@ -6,7 +6,7 @@ import Desc from "../ui/Desc";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { TRAINER } from "@/data/about";
-import Card from "../ui/Card";
+import Card from "../ui/cards/MainCard";
 import Container from "../ui/Container";
 
 const { eyebrow, heading, description, content, modules, sequence } = TRAINER;
@@ -708,7 +708,8 @@ function Trainer() {
 					Casac conducting a large training programme
 				</p>
 				<p className="m-0 text-sm leading-relaxed text-slate-600">
-					Recommended image resolution: 1920 × 1080 px (16:9 landscape)
+					Recommended image resolution: 1920 × 1080 px (16:9
+					landscape)
 				</p>
 			</div>
 		</Container>

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/animations/gsap";
 import styles from "./Card.module.css";
 
-function Card({ children, cardClass = "" }) {
+function MainCard({ children, cardClass = "" }) {
 	const cardRef = useRef(null);
 	const glowRef = useRef(null);
 	const reduceMotionRef = useRef(false);
@@ -120,4 +120,4 @@ function Card({ children, cardClass = "" }) {
 	);
 }
 
-export default Card;
+export default MainCard;

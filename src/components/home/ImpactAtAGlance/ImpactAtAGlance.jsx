@@ -1,9 +1,9 @@
 import SectionTitle from "../../ui/SectionTitle";
 import { IMPACTATGLANCE } from "@/data/home";
 import Desc from "../../ui/Desc";
-import Card from "../../ui/Card";
-import ImpactAtGlanceAnm from "./anm";
 import Container from "@/components/ui/Container";
+import MainCard from "@/components/ui/cards/MainCard";
+import ImpactAtGlanceAnm from "./anm";
 
 function ImpactAtAGlance() {
 	return (
@@ -23,7 +23,9 @@ function ImpactAtAGlance() {
 				/>
 
 				<div className="grid max-w-240 gap-5">
-					<SectionTitle as="h5">{IMPACTATGLANCE.subTitle}</SectionTitle>
+					<SectionTitle as="h5">
+						{IMPACTATGLANCE.subTitle}
+					</SectionTitle>
 					<Desc id="impact-description" data={IMPACTATGLANCE.desc} />
 				</div>
 				<div id="impact-counter">
@@ -32,7 +34,7 @@ function ImpactAtAGlance() {
 						className="grid list-none grid-cols-1 gap-[clamp(18px,2vw,28px)] sm:grid-cols-2 lg:grid-cols-3">
 						{IMPACTATGLANCE?.STATS.map((stat) => (
 							<li key={stat.label}>
-								<Card cardClass={"relative grid gap-3"}>
+								<MainCard cardClass={"relative grid gap-3"}>
 									<p className="flex flex-wrap items-baseline gap-1.5 text-xxl font-extrabold leading-none tracking-[-0.04em] tabular-nums text-foreground">
 										{stat.value != null ? (
 											<span
@@ -54,7 +56,7 @@ function ImpactAtAGlance() {
 									<p className="text-sm leading-[1.55] text-foreground-secondary">
 										{stat.description}
 									</p>
-								</Card>
+								</MainCard>
 							</li>
 						))}
 					</ul>

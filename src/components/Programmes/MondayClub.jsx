@@ -29,9 +29,9 @@ function MondayClub() {
 			const root = rootRef.current;
 			if (!root) return;
 
-			const reducedMotion = window
-				.matchMedia("(prefers-reduced-motion: reduce)")
-				.matches;
+			const reducedMotion = window.matchMedia(
+				"(prefers-reduced-motion: reduce)"
+			).matches;
 
 			/*
 			 * Intro copy — settles in after the heading reveal
@@ -278,7 +278,8 @@ function MondayClub() {
 						Business networking and group discussions
 					</p>
 					<p className="m-0 text-sm leading-relaxed text-slate-600">
-						Recommended image resolution: 1920 × 1080 px (16:9 landscape)
+						Recommended image resolution: 1920 × 1080 px (16:9
+						landscape)
 					</p>
 				</div>
 
@@ -287,7 +288,6 @@ function MondayClub() {
 					data-closing=""
 					className="grid max-w-240 gap-6 items-center text-center mx-auto">
 					<GlassButton href={cta.href}>{cta.label}</GlassButton>
-					
 				</div>
 			</div>
 		</Container>

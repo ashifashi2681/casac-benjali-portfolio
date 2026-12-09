@@ -194,17 +194,13 @@ function Help() {
 								<GlassButton href={"#enquiry"}>
 									Discuss Your Requirements
 								</GlassButton>
-							
 							</div>
 						</div>
 					</div>
 					<div className="sm:hidden">
-						<a
-							href="#enquiry"
-							onClick={openEnquiry}
-							className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-brand-blue px-5 py-3 text-xs font-bold uppercase tracking-[0.11em] text-background transition-colors duration-300 hover:bg-brand-blue-hover motion-reduce:transition-none">
-							Discuss Your Requirements <Arrow />
-						</a>
+						<GlassButton href="#enquiry" onClick={openEnquiry}>
+							Discuss Your Requirements
+						</GlassButton>
 					</div>
 				</div>
 			</div>

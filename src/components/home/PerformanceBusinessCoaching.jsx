@@ -5,11 +5,13 @@ import SectionTitle from "../ui/SectionTitle";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import TransformationLine from "../ui/TransformationLine";
-import Card from "../ui/Card";
+import Card from "../ui/cards/MainCard";
 import Container from "../ui/Container";
 import { PERFOMANCEBUSINESSCOACHING } from "@/data/home";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import PlainCard from "../ui/cards/PlainCard";
+import ImageContainer from "../ui/ImageContainer";
 
 const TRANSFORMATION = [
 	"Potential",
@@ -303,7 +305,9 @@ function PerformanceBusinessCoaching() {
 	);
 
 	return (
-		<Container ref={rootRef} className="relative  bg-background text-foreground">
+		<Container
+			ref={rootRef}
+			className="relative  bg-background text-foreground">
 			{/* ambient glow */}
 			<span
 				aria-hidden="true"
@@ -420,21 +424,18 @@ function PerformanceBusinessCoaching() {
 						/>
 					</div>
 
-					<ul className="grid gap-[clamp(14px,1.6vw,20px)] sm:grid-cols-2 lg:grid-cols-5">
+					<div className="grid gap-[clamp(14px,1.6vw,20px)] sm:grid-cols-2 lg:grid-cols-5">
 						{APPROACH.map((step) => (
-							<li
-								data-item=""
-								key={step.title}
-								className="grid gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-md transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.06]">
+							<PlainCard data-item="" key={step.title} size="sm">
 								<h5 className="m-0 text-base font-bold tracking-[-0.01em] text-slate-50">
 									{step.title}
 								</h5>
 								<p className="m-0 text-sm leading-[1.6] text-slate-400">
 									{step.description}
 								</p>
-							</li>
+							</PlainCard>
 						))}
-					</ul>
+					</div>
 				</div>
 			</div>
 
@@ -447,7 +448,7 @@ function PerformanceBusinessCoaching() {
 						<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
 							Coaching Programmes
 						</p>
-					
+
 						<SectionTitle
 							as="h3"
 							title={"Structured Paths to Higher Performance"}
@@ -519,21 +520,18 @@ function PerformanceBusinessCoaching() {
 						Why Performance Business Coaching?
 					</h4>
 
-					<ul className="grid gap-[clamp(14px,1.6vw,20px)] sm:grid-cols-2 lg:grid-cols-3">
+					<div className="grid gap-[clamp(14px,1.6vw,20px)] sm:grid-cols-2 lg:grid-cols-3">
 						{REASONS.map((reason) => (
-							<li
-								data-item=""
-								key={reason.title}
-								className="grid gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-md transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.06]">
+							<PlainCard data-item="" key={reason.title}>
 								<h5 className="m-0 text-base font-bold tracking-[-0.01em] text-slate-50">
 									{reason.title}
 								</h5>
 								<p className="m-0 text-sm leading-[1.6] text-slate-400">
 									{reason.description}
 								</p>
-							</li>
+							</PlainCard>
 						))}
-					</ul>
+					</div>
 				</div>
 			</div>
 
@@ -542,14 +540,15 @@ function PerformanceBusinessCoaching() {
 				<div
 					data-outro=""
 					className="mx-auto grid w-full max-w-[72rem] items-center gap-[clamp(28px,4vw,48px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-					<div className="grid aspect-[4/3] w-full max-w-[36rem] place-content-center justify-self-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900 lg:justify-self-start">
-						<p className="m-0 text-base font-semibold leading-relaxed">
-							Casac conducting a one-to-one coaching or business discussion session
-						</p>
-						<p className="m-0 text-sm leading-relaxed text-slate-600">
-							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
-						</p>
-					</div>
+				
+					<ImageContainer
+						src={"/images/home/2- 1600x1200.jpeg"}
+						alt={
+							"Casac conducting a one-to-one coaching or business discussion session"
+						}
+						aspectRatio="4/3"
+						side={"bottom"}
+					/>
 
 					<div className="grid gap-5">
 						<h4 className="m-0 text-[clamp(2rem,1.3rem+3.4vw,4.8rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-slate-50">
@@ -591,8 +590,13 @@ function PerformanceBusinessCoaching() {
 								href: "/contact",
 							},
 						].map((link) => (
-							<GlassButton className="text-base!" variant="link" key={link.label}
-								href={link.href}>{link.label}</GlassButton>
+							<GlassButton
+								className="text-base!"
+								variant="link"
+								key={link.label}
+								href={link.href}>
+								{link.label}
+							</GlassButton>
 						))}
 					</div>
 				</div>

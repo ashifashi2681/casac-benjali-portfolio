@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import Desc from "../ui/Desc";
 import { STARTEGICCONSULTING } from "@/data/home";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import ImageContainer from "../ui/ImageContainer";
 
 const STAGES = [
 	{
@@ -267,8 +268,12 @@ function StrategicConsulting() {
 						<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
 							From Strategy to Execution
 						</p>
-						<SectionTitle title={"Strategic consulting is focused on turning business challenges and opportunities into clear strategies, practical action, and measurable progress"} as="h3" />
-					
+						<SectionTitle
+							title={
+								"Strategic consulting is focused on turning business challenges and opportunities into clear strategies, practical action, and measurable progress"
+							}
+							as="h3"
+						/>
 					</div>
 
 					<div className="flex flex-wrap items-baseline gap-x-[clamp(14px,2.4vw,32px)] gap-y-3">
@@ -295,15 +300,22 @@ function StrategicConsulting() {
 					<div
 						data-outro=""
 						className="grid items-center gap-[clamp(24px,4vw,48px)] pt-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-						<div className="grid aspect-[4/3] w-full max-w-[36rem] place-content-center justify-self-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900 lg:justify-self-start">
+						{/* <div className="grid aspect-[4/3] w-full max-w-[36rem] place-content-center justify-self-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900 lg:justify-self-start">
 							<p className="m-0 text-base font-semibold leading-relaxed">
 								Casac in a corporate meeting with business leaders
 							</p>
 							<p className="m-0 text-sm leading-relaxed text-slate-600">
 								Recommended image resolution: 1600 × 1200 px (4:3 landscape)
 							</p>
-						</div>
-
+						</div> */}
+						<ImageContainer
+							src={"/images/home/3-1600X1200.jpeg"}
+							alt={
+								"Casac in a corporate meeting with business leaders"
+							}
+							aspectRatio="4/3"
+							side={"right"}
+						/>
 						<div className="flex flex-wrap items-center gap-x-8 gap-y-4">
 							{[
 								{

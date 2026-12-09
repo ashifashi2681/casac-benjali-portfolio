@@ -6,6 +6,7 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { usePinnedSteps } from "@/hooks/usePinnedSteps";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import Container from "../ui/Container";
+import ImageContainer from "../ui/ImageContainer";
 
 const EXPERTIS = [
 	{
@@ -130,7 +131,9 @@ function MyExpertise() {
 	});
 
 	return (
-		<Container ref={rootRef} className="relative bg-background text-foreground">
+		<Container
+			ref={rootRef}
+			className="relative bg-background text-foreground">
 			<div className="mx-auto grid w-full max-w-[72rem] gap-[clamp(36px,5vw,64px)]">
 				<SectionTitle
 					eyebrow={EXPERTISE.eybrow}
@@ -241,14 +244,17 @@ function MyExpertise() {
 					ref={outroRef}
 					data-outro=""
 					className="mx-auto grid w-full max-w-[72rem] items-center gap-[clamp(28px,4vw,48px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-					<div className="grid aspect-[4/5] w-full max-w-[24rem] place-content-center justify-self-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900 lg:justify-self-start">
-						<p className="m-0 text-base font-semibold leading-relaxed">
-							Professional portrait of Casac in a business environment
-						</p>
-						<p className="m-0 text-sm leading-relaxed text-slate-600">
-							Recommended image resolution: 1200 × 1500 px (4:5 portrait)
-						</p>
-					</div>
+					
+					<ImageContainer
+						src={
+							"/images/home/1_ 1200X1500.jpeg"
+						}
+						alt={
+							"Professional portrait of Casac in a business environment"
+						}
+						aspectRatio={"4/5"}
+						side={"right"}
+					/>
 
 					<div className="grid gap-5">
 						<p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
@@ -293,9 +299,7 @@ function MyExpertise() {
 						<GlassButton variant="primary">
 							Explore Services
 						</GlassButton>
-						<GlassButton>
-							Work With Me
-						</GlassButton>
+						<GlassButton>Work With Me</GlassButton>
 					</div>
 				</div>
 			</div>

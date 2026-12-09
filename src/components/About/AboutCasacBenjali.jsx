@@ -9,6 +9,7 @@ import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import Image from "next/image";
 import Container from "../ui/Container";
+import ImageContainer from "../ui/ImageContainer";
 
 const GLANCE_ITEMS = [
 	{ strong: "15+ years", rest: "of strategic consulting experience" },
@@ -137,17 +138,14 @@ function AboutCasacBenjali() {
 					</div>
 
 					{/* PORTRAIT */}
-					<div data-reveal="" className="relative">
-						<div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] backdrop-blur-md">
-							<Image
-								src="/images/sectionImages/casac.jpg"
-								alt="Casac Benchalley, business consultant and performance coach"
-								fill
-								sizes="(min-width: 1024px) 38vw, 86vw"
-								className="object-cover"
-							/>
-						</div>
-					</div>
+					<ImageContainer
+						src={"/images/about/casac.jpg"}
+						alt={
+							"Casac Benchalley, business consultant and performance coach"
+						}
+						aspectRatio="4/5"
+						side={"left"}
+					/>
 				</div>
 
 				{/* EXPERIENCE AT A GLANCE */}

@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import { ENTERPRENAUR } from "@/data/venture";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import PlainCard from "../ui/cards/PlainCard";
 
 const { title, eyebrow, desc } = ENTERPRENAUR;
 
@@ -202,7 +203,6 @@ function Entrepreneur() {
 					className="grid min-w-0 content-center gap-[clamp(24px,4vw,40px)] lg:col-span-5">
 					<Desc data={desc} />
 					<GlassButton href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
-					
 				</div>
 
 				{/* RIGHT — horizontal venture gallery */}
@@ -221,26 +221,28 @@ function Entrepreneur() {
 								ref={trackRef}
 								className="flex w-max min-w-full items-stretch gap-4 sm:gap-6">
 								{VENTURES.map((v, i) => (
-									<article
-										key={v.name}
-										data-venture-panel=""
-										className={`flex min-h-[280px] w-[min(82vw,320px)] shrink-0 snap-start flex-col rounded-2xl border border-border-subtle bg-surface p-6 transition-colors duration-300 lg:w-[320px] ${
-											activeIndex === i
-												? "border-brand-blue bg-surface/80 shadow-[0_0_30px_rgba(0,163,255,0.2)]"
-												: "hover:border-border-strong hover:bg-surface-hover"
-										}`}>
-										<span className="mb-2 block text-[clamp(0.8rem,0.7rem+0.2vw,0.95rem)] font-bold uppercase tracking-wider text-brand-blue">
-											{v.descriptor}
-										</span>
-										<h3 className="m-0 mb-3 text-[clamp(1.25rem,2vw,1.75rem)] font-extrabold leading-tight tracking-[-0.01em] text-foreground">
-											{v.name}
-										</h3>
-										{v.description && (
-											<p className="m-0 text-[clamp(0.85rem,0.8rem+0.15vw,1rem)] leading-relaxed text-foreground-secondary/80">
-												{v.description}
-											</p>
-										)}
-									</article>
+							
+										<PlainCard
+											key={v.name}
+											data-venture-panel=""
+											className={` min-h-[280px] w-[min(82vw,320px)] shrink-0 snap-start transition-colors duration-300 lg:w-[320px] ${
+												activeIndex === i
+													? "border-brand-blue! bg-surface/80! shadow-[0_0_30px_rgba(0,163,255,0.2)]"
+													: " "
+											}`}>
+											<span className="mb-2 block text-[clamp(0.8rem,0.7rem+0.2vw,0.95rem)] font-bold uppercase tracking-wider text-brand-blue">
+												{v.descriptor}
+											</span>
+											<h3 className="m-0 mb-3 text-[clamp(1.25rem,2vw,1.75rem)] font-extrabold leading-tight tracking-[-0.01em] text-foreground">
+												{v.name}
+											</h3>
+											{v.description && (
+												<p className="m-0 text-[clamp(0.85rem,0.8rem+0.15vw,1rem)] leading-relaxed text-foreground-secondary/80">
+													{v.description}
+												</p>
+											)}
+										</PlainCard>
+								
 								))}
 							</div>
 						</div>
