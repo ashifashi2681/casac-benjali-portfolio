@@ -7,6 +7,7 @@ import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { SALES_COACH } from "@/data/about";
 import Container from "../ui/Container";
+import ImageContainer from "../ui/ImageContainer";
 
 const { eyebrow, heading, description, content, areas, flow } = SALES_COACH;
 
@@ -316,208 +317,208 @@ function SalesCoach() {
 			ref={rootRef}
 			id="sales-coach"
 			className="relative  overflow-hidden bg-background">
-				{/* ambient glow */}
-				<span
-					aria-hidden="true"
-					className="pointer-events-none absolute left-1/2 top-[8%] z-0 h-[min(760px,80vw)] w-[min(760px,80vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(0,163,255,0.075)_0%,rgba(217,154,50,0.04)_48%,transparent_72%)]"
-				/>
+			{/* ambient glow */}
+			<span
+				aria-hidden="true"
+				className="pointer-events-none absolute left-1/2 top-[8%] z-0 h-[min(760px,80vw)] w-[min(760px,80vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(0,163,255,0.075)_0%,rgba(217,154,50,0.04)_48%,transparent_72%)]"
+			/>
 
-				<div className="relative z-1 mx-auto grid w-full max-w-[72rem] items-start gap-[clamp(40px,6vw,80px)] lg:grid-cols-2">
-					{/* LEFT — heading */}
-					<SectionTitle eyebrow={eyebrow} title={heading} />
+			<div className="relative z-1 mx-auto grid w-full max-w-[72rem] items-start gap-[clamp(40px,6vw,80px)] lg:grid-cols-2">
+				{/* LEFT — heading */}
+				<SectionTitle eyebrow={eyebrow} title={heading} />
 
-					{/* RIGHT — short description + short content */}
-					<div className="grid content-center gap-[clamp(20px,3vw,32px)] lg:pt-2">
-						<div data-reveal="">
-							<Desc data={description} />
-						</div>
+				{/* RIGHT — short description + short content */}
+				<div className="grid content-center gap-[clamp(20px,3vw,32px)] lg:pt-2">
+					<div data-reveal="">
+						<Desc data={description} />
+					</div>
 
-						<div
-							data-reveal=""
-							className="grid gap-4 border-l-2 border-border pl-[clamp(18px,2.5vw,28px)]">
-							{content.map((paragraph, index) => (
-								<Desc key={index} data={paragraph} />
-							))}
+					<div
+						data-reveal=""
+						className="grid gap-4 border-l-2 border-border pl-[clamp(18px,2.5vw,28px)]">
+						{content.map((paragraph, index) => (
+							<Desc key={index} data={paragraph} />
+						))}
+					</div>
+				</div>
+			</div>
+
+			{/* performance console — hub + connected nodes */}
+			<div
+				data-console=""
+				className="relative z-1 mx-auto mt-[clamp(88px,11vw,160px)] w-full max-w-[64rem]">
+				{/* central hub — animated Sales Performance core */}
+				<div className="relative flex justify-center">
+					<div
+						data-hub=""
+						className="relative grid h-[clamp(148px,16vw,188px)] w-[clamp(148px,16vw,188px)] place-items-center rounded-full">
+						{/* rotating dashed ring */}
+						<span
+							aria-hidden="true"
+							className="absolute inset-0 rounded-full border border-dashed border-brand-blue/45 motion-safe:animate-[spin_18s_linear_infinite]"
+						/>
+						{/* pulse glow core */}
+						<span
+							aria-hidden="true"
+							className="absolute inset-3 rounded-full border border-border bg-surface/90 shadow-[0_0_70px_rgba(0,163,255,0.18),inset_0_0_36px_rgba(0,163,255,0.06)]"
+						/>
+						<div className="relative z-1 grid place-items-center gap-1 px-6 text-center">
+							<span className="text-xxs font-bold uppercase tracking-[0.22em] text-brand-blue">
+								Console
+							</span>
+							<span className="text-sm font-extrabold leading-[1.1] tracking-[-0.02em] text-slate-50">
+								Sales Performance
+							</span>
 						</div>
 					</div>
 				</div>
 
-				{/* performance console — hub + connected nodes */}
-				<div
-					data-console=""
-					className="relative z-1 mx-auto mt-[clamp(88px,11vw,160px)] w-full max-w-[64rem]">
-					{/* central hub — animated Sales Performance core */}
-					<div className="relative flex justify-center">
-						<div
-							data-hub=""
-							className="relative grid h-[clamp(148px,16vw,188px)] w-[clamp(148px,16vw,188px)] place-items-center rounded-full">
-							{/* rotating dashed ring */}
-							<span
-								aria-hidden="true"
-								className="absolute inset-0 rounded-full border border-dashed border-brand-blue/45 motion-safe:animate-[spin_18s_linear_infinite]"
-							/>
-							{/* pulse glow core */}
-							<span
-								aria-hidden="true"
-								className="absolute inset-3 rounded-full border border-border bg-surface/90 shadow-[0_0_70px_rgba(0,163,255,0.18),inset_0_0_36px_rgba(0,163,255,0.06)]"
-							/>
-							<div className="relative z-1 grid place-items-center gap-1 px-6 text-center">
-								<span className="text-xxs font-bold uppercase tracking-[0.22em] text-brand-blue">
-									Console
-								</span>
-								<span className="text-sm font-extrabold leading-[1.1] tracking-[-0.02em] text-slate-50">
-									Sales Performance
-								</span>
-							</div>
-						</div>
-					</div>
+				{/* central spine + alternating nodes */}
+				<div className="relative mt-[clamp(20px,3vw,36px)]">
+					{/* spine track + fill */}
+					<span
+						aria-hidden="true"
+						className="absolute bottom-1 left-1/2 top-1 w-px -translate-x-1/2 bg-white/10"
+					/>
+					<span
+						aria-hidden="true"
+						data-fill-y=""
+						className="absolute bottom-1 left-1/2 top-1 w-px origin-top -translate-x-1/2 scale-y-0 bg-gradient-to-b from-brand-blue via-brand-blue/70 to-brand-gold"
+					/>
 
-					{/* central spine + alternating nodes */}
-					<div className="relative mt-[clamp(20px,3vw,36px)]">
-						{/* spine track + fill */}
-						<span
-							aria-hidden="true"
-							className="absolute bottom-1 left-1/2 top-1 w-px -translate-x-1/2 bg-white/10"
-						/>
-						<span
-							aria-hidden="true"
-							data-fill-y=""
-							className="absolute bottom-1 left-1/2 top-1 w-px origin-top -translate-x-1/2 scale-y-0 bg-gradient-to-b from-brand-blue via-brand-blue/70 to-brand-gold"
-						/>
+					<ol className="relative grid">
+						{areas.map((area, index) => {
+							const towardLeft = index % 2 === 0;
 
-						<ol className="relative grid">
-							{areas.map((area, index) => {
-								const towardLeft = index % 2 === 0;
-
-								return (
-									<li
-										key={area}
-										data-node=""
-										className="relative grid items-center lg:grid-cols-2 lg:gap-[clamp(56px,7vw,96px)] lg:py-[clamp(14px,2vw,22px)] max-lg:py-[clamp(20px,3vw,30px)]">
-										<span
-											aria-hidden="true"
-											data-node-dot=""
-											className="absolute left-1/2 top-1/2 z-1 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-blue bg-brand-blue shadow-[0_0_0_5px_rgba(0,163,255,0.12)]"
-										/>
-
-										<div
-											data-node-card=""
-											className={`max-lg:pl-9 ${
-												towardLeft
-													? "lg:col-start-1 lg:row-start-1 lg:text-right"
-													: "lg:col-start-2 lg:row-start-1"
-											}`}>
-											<div
-												className={`inline-grid w-full max-w-full gap-2.5 rounded-xl border border-border-subtle bg-surface/70 p-[clamp(16px,2vw,22px)] text-left transition-colors duration-300 hover:border-brand-blue/50 hover:bg-surface-hover ${
-													towardLeft
-														? "lg:text-right"
-														: ""
-												}`}>
-												<div
-													className={`flex items-center gap-3 ${
-														towardLeft
-															? "lg:flex-row-reverse"
-															: ""
-													}`}>
-													<span
-														aria-hidden="true"
-														className="text-xs font-bold tracking-[0.12em] text-brand-blue tabular-nums">
-														{String(
-															index + 1
-														).padStart(2, "0")}
-													</span>
-													<h3 className="m-0 text-base font-semibold leading-snug tracking-[-0.01em] text-slate-50">
-														{area}
-													</h3>
-												</div>
-
-												{/* meter bar — number-like indicator, no statistics */}
-												<div
-													aria-hidden="true"
-													className={`h-1 w-full overflow-hidden rounded-full bg-white/10 ${
-														towardLeft
-															? "lg:flex lg:justify-end"
-															: ""
-													}`}>
-													<span
-														data-meter=""
-														className="block h-full w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-brand-blue to-brand-gold"
-													/>
-												</div>
-											</div>
-										</div>
-									</li>
-								);
-							})}
-						</ol>
-					</div>
-				</div>
-
-				{/* sales flow — Connect → Convert → Grow */}
-				<div
-					data-flow=""
-					className="relative z-1 mx-auto mt-[clamp(88px,11vw,160px)] w-full max-w-[64rem]">
-					<p
-						data-flow-label=""
-						className="m-0 mb-[clamp(32px,4.5vw,56px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
-						Sales Flow
-					</p>
-
-					<div className="relative">
-						{/* mobile connector — vertical track + fill */}
-						<span
-							aria-hidden="true"
-							className="absolute bottom-1 left-[6px] top-1 w-px -translate-x-1/2 bg-white/10 lg:hidden"
-						/>
-						<span
-							aria-hidden="true"
-							data-flow-fill-y=""
-							className="absolute bottom-1 left-[6px] top-1 w-px origin-top -translate-x-1/2 scale-y-0 bg-gradient-to-b from-brand-blue via-brand-blue/70 to-brand-gold lg:hidden"
-						/>
-						{/* desktop connector — horizontal track + fill */}
-						<span
-							aria-hidden="true"
-							className="absolute left-0 right-0 top-[6px] hidden h-px -translate-y-1/2 bg-white/10 lg:block"
-						/>
-						<span
-							aria-hidden="true"
-							data-flow-fill-x=""
-							className="absolute left-0 right-0 top-[6px] hidden h-px origin-left -translate-y-1/2 scale-x-0 bg-gradient-to-r from-brand-blue via-brand-blue/70 to-brand-gold lg:block"
-						/>
-
-						<ol className="relative grid gap-[clamp(48px,6vw,72px)] lg:grid-cols-3 lg:gap-6">
-							{flow.map(({ title, caption }) => (
+							return (
 								<li
-									key={title}
-									data-flow-stage=""
-									className="relative pl-9 lg:flex lg:flex-col lg:items-center lg:pl-0 lg:pt-9 lg:text-center">
+									key={area}
+									data-node=""
+									className="relative grid items-center lg:grid-cols-2 lg:gap-[clamp(56px,7vw,96px)] lg:py-[clamp(14px,2vw,22px)] max-lg:py-[clamp(20px,3vw,30px)]">
 									<span
 										aria-hidden="true"
-										data-flow-dot=""
-										className="absolute left-[6px] top-[7px] h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-brand-gold bg-brand-gold shadow-[0_0_0_5px_rgba(217,154,50,0.12)] lg:left-1/2 lg:top-[6px] lg:-translate-y-1/2"
+										data-node-dot=""
+										className="absolute left-1/2 top-1/2 z-1 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-blue bg-brand-blue shadow-[0_0_0_5px_rgba(0,163,255,0.12)]"
 									/>
 
-									<h3 className="m-0 text-lg font-bold leading-tight tracking-[-0.02em] text-slate-50">
-										{title}
-									</h3>
+									<div
+										data-node-card=""
+										className={`max-lg:pl-9 ${
+											towardLeft
+												? "lg:col-start-1 lg:row-start-1 lg:text-right"
+												: "lg:col-start-2 lg:row-start-1"
+										}`}>
+										<div
+											className={`inline-grid w-full max-w-full gap-2.5 rounded-xl border border-border-subtle bg-surface/70 p-[clamp(16px,2vw,22px)] text-left transition-colors duration-300 hover:border-brand-blue/50 hover:bg-surface-hover ${
+												towardLeft
+													? "lg:text-right"
+													: ""
+											}`}>
+											<div
+												className={`flex items-center gap-3 ${
+													towardLeft
+														? "lg:flex-row-reverse"
+														: ""
+												}`}>
+												<span
+													aria-hidden="true"
+													className="text-xs font-bold tracking-[0.12em] text-brand-blue tabular-nums">
+													{String(index + 1).padStart(
+														2,
+														"0"
+													)}
+												</span>
+												<h3 className="m-0 text-base font-semibold leading-snug tracking-[-0.01em] text-slate-50">
+													{area}
+												</h3>
+											</div>
 
-									<p className="m-0 mt-2.5 max-w-[30ch] text-sm leading-[1.6] text-slate-400">
-										{caption}
-									</p>
+											{/* meter bar — number-like indicator, no statistics */}
+											<div
+												aria-hidden="true"
+												className={`h-1 w-full overflow-hidden rounded-full bg-white/10 ${
+													towardLeft
+														? "lg:flex lg:justify-end"
+														: ""
+												}`}>
+												<span
+													data-meter=""
+													className="block h-full w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-brand-blue to-brand-gold"
+												/>
+											</div>
+										</div>
+									</div>
 								</li>
-							))}
-						</ol>
-					</div>
+							);
+						})}
+					</ol>
 				</div>
+			</div>
 
-				<div className="relative z-1 mx-auto mt-[clamp(88px,11vw,160px)] grid aspect-video min-h-56 w-full max-w-[64rem] place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
-					<p className="m-0 text-base font-semibold leading-relaxed">
-						Sales training session
-					</p>
-					<p className="m-0 text-sm leading-relaxed text-slate-600">
-						Recommended image resolution: 1920 × 1080 px (16:9 landscape)
-					</p>
+			{/* sales flow — Connect → Convert → Grow */}
+			<div
+				data-flow=""
+				className="relative z-1 mx-auto mt-[clamp(88px,11vw,160px)] w-full max-w-[64rem]">
+				<p
+					data-flow-label=""
+					className="m-0 mb-[clamp(32px,4.5vw,56px)] text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
+					Sales Flow
+				</p>
+
+				<div className="relative">
+					{/* mobile connector — vertical track + fill */}
+					<span
+						aria-hidden="true"
+						className="absolute bottom-1 left-[6px] top-1 w-px -translate-x-1/2 bg-white/10 lg:hidden"
+					/>
+					<span
+						aria-hidden="true"
+						data-flow-fill-y=""
+						className="absolute bottom-1 left-[6px] top-1 w-px origin-top -translate-x-1/2 scale-y-0 bg-gradient-to-b from-brand-blue via-brand-blue/70 to-brand-gold lg:hidden"
+					/>
+					{/* desktop connector — horizontal track + fill */}
+					<span
+						aria-hidden="true"
+						className="absolute left-0 right-0 top-[6px] hidden h-px -translate-y-1/2 bg-white/10 lg:block"
+					/>
+					<span
+						aria-hidden="true"
+						data-flow-fill-x=""
+						className="absolute left-0 right-0 top-[6px] hidden h-px origin-left -translate-y-1/2 scale-x-0 bg-gradient-to-r from-brand-blue via-brand-blue/70 to-brand-gold lg:block"
+					/>
+
+					<ol className="relative grid gap-[clamp(48px,6vw,72px)] lg:grid-cols-3 lg:gap-6">
+						{flow.map(({ title, caption }) => (
+							<li
+								key={title}
+								data-flow-stage=""
+								className="relative pl-9 lg:flex lg:flex-col lg:items-center lg:pl-0 lg:pt-9 lg:text-center">
+								<span
+									aria-hidden="true"
+									data-flow-dot=""
+									className="absolute left-[6px] top-[7px] h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-brand-gold bg-brand-gold shadow-[0_0_0_5px_rgba(217,154,50,0.12)] lg:left-1/2 lg:top-[6px] lg:-translate-y-1/2"
+								/>
+
+								<h3 className="m-0 text-lg font-bold leading-tight tracking-[-0.02em] text-slate-50">
+									{title}
+								</h3>
+
+								<p className="m-0 mt-2.5 max-w-[30ch] text-sm leading-[1.6] text-slate-400">
+									{caption}
+								</p>
+							</li>
+						))}
+					</ol>
 				</div>
+			</div>
+
+		
+			<ImageContainer
+				src={"/images/about/abt 5-1920x1080.jpeg"}
+				alt={"Sales training session"}
+				aspectRatio="16/9"
+				side={"top"}
+			/>
 		</Container>
 	);
 }

@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import { LEADX } from "@/data/programmes";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import ImageContainer from "../ui/ImageContainer";
 
 const { eyebrow, title, paragraphs } = LEADX;
 
@@ -101,20 +102,17 @@ function LeadX() {
 			<div className="mt-[clamp(48px,6vw,80px)] grid items-center gap-[clamp(32px,6vw,64px)] lg:grid-cols-12">
 				{/* Left column: oversized LEADX visual + tagline. */}
 				<div className="relative min-w-0 lg:col-span-5">
-					
-
 					<div className="relative z-1">
 						<span className="inline-block mb-2 font-bold uppercase tracking-[0.22em] text-xs text-brand-gold">
 							LeadX Programme
 						</span>
-						<div className="mt-5 grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
-							<p className="m-0 text-base font-semibold leading-relaxed">
-								Leadership workshop or management team
-							</p>
-							<p className="m-0 text-sm leading-relaxed text-slate-600">
-								Recommended image resolution: 1200 × 900 px (4:3 landscape)
-							</p>
-						</div>
+					
+						<ImageContainer
+							src={"/images/programs/pr 2- 1200x900.jpeg"}
+							alt={"Leadership workshop or management team"}
+							aspectRatio="4/3"
+							side={"bottom"}
+						/>
 						<p className="mt-4 max-w-[44ch] text-[clamp(1rem,1vw,1.25rem)] font-semibold leading-relaxed tracking-[-0.01em] text-foreground-secondary">
 							Build better leaders. Build better businesses.
 						</p>

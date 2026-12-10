@@ -7,6 +7,7 @@ import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { BUSINESS_COACH } from "@/data/about";
 import Container from "../ui/Container";
+import ImageContainer from "../ui/ImageContainer";
 
 const { eyebrow, heading, description, content, focusAreas, keywords } =
 	BUSINESS_COACH;
@@ -273,14 +274,12 @@ function BusinessCoach() {
 						))}
 					</ul>
 
-					<div className="grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
-						<p className="m-0 text-base font-semibold leading-relaxed">
-							One-to-one coaching photograph
-						</p>
-						<p className="m-0 text-sm leading-relaxed text-slate-600">
-							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
-						</p>
-					</div>
+					<ImageContainer
+						src={"/images/about/abt 4-1600x1200.jpeg"}
+						alt={"One-to-one coaching photograph"}
+						aspectRatio="4/3"
+						side={"bottom"}
+					/>
 				</div>
 			</div>
 

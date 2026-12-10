@@ -8,6 +8,7 @@ import { useGsap } from "@/hooks/useGsap";
 import { MONDAY_CLUB } from "@/data/programmes";
 import Container from "../ui/Container";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import ImageContainer from "../ui/ImageContainer";
 
 const { eyebrow, heading, description, content, benefits, tagline, cta } =
 	MONDAY_CLUB;
@@ -273,7 +274,7 @@ function MondayClub() {
 					</ul>
 				</div>
 
-				<div className="grid aspect-video min-h-56 w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
+				{/* <div className="grid aspect-video min-h-56 w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
 					<p className="m-0 text-base font-semibold leading-relaxed">
 						Business networking and group discussions
 					</p>
@@ -281,7 +282,13 @@ function MondayClub() {
 						Recommended image resolution: 1920 × 1080 px (16:9
 						landscape)
 					</p>
-				</div>
+				</div> */}
+				<ImageContainer
+					src={"/images/programs/pr 3- 1920x1080.jpeg"}
+					alt={"Business networking and group discussions"}
+					aspectRatio="16/9"
+					side={"bottom"}
+				/>
 
 				{/* CLOSING — tagline + CTA */}
 				<div

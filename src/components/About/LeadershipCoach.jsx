@@ -7,6 +7,7 @@ import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import { LEADERSHIP_COACH } from "@/data/about";
 import Container from "../ui/Container";
+import ImageContainer from "../ui/ImageContainer";
 
 const { eyebrow, heading, description, content, focus, path } =
 	LEADERSHIP_COACH;
@@ -199,14 +200,13 @@ function LeadershipCoach() {
 					))}
 				</ul>
 
-				<div className="grid aspect-video min-h-56 w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
-					<p className="m-0 text-base font-semibold leading-relaxed">
-						Leadership workshop or team interaction
-					</p>
-					<p className="m-0 text-sm leading-relaxed text-slate-600">
-						Recommended image resolution: 1920 × 1080 px (16:9 landscape)
-					</p>
-				</div>
+			
+				<ImageContainer
+					src={"/images/about/abt 6-1920x1080.jpeg"}
+					alt={"Leadership workshop or team interaction"}
+					aspectRatio="16/9"
+					side={"bottom"}
+				/>
 			</div>
 
 			{/* leadership growth path — Self → Team → Organisation */}

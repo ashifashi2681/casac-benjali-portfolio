@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import { MALAYALI_CLUB } from "@/data/programmes";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import ImageContainer from "../ui/ImageContainer";
 
 const {title, eyebrow, desc} = MALAYALI_CLUB
 
@@ -172,14 +173,13 @@ function MalayaliClub() {
 						<span className="inline-block mb-1 font-bold uppercase tracking-[0.24em] text-[clamp(0.75rem,0.7rem+0.2vw,0.85rem)] text-brand-gold">
 							Malayali Business Club
 						</span>
-						<div className="grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
-							<p className="m-0 text-base font-semibold leading-relaxed">
-								Malayali entrepreneurs networking together
-							</p>
-							<p className="m-0 text-sm leading-relaxed text-slate-600">
-								Recommended image resolution: 1600 × 1200 px (4:3 landscape)
-							</p>
-						</div>
+					
+						<ImageContainer
+							src={"/images/programs/pr 4- 1600x1200.jpeg"}
+							alt={"Malayali entrepreneurs networking together"}
+							aspectRatio="4/3"
+							side={"bottom"}
+						/>
 					</div>
 					<Desc data={desc} />
 				</div>
@@ -265,7 +265,9 @@ function MalayaliClub() {
 			{/* Closing — tagline + CTA */}
 			<div className=" mt-[clamp(48px,6vw,80px)] text-center">
 				<div className="flex flex-col sm:flex-row gap-3 justify-center">
-					<GlassButton variant="primary" href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
+					<GlassButton variant="primary" href={CTA_HREF}>
+						{CTA_PRIMARY}
+					</GlassButton>
 					<GlassButton href={CTA_HREF}>{CTA_SECONDARY}</GlassButton>
 				</div>
 			</div>
@@ -273,9 +275,6 @@ function MalayaliClub() {
 			{/* Image placeholder — genuine photograph of Malayali entrepreneurs at a
            business meeting, networking event, or group discussion.
            Uncomment and set src when the photo is available. */}
-		
-    
-      
 		</Container>
 	);
 }
