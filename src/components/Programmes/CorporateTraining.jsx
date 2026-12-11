@@ -9,6 +9,7 @@ import { CORPORATE_TRAINING } from "@/data/programmes";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import PlainCard from "../ui/cards/PlainCard";
+import ImageContainer from "../ui/ImageContainer";
 
 const { title, eyebrow, desc } = CORPORATE_TRAINING;
 
@@ -143,17 +144,14 @@ function CorporateTraining() {
 				<div className="col-span-12 lg:col-span-10 grid gap-[clamp(16px,2.5vw,28px)]">
 					<Desc data={desc} />
 				</div>
-				<div className="grid aspect-video min-h-56 w-full max-w-[64rem] place-content-center justify-self-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
-					<p className="m-0 text-base font-semibold leading-relaxed">
-						Corporate training session with Casac presenting
-					</p>
-					<p className="m-0 text-sm leading-relaxed text-slate-600">
-						Recommended image resolution: 1920 × 1080 px (16:9
-						landscape)
-					</p>
-				</div>
 			</div>
-
+			<ImageContainer
+				src={"/images/programs/pr 7-1920x1080.jpeg"}
+				alt={"Corporate training session with Casac presenting"}
+				aspectRatio="16/9"
+				side={"bottom"}
+				className="mb-6"
+			/>
 			{/* Six interactive training modules in a structured grid */}
 			<div className="mx-auto grid gap-[clamp(24px,4vw,48px)] sm:grid-cols-2 lg:grid-cols-3">
 				{MODULES.map((module) => (

@@ -9,6 +9,7 @@ import { BHARAT_CLUB } from "@/data/programmes";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import { INDIA_OUTLINE, MAP_VIEWBOX } from "@/data/india-map";
+import ImageContainer from "../ui/ImageContainer";
 
 const { title, eyebrow, desc } = BHARAT_CLUB;
 
@@ -209,14 +210,23 @@ function BharatClub() {
 				{/* LEFT — language tags, title, short description */}
 				<div className="grid min-w-0 gap-[clamp(16px,2.5vw,28px)] lg:col-span-5">
 					<Desc data={desc} />
-					<div className="grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
+					{/* <div className="grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
 						<p className="m-0 text-base font-semibold leading-relaxed">
 							Business networking event with diverse participants
 						</p>
 						<p className="m-0 text-sm leading-relaxed text-slate-600">
-							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
+							Recommended image resolution: 1600 × 1200 px (4:3
+							landscape)
 						</p>
-					</div>
+					</div> */}
+					<ImageContainer
+						src={"/images/programs/pr 5-1600x1200.jpeg"}
+						alt={
+							"Business networking event with diverse participants"
+						}
+						aspectRatio="4/3"
+						side={"bottom"}
+					/>
 				</div>
 
 				{/* RIGHT — minimalist India network map */}
@@ -303,9 +313,10 @@ function BharatClub() {
 			{/* Closing — tagline + CTA */}
 			<div className="mx-auto mt-[clamp(48px,6vw,80px)] grid max-w-240 gap-6 items-center text-center">
 				<div className="flex flex-col sm:flex-row gap-3 justify-center">
-					<GlassButton variant="primary" href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
+					<GlassButton variant="primary" href={CTA_HREF}>
+						{CTA_PRIMARY}
+					</GlassButton>
 					<GlassButton href={CTA_HREF}>{CTA_SECONDARY}</GlassButton>
-					
 				</div>
 			</div>
 		</Container>

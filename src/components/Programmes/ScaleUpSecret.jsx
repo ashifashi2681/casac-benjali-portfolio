@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import { SCALEUP_SECRET } from "@/data/programmes";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import ImageContainer from "../ui/ImageContainer";
 
 
 const { title, eyebrow, desc } = SCALEUP_SECRET;
@@ -127,14 +128,22 @@ function ScaleUpSecret() {
 			<div className="mx-auto mt-[clamp(48px,8vw,96px)] grid w-full max-w-[80rem] items-center gap-[clamp(32px,6vw,64px)] lg:grid-cols-12">
 				{/* LEFT — short description */}
 				<div className="grid min-w-0 gap-[clamp(16px,2.5vw,28px)] lg:col-span-5">
-					<div className="grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
+					{/* <div className="grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
 						<p className="m-0 text-base font-semibold leading-relaxed">
 							Casac discussing business growth with entrepreneurs
 						</p>
 						<p className="m-0 text-sm leading-relaxed text-slate-600">
 							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
 						</p>
-					</div>
+					</div> */}
+					<ImageContainer
+						src={"/images/programs/pr 6-1600x1200.jpeg"}
+						alt={
+							"Casac discussing business growth with entrepreneurs"
+						}
+						aspectRatio="4/3"
+						side={"bottom"}
+					/>
 					<Desc data={desc} />
 				</div>
 
@@ -196,10 +205,10 @@ function ScaleUpSecret() {
 			{/* Closing — tagline + CTA */}
 			<div className="mx-auto mt-[clamp(48px,6vw,80px)] grid max-w-240 gap-6 items-center text-center">
 				<div className="flex flex-col sm:flex-row gap-3 justify-center">
-					<GlassButton variant="primary" href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
+					<GlassButton variant="primary" href={CTA_HREF}>
+						{CTA_PRIMARY}
+					</GlassButton>
 					<GlassButton href={CTA_HREF}>{CTA_SECONDARY}</GlassButton>
-
-					
 				</div>
 			</div>
 		</Container>

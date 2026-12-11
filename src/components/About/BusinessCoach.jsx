@@ -278,7 +278,7 @@ function BusinessCoach() {
 						src={"/images/about/abt 4-1600x1200.jpeg"}
 						alt={"One-to-one coaching photograph"}
 						aspectRatio="4/3"
-						side={"bottom"}
+						side={"top"}
 					/>
 				</div>
 			</div>
