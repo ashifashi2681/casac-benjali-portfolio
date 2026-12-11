@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import { ENTERPRENEURIAL } from "@/data/venture";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import ImageContainer from "../ui/ImageContainer";
 
 const {title, eyebrow, desc} = ENTERPRENEURIAL
  
@@ -129,14 +130,22 @@ function EntrepreneurialJourney() {
 				{/* LEFT — short description */}
 				<div className="grid min-w-0 gap-[clamp(24px,4vw,40px)] lg:col-span-5">
 					<Desc data={desc} />
-					<div className="grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
+					{/* <div className="grid aspect-[4/3] w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
 						<p className="m-0 text-base font-semibold leading-relaxed">
 							Personal photographs from different career stages
 						</p>
 						<p className="m-0 text-sm leading-relaxed text-slate-600">
 							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
 						</p>
-					</div>
+					</div> */}
+					<ImageContainer
+						src={"/images/ventures/vds 2-1600x1200.jpeg"}
+						alt={
+							"Personal photographs from different career stages"
+						}
+						aspectRatio="4/3"
+						side={"top"}
+					/>
 				</div>
 
 				{/* RIGHT — horizontal timeline */}
@@ -214,7 +223,6 @@ function EntrepreneurialJourney() {
 			{/* Closing — closing line + CTA */}
 			<div className="mt-[clamp(48px,6vw,80px)] text-center">
 				<GlassButton href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
-			
 			</div>
 
 			{/* Image placeholder — chronological photos can be added later beside milestones.

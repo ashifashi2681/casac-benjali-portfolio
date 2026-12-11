@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import { INDUSTRY_VENTURES } from "@/data/venture";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import ImageContainer from "../ui/ImageContainer";
 
 const { title, eyebrow, desc } = INDUSTRY_VENTURES;
 
@@ -197,20 +198,20 @@ function IndustryVentures() {
 					))}
 				</div>
 
-				<div className="grid aspect-video min-h-56 w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
-					<p className="m-0 text-base font-semibold leading-relaxed">
-						Images representing consulting, education, training and travel
-					</p>
-					<p className="m-0 text-sm leading-relaxed text-slate-600">
-						Recommended image resolution: 1920 × 1080 px (16:9 landscape)
-					</p>
-				</div>
+			
+				<ImageContainer
+					src={"/images/ventures/vds 4- 1920x1080.jpeg"}
+					alt={
+						"Images representing consulting, education, training and travel"
+					}
+					aspectRatio="16/9"
+					side={"bottom"}
+				/>
 			</div>
 
 			{/* Closing — tagline + CTA */}
 			<div className="mt-[clamp(48px,6vw,80px)] text-center">
 				<GlassButton href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
-				
 			</div>
 
 			{/* Image placeholder — authentic industry photography can be added later.

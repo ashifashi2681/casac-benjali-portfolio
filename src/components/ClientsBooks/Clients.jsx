@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import { CLIENTS } from "@/data/clientsBooks";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import ImageContainer from "../ui/ImageContainer";
 
 const { title, eyebrow, desc } = CLIENTS;
 const CTA_HREF = "#experience";
@@ -105,7 +106,7 @@ function Clients() {
   return (
 		<Container
 			ref={rootRef}
-			className="relative z-1 overflow-hidden bg-background text-foreground">
+			className="relative z-1 overflow-hidden bg-background-elevated text-foreground">
 			{/* Ambient brand glow � matches the Trusted section treatment. */}
 			<span
 				aria-hidden="true"
@@ -136,9 +137,7 @@ function Clients() {
 						Selected Organisations
 					</p>
 
-					{/* Signature wall container.
-               Desktop: fixed-height absolute asymmetrical composition.
-               Mobile: responsive two-column grid, all names visible. */}
+			
 					<div className="relative grid w-full grid-cols-2 justify-items-center gap-x-[clamp(20px,4vw,48px)] gap-y-[clamp(24px,4vw,40px)] lg:block lg:h-[clamp(420px,42vw,600px)]">
 						{CLIENTSS.map((name, index) => {
 							const pos = WALL_POSITIONS[index];
@@ -219,15 +218,14 @@ function Clients() {
 						</svg>
 					</div>
 				</div>
-
-				<div className="grid aspect-video min-h-56 w-full place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900 lg:col-span-12">
-					<p className="m-0 text-base font-semibold leading-relaxed">
-						Casac with corporate clients and business leaders
-					</p>
-					<p className="m-0 text-sm leading-relaxed text-slate-600">
-						Recommended image resolution: 1920 × 1080 px (16:9 landscape)
-					</p>
-				</div>
+			</div>
+			<div className="">
+				<ImageContainer
+					src={"/images/cb/cl&bk 1-1920x1080.jpeg"}
+					alt={"Casac with corporate clients and business leaders"}
+					aspectRatio="16/9"
+					side={"bottom"}
+				/>
 			</div>
 		</Container>
   );

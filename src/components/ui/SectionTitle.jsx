@@ -29,17 +29,45 @@ const TITLE_SIZE_CLASSES = {
 	h6: "text-md font-[600]",
 };
 
+// function renderGlyphs(text, className) {
+// 	return Array.from(text).map((character, index) => (
+// 		<span
+// 			className={`${GLYPH_CLASS} ${className}`}
+// 			data-glyph=""
+// 			aria-hidden="true"
+// 			key={`${character}-${index}`}
+// 		>
+// 			{character === " " ? "\u00a0" : character}
+// 		</span>
+// 	));
+// }
+
 function renderGlyphs(text, className) {
-	return Array.from(text).map((character, index) => (
-		<span
-			className={`${GLYPH_CLASS} ${className}`}
-			data-glyph=""
-			aria-hidden="true"
-			key={`${character}-${index}`}
-		>
-			{character === " " ? "\u00a0" : character}
-		</span>
-	));
+	const words = text.match(/\S+|\s+/g) ?? [];
+
+	return words.map((word, wordIndex) => {
+		if (/^\s+$/.test(word)) {
+			return " ";
+		}
+
+		return (
+			<span
+				className="whitespace-nowrap"
+				key={`word-${wordIndex}`}
+			>
+				{Array.from(word).map((character, index) => (
+					<span
+						className={`${GLYPH_CLASS} ${className}`}
+						data-glyph=""
+						aria-hidden="true"
+						key={`${character}-${index}`}
+					>
+						{character}
+					</span>
+				))}
+			</span>
+		);
+	});
 }
 
 function SectionTitle({

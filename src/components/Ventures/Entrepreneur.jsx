@@ -9,6 +9,7 @@ import { ENTERPRENAUR } from "@/data/venture";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import PlainCard from "../ui/cards/PlainCard";
+import ImageContainer from "../ui/ImageContainer";
 
 const { title, eyebrow, desc } = ENTERPRENAUR;
 
@@ -221,28 +222,26 @@ function Entrepreneur() {
 								ref={trackRef}
 								className="flex w-max min-w-full items-stretch gap-4 sm:gap-6">
 								{VENTURES.map((v, i) => (
-							
-										<PlainCard
-											key={v.name}
-											data-venture-panel=""
-											className={` min-h-[280px] w-[min(82vw,320px)] shrink-0 snap-start transition-colors duration-300 lg:w-[320px] ${
-												activeIndex === i
-													? "border-brand-blue! bg-surface/80! shadow-[0_0_30px_rgba(0,163,255,0.2)]"
-													: " "
-											}`}>
-											<span className="mb-2 block text-[clamp(0.8rem,0.7rem+0.2vw,0.95rem)] font-bold uppercase tracking-wider text-brand-blue">
-												{v.descriptor}
-											</span>
-											<h3 className="m-0 mb-3 text-[clamp(1.25rem,2vw,1.75rem)] font-extrabold leading-tight tracking-[-0.01em] text-foreground">
-												{v.name}
-											</h3>
-											{v.description && (
-												<p className="m-0 text-[clamp(0.85rem,0.8rem+0.15vw,1rem)] leading-relaxed text-foreground-secondary/80">
-													{v.description}
-												</p>
-											)}
-										</PlainCard>
-								
+									<PlainCard
+										key={v.name}
+										data-venture-panel=""
+										className={` min-h-[280px] w-[min(82vw,320px)] shrink-0 snap-start transition-colors duration-300 lg:w-[320px] ${
+											activeIndex === i
+												? "border-brand-blue! bg-surface/80! shadow-[0_0_30px_rgba(0,163,255,0.2)]"
+												: " "
+										}`}>
+										<span className="mb-2 block text-[clamp(0.8rem,0.7rem+0.2vw,0.95rem)] font-bold uppercase tracking-wider text-brand-blue">
+											{v.descriptor}
+										</span>
+										<h3 className="m-0 mb-3 text-[clamp(1.25rem,2vw,1.75rem)] font-extrabold leading-tight tracking-[-0.01em] text-foreground">
+											{v.name}
+										</h3>
+										{v.description && (
+											<p className="m-0 text-[clamp(0.85rem,0.8rem+0.15vw,1rem)] leading-relaxed text-foreground-secondary/80">
+												{v.description}
+											</p>
+										)}
+									</PlainCard>
 								))}
 							</div>
 						</div>
@@ -254,28 +253,13 @@ function Entrepreneur() {
 				</div>
 			</div>
 
-			<div className="mx-auto mt-[clamp(48px,6vw,80px)] grid aspect-[4/3] min-h-56 w-full max-w-[56rem] place-content-center justify-self-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
-				<p className="m-0 text-base font-semibold leading-relaxed">
-					Casac in a professional business environment
-				</p>
-				<p className="m-0 text-sm leading-relaxed text-slate-600">
-					Recommended image resolution: 1600 × 1200 px (4:3 landscape)
-				</p>
-			</div>
-
-			{/* Image placeholder — genuine venture photographs can be added later as
-           small supporting images on individual panels; avoid generic stock images. */}
-			{/*
-        <div className="absolute right-[-8%] bottom-[-8%] lg:right-[-4%] lg:bottom-[-4%] w-[clamp(200px,25vw,480px)] h-[clamp(200px,25vw,480px)] -z-10 overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl">
-          <img
-            src="/images/entrepreneur-ventures.svg"
-            alt="Venture gallery visual"
-            className="w-full h-full object-contain p-4"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      */}
+			
+			<ImageContainer
+				src={"/images/ventures/vds 1-1600x1200.jpeg"}
+				alt={"Casac in a professional business environment"}
+				aspectRatio="4/3"
+				side={"bottom"}
+			/>
 		</Container>
 	);
 }

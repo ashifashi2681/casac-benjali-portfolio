@@ -9,6 +9,7 @@ import SectionTitle from "../ui/SectionTitle";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import PlainCard from "../ui/cards/PlainCard";
+import ImageContainer from "../ui/ImageContainer";
 
 const { title, eyebrow, desc } = TRAINING;
 
@@ -146,59 +147,57 @@ function Training() {
 						{MODULES.map((module, index) => {
 							const selected = index === activeIndex;
 							return (
-								
-									<PlainCard
-										key={module.title}
-										type="button"
-										aria-pressed={selected}
-										aria-controls={descriptionId}
-										onClick={() => setActiveIndex(index)}
-										data-training-module=""
-										className={`group relative min-h-36 overflow-hidden transition-all duration-500 motion-reduce:transition-none md:min-h-0 ${
-											module.size
-										} ${
+								<PlainCard
+									key={module.title}
+									type="button"
+									aria-pressed={selected}
+									aria-controls={descriptionId}
+									onClick={() => setActiveIndex(index)}
+									data-training-module=""
+									className={`group relative min-h-36 overflow-hidden transition-all duration-500 motion-reduce:transition-none md:min-h-0 ${
+										module.size
+									} ${
+										selected
+											? "border-[#2d817f]/55 shadow-[0_18px_38px_rgba(23,71,79,0.1)]"
+											: "border-[#10283a]/10 bg-background-elevated! hover:-translate-y-1 hover:border-[#2d817f]/35 hover:bg-white"
+									}`}>
+									<span
+										aria-hidden="true"
+										className={`absolute -right-2 -top-7 text-[7rem] font-extrabold leading-none tracking-[-0.1em] transition-colors duration-500 ${
 											selected
-												? "border-[#2d817f]/55 shadow-[0_18px_38px_rgba(23,71,79,0.1)]"
-												: "border-[#10283a]/10 bg-background-elevated! hover:-translate-y-1 hover:border-[#2d817f]/35 hover:bg-white"
+												? "text-[#2d817f]/16!"
+												: "text-[#10283a]/[0.045]! group-hover:text-[#2d817f]/10"
 										}`}>
-										<span
-											aria-hidden="true"
-											className={`absolute -right-2 -top-7 text-[7rem] font-extrabold leading-none tracking-[-0.1em] transition-colors duration-500 ${
-												selected
-													? "text-[#2d817f]/16!"
-													: "text-[#10283a]/[0.045]! group-hover:text-[#2d817f]/10"
-											}`}>
-											{String(index + 1).padStart(2, "0")}
-										</span>
-										<span className="relative flex h-full flex-col justify-between">
-											<span className="flex items-center justify-between">
-												<span
-													className={`text-xs font-bold uppercase tracking-[0.15em] ${
-														selected
-															? "text-[#2d817f]"
-															: "text-[#73848a]"
-													}`}>
-													Module{" "}
-													{String(index + 1).padStart(
-														2,
-														"0"
-													)}
-												</span>
-												<span
-													aria-hidden="true"
-													className={`h-2 w-2 rounded-full transition-colors ${
-														selected
-															? "bg-[#2d817f] shadow-[0_0_0_5px_rgba(45,129,127,0.12)]"
-															: "bg-[#10283a]/15 group-hover:bg-[#2d817f]/60"
-													}`}
-												/>
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<span className="relative flex h-full flex-col justify-between">
+										<span className="flex items-center justify-between">
+											<span
+												className={`text-xs font-bold uppercase tracking-[0.15em] ${
+													selected
+														? "text-[#2d817f]"
+														: "text-[#73848a]"
+												}`}>
+												Module{" "}
+												{String(index + 1).padStart(
+													2,
+													"0"
+												)}
 											</span>
-											<span className="mt-9 max-w-[22ch] text-md font-bold leading-[1.1] tracking-[-0.03em] sm:text-lg">
-												{module.title}
-											</span>
+											<span
+												aria-hidden="true"
+												className={`h-2 w-2 rounded-full transition-colors ${
+													selected
+														? "bg-[#2d817f] shadow-[0_0_0_5px_rgba(45,129,127,0.12)]"
+														: "bg-[#10283a]/15 group-hover:bg-[#2d817f]/60"
+												}`}
+											/>
 										</span>
-									</PlainCard>
-								
+										<span className="mt-9 max-w-[22ch] text-md font-bold leading-[1.1] tracking-[-0.03em] sm:text-lg">
+											{module.title}
+										</span>
+									</span>
+								</PlainCard>
 							);
 						})}
 					</div>
@@ -244,15 +243,14 @@ function Training() {
 					</p>
 				</div>
 
-				<div className="mx-auto mt-[clamp(48px,7vw,88px)] grid aspect-video min-h-56 w-full max-w-[64rem] place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,48px)] text-center text-slate-900">
-					<p className="m-0 text-base font-semibold leading-relaxed">
-						Casac addressing a corporate team
-					</p>
-					<p className="m-0 text-sm leading-relaxed text-slate-600">
-						Recommended image resolution: 1920 × 1080 px (16:9
-						landscape)
-					</p>
-				</div>
+			
+				<ImageContainer
+					src={"/images/contact/ww 3- 1920x1080.jpeg"}
+					alt={"Friendly professional portrait"}
+					aspectRatio="16/9"
+					side={"bottom"}
+					className="mt-6"
+				/>
 			</div>
 		</Container>
 	);

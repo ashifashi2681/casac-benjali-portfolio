@@ -9,6 +9,7 @@ import Desc from "../ui/Desc";
 import SectionTitle from "../ui/SectionTitle";
 import { CONVERSATION } from "@/data/contact";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import ImageContainer from "../ui/ImageContainer";
 
 const {title, eyebrow, desc} = CONVERSATION
 
@@ -218,14 +219,14 @@ function Conversation() {
 				</div>
 			</div>
 
-			<div className="mx-auto mt-[clamp(48px,7vw,88px)] grid aspect-[4/5] w-full max-w-[24rem] place-content-center gap-3 rounded-2xl bg-white p-[clamp(24px,5vw,40px)] text-center text-slate-900">
-				<p className="m-0 text-base font-semibold leading-relaxed">
-					Friendly professional portrait
-				</p>
-				<p className="m-0 text-sm leading-relaxed text-slate-600">
-					Recommended image resolution: 1200 × 1500 px (4:5 portrait)
-				</p>
-			</div>
+			
+			<ImageContainer
+				src={"/images/contact/ww 1- 1200x1500.jpeg"}
+				alt={"Friendly professional portrait"}
+				aspectRatio="4/3"
+				side={"bottom"}
+				className="mt-6"
+			/>
 		</Container>
 	);
 }

@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import { EXECUTION } from "@/data/venture";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import ImageContainer from "../ui/ImageContainer";
 
 const { title, eyebrow, paragraphs } = EXECUTION;
 const CTA_HREF = "#contact";
@@ -140,14 +141,22 @@ function Execution() {
 					))}
 
 					{/* Responsive image placeholder for the team and strategy content. */}
-					<div className="mt-[clamp(32px,6vw,64px)] grid aspect-[4/3] w-full place-content-center gap-3 rounded-xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
+					{/* <div className="mt-[clamp(32px,6vw,64px)] grid aspect-[4/3] w-full place-content-center gap-3 rounded-xl bg-white p-[clamp(20px,3vw,32px)] text-center text-slate-900">
 						<p className="m-0 text-base font-semibold leading-relaxed">
 							Casac working with a team or reviewing business strategy
 						</p>
 						<p className="m-0 text-sm leading-relaxed text-slate-600">
 							Recommended image resolution: 1600 × 1200 px (4:3 landscape)
 						</p>
-					</div>
+					</div> */}
+					<ImageContainer
+						src={"/images/ventures/vds 5- 1600x1200.jpeg"}
+						alt={
+							"Casac working with a team or reviewing business strategy"
+						}
+						aspectRatio="4/3"
+						side={"bottom"}
+					/>
 				</div>
 
 				<div className="col-span-12 lg:col-span-7">
@@ -185,7 +194,12 @@ function Execution() {
 								viewBox="0 0 24 24"
 								fill="none"
 								aria-hidden="true">
-								<circle cx="12" cy="12" r="10" strokeWidth="2" />
+								<circle
+									cx="12"
+									cy="12"
+									r="10"
+									strokeWidth="2"
+								/>
 								<path
 									d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"
 									strokeWidth="1.5"
@@ -241,7 +255,6 @@ function Execution() {
 				data-reveal
 				className="mt-[clamp(48px,8vw,96px)] flex flex-col sm:flex-row items-center justify-center gap-[clamp(24px,4vw,48px)]">
 				<GlassButton href={CTA_HREF}>{CTA_PRIMARY}</GlassButton>
-				
 			</div>
 		</Container>
   );
