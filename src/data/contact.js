@@ -18,7 +18,7 @@ export const HELP = {
 };
 
 export const CONSULTING = {
-	title: "Let&apos;s Talk About Your Business Goals.",
+	title: "Let's Talk About Your Business Goals.",
 	eyebrow: "Business consulting enquiries",
 	desc: `Every business faces different challenges
             and opportunities. Whether you&apos;re
@@ -59,7 +59,7 @@ export const TRAINING = {
 };
 
 export const ENQUIRY = {
-	title: "Tell Us What You&apos;re Looking to Achieve.",
+	title: "Tell Us What You're Looking to Achieve.",
 	eyebrow: "Let's connect",
 	desc: `Have a business goal, a challenge to solve, or a
 			development opportunity to explore? Share your

@@ -126,10 +126,10 @@ function Author() {
 			id="author-publications"
 			ref={rootRef}
 			aria-labelledby="author-publications-heading"
-			className="relative isolate overflow-hidden bg-[#eae2d3]  text-[#1d2528]">
+			className="relative isolate overflow-hidden bg-background text-foreground">
 			<span
 				aria-hidden="true"
-				className="pointer-events-none absolute -right-[16%] top-[12%] h-[min(70vw,760px)] w-[min(70vw,760px)] rounded-full bg-[radial-gradient(circle,rgba(217,154,50,0.18)_0%,rgba(217,154,50,0.05)_38%,transparent_70%)]"
+				className="pointer-events-none absolute -right-[16%] top-[12%] h-[min(70vw,760px)] w-[min(70vw,760px)] rounded-full bg-[radial-gradient(circle,rgba(217,154,50,0.16)_0%,rgba(217,154,50,0.045)_38%,transparent_70%)]"
 			/>
 			<div className="relative mx-auto grid w-full max-w-[72rem] gap-[clamp(46px,6vw,80px)]">
 				<div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.7fr)] lg:items-end lg:gap-16">
@@ -137,7 +137,7 @@ function Author() {
 						<SectionTitle
 							eyebrow={eyebrow}
 							title={title}
-							className="[&]:text-[#1d2528] [&_p]:text-[#80643c] [&_h2]:text-[#1d2528]"
+							className="[&]:text-foreground [&_p]:text-brand-gold [&_h2]:text-foreground"
 						/>
 					</div>
 					<Desc data={desc} />
@@ -161,8 +161,8 @@ function Author() {
 								className="relative mx-auto block w-full max-w-[21rem] [perspective:1200px] md:max-w-none">
 								<div className="absolute inset-y-[3%] -left-2 w-3 rounded-l-sm bg-[#111a1d]/70 [transform:rotateY(55deg)] [transform-origin:right]" />
 								<div
-									className={`grid aspect-[2/3] w-full place-content-center gap-3 overflow-hidden rounded-sm bg-white p-[clamp(16px,3vw,28px)] text-center text-slate-900 shadow-[20px_25px_38px_rgba(29,37,40,0.26)] transition-[transform,box-shadow] duration-500 ease-out group-hover:-translate-y-3 group-hover:[transform:rotateY(-7deg)_rotateX(2deg)] group-hover:shadow-[28px_34px_48px_rgba(29,37,40,0.32)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:[transform:none]`}>
-									<p className="m-0 text-sm font-semibold leading-relaxed sm:text-base">
+									className={`grid aspect-[2/3] w-full place-content-center gap-3 overflow-hidden rounded-sm border border-white/10 bg-gradient-to-br from-surface-muted via-surface to-background-deep p-[clamp(16px,3vw,28px)] text-center text-foreground shadow-[20px_25px_38px_rgba(0,0,0,0.42)] transition-[transform,box-shadow] duration-500 ease-out group-hover:-translate-y-3 group-hover:[transform:rotateY(-7deg)_rotateX(2deg)] group-hover:shadow-[28px_34px_48px_rgba(0,0,0,0.55)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:[transform:none]`}>
+									<p className="m-0 text-sm font-semibold leading-relaxed text-foreground sm:text-base">
 										Actual book cover images
 									</p>
 									<p className="m-0 text-xs leading-relaxed text-slate-600 sm:text-sm">
@@ -178,11 +178,11 @@ function Author() {
 								</p>
 
 								<SectionTitle
-									className="text-background-elevated!"
+									className="text-foreground!"
 									title={book.title}
 									as="h3"
 								/>
-								<p className="mt-5 max-w-[34ch] text-base leading-[1.7] text-[#515956] sm:text-md">
+								<p className="mt-5 max-w-[34ch] text-base leading-[1.7] text-foreground-secondary sm:text-md">
 									{book.description}
 								</p>
 								<GlassButton
@@ -200,15 +200,15 @@ function Author() {
 
 				<div
 					data-author-closing=""
-					className="grid gap-7 border-t border-[#1d2528]/20 pt-[clamp(32px,5vw,56px)] md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+					className="grid gap-7 border-t border-border-subtle pt-[clamp(32px,5vw,56px)] md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
 					<div>
-						<p className="text-xs font-bold uppercase tracking-[0.18em] text-[#80643c]">
+						<p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-gold">
 							Continue the conversation
 						</p>
-						<h3 className="mt-3 text-xxl font-extrabold leading-[0.98] tracking-[-0.045em] text-[#1d2528]">
+						<h3 className="mt-3 text-xxl font-extrabold leading-[0.98] tracking-[-0.045em] text-foreground">
 							Ready to Explore the Books?
 						</h3>
-						<p className="mt-4 max-w-[58ch] text-base leading-[1.7] text-[#515956]">
+						<p className="mt-4 max-w-[58ch] text-base leading-[1.7] text-foreground-secondary">
 							Discover ideas that inspire personal growth,
 							stronger performance, and entrepreneurial thinking.
 						</p>

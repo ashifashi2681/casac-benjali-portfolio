@@ -225,7 +225,7 @@ function Entrepreneur() {
 									<PlainCard
 										key={v.name}
 										data-venture-panel=""
-										className={` min-h-[280px] w-[min(82vw,320px)] shrink-0 snap-start transition-colors duration-300 lg:w-[320px] ${
+										className={`min-h-[280px] !w-[min(82vw,320px)] shrink-0 snap-start transition-colors duration-300 lg:!w-[320px] ${
 											activeIndex === i
 												? "border-brand-blue! bg-surface/80! shadow-[0_0_30px_rgba(0,163,255,0.2)]"
 												: " "

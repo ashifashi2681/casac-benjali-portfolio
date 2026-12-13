@@ -8,6 +8,7 @@ import { useGsap } from "@/hooks/useGsap";
 import { MILLION_DOLLAR_SALESMAN } from "@/data/programmes";
 import Container from "../ui/Container";
 import ImageContainer from "../ui/ImageContainer";
+import LinupCard from "../ui/cards/LinupCard";
 
 const { eyebrow, heading, description, content, focusAreas, progression } =
 	MILLION_DOLLAR_SALESMAN;
@@ -324,14 +325,14 @@ function MillionDollarSalesman() {
 					Programme Focus
 				</p>
 
-				<ul
+				<div
 					data-focus-grid=""
 					className="grid gap-[clamp(14px,2vw,20px)] sm:grid-cols-2 lg:grid-cols-3">
 					{focusAreas.map((area, index) => (
-						<li
+						<LinupCard
+							variant="secondary"
 							key={area}
-							data-focus-item=""
-							className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-border-subtle bg-surface/70 p-[clamp(16px,2vw,22px)] transition-colors duration-300 hover:border-brand-blue/50 hover:bg-surface-hover">
+							data-focus-item="">
 							<span
 								aria-hidden="true"
 								className="text-xs font-bold tracking-[0.12em] text-brand-blue tabular-nums">
@@ -340,15 +341,10 @@ function MillionDollarSalesman() {
 							<h3 className="m-0 text-base font-semibold leading-snug tracking-[-0.01em] text-slate-50">
 								{area}
 							</h3>
-							<span
-								aria-hidden="true"
-								className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-brand-blue to-brand-gold transition-transform duration-500 group-hover:scale-x-100"
-							/>
-						</li>
+						</LinupCard>
 					))}
-				</ul>
+				</div>
 
-			
 				<ImageContainer
 					src={"/images/programs/pr 1920X1080 px.jpeg"}
 					alt={"Sales training event, Casac with sales professionals"}

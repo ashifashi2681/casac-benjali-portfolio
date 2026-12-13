@@ -8,6 +8,7 @@ import { HELP } from "@/data/contact";
 import SectionTitle from "../ui/SectionTitle";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import MainCard from "../ui/cards/MainCard";
 
 const {title, eyebrow, desc} = HELP
 
@@ -154,49 +155,55 @@ function Help() {
 							})}
 						</div>
 					</div>
-
-					<div
+					<MainCard
 						ref={panelRef}
 						id={descriptionId}
 						role="tabpanel"
 						aria-labelledby={`help-topic-${activeIndex}`}
 						aria-live="polite"
-						className="relative hidden min-h-[24rem] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0e151f]/90 p-[clamp(28px,5vw,56px)] shadow-[0_32px_90px_rgba(0,0,0,0.28)] sm:block">
-						<span
-							aria-hidden="true"
-							className="absolute right-0 top-0 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(0,163,255,0.13)_0%,transparent_70%)]"
-						/>
-						<div className="relative flex h-full min-h-[19rem] flex-col">
-							<div className="flex items-center justify-between border-b border-white/10 pb-5">
-								<span className="text-xs font-bold uppercase tracking-[0.18em] text-[#8995a4]">
-									Explore an enquiry area
-								</span>
-								<span className="text-sm font-semibold tabular-nums text-brand-blue">
-									{String(activeIndex + 1).padStart(2, "0")}{" "}
-									<span className="text-[#5e6a78]">/ 05</span>
-								</span>
+						className="relative hidden min-h-[24rem] overflow-hidden  shadow-[0_32px_90px_rgba(0,0,0,0.28)] sm:block">
+					
+							<span
+								aria-hidden="true"
+								className="absolute right-0 top-0 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(0,163,255,0.13)_0%,transparent_70%)]"
+							/>
+							<div className=" relative flex h-full min-h-[19rem] flex-col">
+								<div className="flex items-center justify-between border-b border-white/10 pb-5">
+									<span className="text-xs font-bold uppercase tracking-[0.18em] text-[#8995a4]">
+										Explore an enquiry area
+									</span>
+									<span className="text-sm font-semibold tabular-nums text-brand-blue">
+										{String(activeIndex + 1).padStart(
+											2,
+											"0"
+										)}{" "}
+										<span className="text-[#5e6a78]">
+											/ 05
+										</span>
+									</span>
+								</div>
+								<div className="flex flex-1 flex-col justify-center py-9">
+									<p className="text-xs font-semibold uppercase tracking-[0.17em] text-brand-blue">
+										{activeTopic.label}
+									</p>
+									<h3 className="mt-4 max-w-[15ch] text-xxxl font-bold leading-[1.02] tracking-[-0.045em] sm:text-xxxxl">
+										{activeTopic.title}
+									</h3>
+									<p className="mt-5 max-w-[46ch] text-base leading-[1.7] text-[#a0a8b6]">
+										{activeTopic.description}
+									</p>
+								</div>
+								<div className="flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-6">
+									<span className="text-xs font-medium text-[#778392]">
+										A starting point for your enquiry
+									</span>
+									<GlassButton href={"#enquiry"}>
+										Discuss Your Requirements
+									</GlassButton>
+								</div>
 							</div>
-							<div className="flex flex-1 flex-col justify-center py-9">
-								<p className="text-xs font-semibold uppercase tracking-[0.17em] text-brand-blue">
-									{activeTopic.label}
-								</p>
-								<h3 className="mt-4 max-w-[15ch] text-xxxl font-bold leading-[1.02] tracking-[-0.045em] sm:text-xxxxl">
-									{activeTopic.title}
-								</h3>
-								<p className="mt-5 max-w-[46ch] text-base leading-[1.7] text-[#a0a8b6]">
-									{activeTopic.description}
-								</p>
-							</div>
-							<div className="flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-6">
-								<span className="text-xs font-medium text-[#778392]">
-									A starting point for your enquiry
-								</span>
-								<GlassButton href={"#enquiry"}>
-									Discuss Your Requirements
-								</GlassButton>
-							</div>
-						</div>
-					</div>
+						
+					</MainCard>
 					<div className="sm:hidden">
 						<GlassButton href="#enquiry" onClick={openEnquiry}>
 							Discuss Your Requirements

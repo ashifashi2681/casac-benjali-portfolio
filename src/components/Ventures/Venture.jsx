@@ -8,6 +8,7 @@ import Container from "../ui/Container";
 import { VENTURE } from "@/data/venture";
 import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
+import Link from "next/link";
 
 const { title, eyebrow, desc } = VENTURE;
 
@@ -290,7 +291,7 @@ function Venture() {
 							aria-label="Ventures"
 							className="relative z-10 grid w-full grid-cols-2 gap-[clamp(12px,2vw,20px)] p-[clamp(8px,2vw,16px)] lg:h-full lg:grid-cols-4 lg:grid-rows-4">
 							{VENTURES.map((v, i) => {
-								const isLarge = i === 0 || i === 3 || i === 5;
+								const isLarge = i === 0 || i === 3 || i === 4 || i === 5;
 								const isSelected = selectedIndex === i;
 								return (
 									<button
@@ -331,12 +332,19 @@ function Venture() {
 												)
 												[nextIndex]?.focus();
 										}}
-										className={`group flex min-h-28 min-w-0 flex-col items-center justify-center rounded-xl border border-border-subtle bg-surface p-3 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:p-4 ${VENTURE_GRID_POSITIONS[i]} ${
+										className={`group flex min-h-28 min-w-0 flex-col items-center justify-center rounded-xl border border-border-subtle bg-surface p-3 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:p-4 ${
+											VENTURE_GRID_POSITIONS[i]
+										} ${
 											isSelected
 												? "relative z-10 border-brand-blue bg-surface/90 shadow-[0_0_30px_rgba(0,163,255,0.2)]"
 												: "hover:border-border-strong hover:bg-surface-hover"
 										}`}>
-										<span className="block text-xs font-bold uppercase tracking-wider text-foreground-secondary mb-1">
+										<span
+											className={`block uppercase tracking-wider text-foreground-secondary mb-1 ${
+												isLarge
+													? "text-xs font-bold"
+													: "text-xs font-medium"
+											}`}>
 											{v.descriptor}
 										</span>
 										<span
@@ -374,7 +382,7 @@ function Venture() {
 								</p>
 							</div>
 							{selectedVenture.link && (
-								<a
+								<Link
 									href={selectedVenture.link}
 									target="_blank"
 									rel="noopener noreferrer"
@@ -385,7 +393,7 @@ function Venture() {
 										className="text-xs">
 										→
 									</span>
-								</a>
+								</Link>
 							)}
 						</div>
 					)}

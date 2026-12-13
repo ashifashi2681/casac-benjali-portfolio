@@ -56,12 +56,12 @@ Also, mention the recommended image resolution inside the div so I can replace i
 
 // button icon
 // card
-// link
-// images - up fade, down single corner sharp
 // icons
 // data
 // colors
 // nav
 // client logos
-// title word breaking
 // hero
+// logo
+// font
+// state
