@@ -1,4 +1,5 @@
 import React from 'react'
+import { PiArrowRightBold } from 'react-icons/pi';
 
 function TransformationLine({array}) {
   return (
@@ -15,8 +16,8 @@ function TransformationLine({array}) {
 					{i < array.length - 1 ? (
 						<span
 							aria-hidden="true"
-							className="text-[clamp(1rem,0.7rem+1.4vw,2rem)] font-bold text-slate-700">
-							→
+							className="text-lg font-bold text-slate-700">
+							<PiArrowRightBold />
 						</span>
 					) : null}
 				</span>

@@ -13,16 +13,16 @@ import React from "react";
 function About() {
 	return (
 		<div className="bg-red-800">
-			<AboutCasacBenjali /* title, desc, button */ />
-			<Journey /* title, desc, button */ />
-			<SalesStrategy /* title, desc, button */ />
-			<Experience /* title, desc, button  */ />
-			<Consultant /* title, desc, button */ />
-			<BusinessCoach /* title, desc, button */ />
-			<SalesCoach /* title, desc, button */ />
-			<LeadershipCoach /* title, desc, button  */ />
-			<Trainer /* title, desc, button */ />
-			<Philosophy /* title, desc, button  */ />
+			<AboutCasacBenjali />
+			<Journey />
+			<SalesStrategy />
+			<Experience  />
+			<Consultant />
+			<BusinessCoach />
+			<SalesCoach />
+			<LeadershipCoach  />
+			<Trainer />
+			<Philosophy  />
 		</div>
 	);
 }

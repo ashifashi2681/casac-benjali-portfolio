@@ -9,6 +9,7 @@ import Desc from "../ui/Desc";
 import { STARTEGICCONSULTING } from "@/data/home";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import ImageContainer from "../ui/ImageContainer";
+import { PiArrowRightBold } from "react-icons/pi";
 
 const STAGES = [
 	{
@@ -289,8 +290,8 @@ function StrategicConsulting() {
 								{i < JOURNEY.length - 1 ? (
 									<span
 										aria-hidden="true"
-										className="text-[clamp(1rem,0.7rem+1.2vw,1.8rem)] font-bold text-slate-700">
-										+
+										className="text-lg font-bold text-slate-700">
+										<PiArrowRightBold />
 									</span>
 								) : null}
 							</span>

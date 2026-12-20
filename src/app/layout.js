@@ -3,6 +3,7 @@ import "./globals.css";
 import CustomCursor from "@/components/ui/CustomCursor/CustomCursor";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import MobileHeader from "@/components/layout/MobileHeader";
 import PageTransition from "@/components/layout/PageTransition";
 
 const geistSans = Geist({
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
 			<body className="min-h-full flex flex-col">
 				<CustomCursor />
 				<Header />
+				<MobileHeader />
 				{/* <PageTransition> */}
 					{children}
 
@@ -54,14 +56,13 @@ Also, mention the recommended image resolution inside the div so I can replace i
 
 
 
-// button icon
-// card
-// icons
+
+
 // data
 // colors
-// nav
 // client logos
 // hero
 // logo
+// state count
 // font
-// state
+// seo

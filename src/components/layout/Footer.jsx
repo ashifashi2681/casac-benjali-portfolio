@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRef } from "react";
 import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
+import GlassButton from "../ui/GlassButton/GlassButton";
+import { PiArrowUp } from "react-icons/pi";
 
 const NAVIGATION = [
 	{ label: "Home", href: "/" },
@@ -21,21 +23,7 @@ const EXPLORE = [
 	{ label: "Corporate Training", href: "/contact?topic=Training#enquiry" },
 ];
 
-function Arrow() {
-	return (
-		<svg
-			aria-hidden="true"
-			viewBox="0 0 20 20"
-			fill="none"
-			className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-			<path
-				d="M3 10h13M11 5l5 5-5 5"
-				stroke="currentColor"
-				strokeWidth="1.5"
-			/>
-		</svg>
-	);
-}
+
 
 function Footer() {
 	const rootRef = useRef(null);
@@ -86,11 +74,13 @@ function Footer() {
 							Helping people and businesses move forward with
 							clarity and purpose.
 						</p>
-						<Link
+
+						<GlassButton
+							className="text-brand-blue! mt-6 uppercase font-medium! text-sm!"
 							href="/contact#enquiry"
-							className="group mt-8 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-brand-blue transition-colors hover:text-brand-blue-hover motion-reduce:transition-none">
-							Start a conversation <Arrow />
-						</Link>
+							variant="link">
+							Start a conversation
+						</GlassButton>
 					</div>
 					<nav data-footer-reveal aria-label="Footer navigation">
 						<p className="text-xs font-bold uppercase tracking-[0.18em] text-[#727e8d]">
@@ -133,11 +123,13 @@ function Footer() {
 						performance, coaching, and customised training
 						conversations.
 					</p>
-					<Link
+
+					<GlassButton
+						className="mt-6 uppercase font-medium! text-sm!"
 						href="/contact#enquiry"
-						className="group inline-flex shrink-0 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[#d6dee8] transition-colors hover:text-brand-blue motion-reduce:transition-none">
-						Discuss your requirements <Arrow />
-					</Link>
+						variant="link">
+						Discuss your requirements
+					</GlassButton>
 				</div>
 				<div className="flex flex-col gap-4 pt-6 text-xs text-[#697585] sm:flex-row sm:items-center sm:justify-between">
 					<p>© Casac Benchalley. All rights reserved.</p>
@@ -164,7 +156,7 @@ function Footer() {
 							<span
 								aria-hidden="true"
 								className="transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none">
-								↑
+								<PiArrowUp />
 							</span>
 						</button>
 					</div>

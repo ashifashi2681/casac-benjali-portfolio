@@ -7,6 +7,7 @@ import { usePinnedSteps } from "@/hooks/usePinnedSteps";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import Container from "../ui/Container";
 import ImageContainer from "../ui/ImageContainer";
+import { PiArrowRightBold } from "react-icons/pi";
 
 const EXPERTIS = [
 	{
@@ -244,11 +245,8 @@ function MyExpertise() {
 					ref={outroRef}
 					data-outro=""
 					className="mx-auto grid w-full max-w-[72rem] items-center gap-[clamp(28px,4vw,48px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-					
 					<ImageContainer
-						src={
-							"/images/home/1_ 1200X1500.jpeg"
-						}
+						src={"/images/home/1_ 1200X1500.jpeg"}
 						alt={
 							"Professional portrait of Casac in a business environment"
 						}
@@ -265,30 +263,24 @@ function MyExpertise() {
 								Better Thinking
 							</span>
 
-							<span
-								aria-hidden="true"
-								className="mx-3 text-slate-600">
-								→
+							<span aria-hidden="true">
+								<PiArrowRightBold className="mx-3 text-slate-600 text-lg font-bold inline" />
 							</span>
 
 							<span className="text-slate-400">
 								Better Decisions
 							</span>
 
-							<span
-								aria-hidden="true"
-								className="mx-3 text-slate-600">
-								→
+							<span aria-hidden="true">
+								<PiArrowRightBold className="mx-3 text-slate-600 text-lg font-bold inline" />
 							</span>
 
 							<span className="text-slate-400">
 								Better Performance
 							</span>
 
-							<span
-								aria-hidden="true"
-								className="mx-3 text-slate-600">
-								→
+							<span aria-hidden="true">
+								<PiArrowRightBold className="mx-3 text-slate-600 text-lg font-bold inline" />
 							</span>
 
 							<span>Better Business Growth</span>

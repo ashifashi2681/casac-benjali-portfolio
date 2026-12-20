@@ -12,13 +12,13 @@ export default function Home() {
 	return (
 		<div className="">
 			{/* <Hero /> */}
-			<ImpactAtAGlance /* tile, desc, button */ />
-			<MyExpertise /* tile, desc, button */ />
-			<PerformanceBusinessCoaching /* tile, desc, button */ />
-			<StrategicConsulting /* tile, desc, button */ />
-			<SalesLeadershipCoaching /* tile, desc, button */ />
-			<FeaturedProgrammesBooks /* container, button, image */ />;
-			<UnlockYourNextLevel /* tile, desc, button */ />
+			<ImpactAtAGlance /*  */ />
+			<MyExpertise /*  */ />
+			<PerformanceBusinessCoaching /*  */ />
+			<StrategicConsulting /*  */ />
+			<SalesLeadershipCoaching /*  */ />
+			<FeaturedProgrammesBooks /* image */ />;
+			<UnlockYourNextLevel /*  */ />
 		</div>
 	);
 }

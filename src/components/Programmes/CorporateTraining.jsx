@@ -10,6 +10,7 @@ import Desc from "../ui/Desc";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import PlainCard from "../ui/cards/PlainCard";
 import ImageContainer from "../ui/ImageContainer";
+import { PiHandshake, PiLightbulbFilament, PiPlantLight, PiRocketLaunchDuotone, PiTargetDuotone, PiTrendUp } from "react-icons/pi";
 
 const { title, eyebrow, desc } = CORPORATE_TRAINING;
 
@@ -20,42 +21,42 @@ const MODULES = [
 	{
 		number: "01",
 		title: "Leadership Development",
-		icon: "📈",
+		icon: <PiTrendUp />,
 		description:
 			"Equip managers and emerging leaders with the mindset, decision-making frameworks, and people skills to lead high-performing teams.",
 	},
 	{
 		number: "02",
 		title: "Sales & Customer Engagement",
-		icon: "🤝",
+		icon: <PiHandshake />,
 		description:
 			"Practical selling techniques, consultative conversations, and customer retention strategies tailored to your market and sales cycle.",
 	},
 	{
 		number: "03",
 		title: "Team Performance",
-		icon: "🎯",
+		icon: <PiTargetDuotone />,
 		description:
 			"Build alignment, accountability, and collaboration across functions so teams deliver consistent results under pressure.",
 	},
 	{
 		number: "04",
 		title: "Business Strategy",
-		icon: "♟️",
+		icon: <PiLightbulbFilament />,
 		description:
 			"Strategic planning sessions that clarify vision, prioritise initiatives, and translate goals into executable roadmaps.",
 	},
 	{
 		number: "05",
 		title: "Entrepreneurship",
-		icon: "🚀",
+		icon: <PiRocketLaunchDuotone />,
 		description:
 			"From validating ideas to scaling operations — frameworks and mentorship for founders building ventures from the ground up.",
 	},
 	{
 		number: "06",
 		title: "Personal Development",
-		icon: "🌱",
+		icon: <PiPlantLight />,
 		description:
 			"Communication, time management, and resilience training that helps individuals perform at their best every day.",
 	},
@@ -159,7 +160,7 @@ function CorporateTraining() {
 						key={module.number}
 						data-module-card=""
 						className="group relative transition-all duration-300 hover:-translate-y-2">
-						<div className="flex items-start gap-4">
+						<div className="flex justify-between items-center gap-4">
 							<span className="flex items-center justify-center w-10 h-10 rounded-xl border border-brand-blue/20 bg-brand-blue/5 text-brand-blue font-mono font-bold text-sm tracking-tighter">
 								{module.number}
 							</span>

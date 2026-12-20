@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "@/animations/gsap";
 import styles from "./GlassButton.module.css";
+import { PiArrowRight } from "react-icons/pi";
 
 function GlassButton({
 	children,
@@ -233,6 +234,13 @@ function GlassButton({
 				</>
 			)}
 			<span className={styles.label}>{children}</span>
+			{isLinkVariant && (
+				<PiArrowRight
+					className={styles.linkArrow}
+					aria-hidden="true"
+					focusable="false"
+				/>
+			)}
 		</Component>
 	);
 }
