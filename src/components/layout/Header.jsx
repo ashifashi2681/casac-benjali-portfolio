@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { gsap } from "@/animations/gsap";
 import styles from "./Header.module.css";
+import Image from "next/image";
 
 const navItems = [
 	{ label: "Home", href: "/" },
@@ -171,6 +172,19 @@ function Header() {
 	return (
 		<header className={styles.header}>
 			<nav className={styles.nav} aria-label="Primary navigation">
+				<Link
+					className={styles.logo}
+					href="/"
+					aria-label="Casac Benchalley home">
+					<Image
+						src="/logo.png"
+						width={713}
+						height={252}
+						alt="Casac Benchalley"
+						className="drop-shadow-[0_2px_5px_rgba(0,0,0,0.4)]"
+						priority
+					/>
+				</Link>
 				<div
 					ref={railRef}
 					className={styles.rail}
@@ -197,7 +211,9 @@ function Header() {
 							key={item.href}>
 							<span
 								className={
-									activeIndex === index ? styles.label : styles.icon
+									activeIndex === index
+										? styles.label
+										: styles.icon
 								}>
 								{item.label}
 							</span>

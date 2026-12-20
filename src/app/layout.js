@@ -62,7 +62,6 @@ Also, mention the recommended image resolution inside the div so I can replace i
 // colors
 // client logos
 // hero
-// logo
 // state count
 // font
 // seo

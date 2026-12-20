@@ -6,6 +6,7 @@ import { gsap } from "@/animations/gsap";
 import { useGsap } from "@/hooks/useGsap";
 import GlassButton from "../ui/GlassButton/GlassButton";
 import { PiArrowUp } from "react-icons/pi";
+import Image from "next/image";
 
 const NAVIGATION = [
 	{ label: "Home", href: "/" },
@@ -63,12 +64,17 @@ function Footer() {
 				<div className="grid gap-12 border-b border-white/10 pb-[clamp(48px,7vw,88px)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,0.9fr)] lg:gap-16">
 					<div data-footer-reveal="">
 						<Link
+							className="block w-40 sm:w-48 lg:w-56"
 							href="/"
-							className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.16em] text-white transition-colors hover:text-brand-blue motion-reduce:transition-none">
-							<span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-blue/45 text-xs text-brand-blue">
-								CB
-							</span>
-							<span>Casac Benchalley</span>
+							aria-label="Casac Benchalley home">
+							<Image
+								src="/logo.png"
+								width={713}
+								height={252}
+								alt="Casac Benchalley"
+								className="block h-auto w-full"
+								priority
+							/>
 						</Link>
 						<p className="mt-7 max-w-[34ch] text-md font-semibold leading-[1.35] tracking-[-0.02em] text-[#d9e0e8]">
 							Helping people and businesses move forward with
